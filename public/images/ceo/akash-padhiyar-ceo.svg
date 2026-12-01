@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700" width="100%" height="100%">
+  <defs>
+    <linearGradient id="portraitBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EFF6FF" />
+      <stop offset="50%" stop-color="#DBEAFE" />
+      <stop offset="100%" stop-color="#BFDBFE" />
+    </linearGradient>
+    <linearGradient id="suitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="50%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <linearGradient id="tieGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#DC2626" />
+      <stop offset="100%" stop-color="#991B1B" />
+    </linearGradient>
+    <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047" stop-opacity="0.2" />
+      <stop offset="0%" stop-color="#E2B897" />
+      <stop offset="100%" stop-color="#CF9E7B" />
+    </linearGradient>
+    <filter id="execShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#0B3D91" flood-opacity="0.15" />
+    </filter>
+  </defs>
+
+  <!-- Backdrop Container -->
+  <rect width="600" height="700" rx="32" fill="url(#portraitBg)" />
+  <circle cx="300" cy="260" r="190" fill="#93C5FD" opacity="0.35" />
+  <circle cx="500" cy="120" r="90" fill="#EF4444" opacity="0.12" />
+
+  <!-- Executive Portrait Figure -->
+  <g filter="url(#execShadow)">
+    <!-- Suit Shoulders & Torso -->
+    <path d="M 120 700 C 130 520, 200 440, 300 440 C 400 440, 470 520, 480 700 Z" fill="url(#suitGrad)" />
+    <!-- White Dress Shirt Collar -->
+    <polygon points="260,430 300,520 340,430 315,430 300,470 285,430" fill="#FFFFFF" />
+    <polygon points="260,430 285,465 300,430" fill="#E2E8F0" />
+    <polygon points="340,430 315,465 300,430" fill="#CBD5E1" />
+    <!-- Silk Crimson Tie -->
+    <polygon points="293,465 307,465 312,620 300,645 288,620" fill="url(#tieGrad)" />
+    <!-- Suit Lapels -->
+    <polygon points="210,480 260,430 285,550 240,650" fill="#1E293B" opacity="0.9" />
+    <polygon points="390,480 340,430 315,550 360,650" fill="#0F172A" opacity="0.9" />
+    <!-- Gold Lapel Pin (Aarnik/Akash Leadership Symbol) -->
+    <circle cx="235" cy="520" r="5" fill="#F59E0B" />
+    <polygon points="235,516 238,522 232,522" fill="#D97706" />
+
+    <!-- Neck -->
+    <rect x="278" y="370" width="44" height="70" rx="6" fill="url(#skinGrad)" />
+    <path d="M 278 400 Q 300 425 322 400 Z" fill="#B88663" opacity="0.4" />
+
+    <!-- Head / Jawline -->
+    <path d="M 230 250 C 230 360, 255 400, 300 400 C 345 400, 370 360, 370 250 C 370 170, 345 150, 300 150 C 255 150, 230 170, 230 250 Z" fill="url(#skinGrad)" />
+
+    <!-- Professional Hair Style -->
+    <path d="M 225 240 C 220 180, 240 130, 300 130 C 355 130, 375 160, 375 220 C 365 210, 350 200, 330 200 C 290 200, 260 190, 235 225 Z" fill="#18181B" />
+
+    <!-- Ears -->
+    <ellipse cx="228" cy="265" rx="8" ry="16" fill="url(#skinGrad)" />
+    <ellipse cx="372" cy="265" rx="8" ry="16" fill="url(#skinGrad)" />
+
+    <!-- Professional Glasses -->
+    <rect x="245" y="240" width="42" height="26" rx="5" fill="none" stroke="#0F172A" stroke-width="3" />
+    <rect x="313" y="240" width="42" height="26" rx="5" fill="none" stroke="#0F172A" stroke-width="3" />
+    <line x1="287" y1="250" x2="313" y2="250" stroke="#0F172A" stroke-width="3" />
+    <line x1="230" y1="248" x2="245" y2="248" stroke="#0F172A" stroke-width="2.5" />
+    <line x1="355" y1="248" x2="370" y2="248" stroke="#0F172A" stroke-width="2.5" />
+
+    <!-- Eyes (behind lenses) -->
+    <ellipse cx="266" cy="253" rx="5" ry="3" fill="#18181B" />
+    <ellipse cx="334" cy="253" rx="5" ry="3" fill="#18181B" />
+
+    <!-- Confident Eyebrows -->
+    <path d="M 245 232 Q 266 226 287 232" fill="none" stroke="#18181B" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M 313 232 Q 334 226 355 232" fill="none" stroke="#18181B" stroke-width="3.5" stroke-linecap="round" />
+
+    <!-- Nose -->
+    <path d="M 300 252 L 297 285 L 306 285" fill="none" stroke="#B88663" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Confident Leadership Smile -->
+    <path d="M 280 325 Q 300 345 320 325" fill="none" stroke="#991B1B" stroke-width="3" stroke-linecap="round" />
+  </g>
+
+  <!-- Floating Authentic Badge Overlay -->
+  <g transform="translate(60, 580)">
+    <rect width="250" height="74" rx="18" fill="#FFFFFF" filter="url(#execShadow)" />
+    <circle cx="42" cy="37" r="22" fill="#0B3D91" />
+    <text x="42" y="44" font-family="system-ui, sans-serif" font-size="18" fill="#FFFFFF" font-weight="900" text-anchor="middle">15+</text>
+    <text x="76" y="32" font-family="system-ui, sans-serif" font-size="14" fill="#0F172A" font-weight="800">Years Experience</text>
+    <text x="76" y="52" font-family="system-ui, sans-serif" font-size="11" fill="#64748B" font-weight="600">Chief Executive Officer</text>
+  </g>
+</svg>

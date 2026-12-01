@@ -1,0 +1,1232 @@
+{
+  "initialized": true,
+  "galleryCategories": [
+    {
+      "id": 1,
+      "name": "Workplace",
+      "slug": "workplace",
+      "description": "Office environment, workstations, meeting spaces",
+      "sequence": 0,
+      "status": "Active",
+      "imageCount": 7,
+      "createdAt": "2026-10-12T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "name": "Life @ AT",
+      "slug": "life-at-at",
+      "description": "Celebrations, festivals, team lunches, hackathons",
+      "sequence": 0,
+      "status": "Active",
+      "imageCount": 14,
+      "createdAt": "2026-10-14T11:00:00Z"
+    },
+    {
+      "id": 3,
+      "name": "Team",
+      "slug": "team",
+      "description": "Development teams, leadership, student cohorts",
+      "sequence": 0,
+      "status": "Active",
+      "imageCount": 4,
+      "createdAt": "2026-10-16T12:00:00Z"
+    }
+  ],
+  "galleryItems": [
+    {
+      "id": 1,
+      "categoryId": 1,
+      "categoryName": "Workplace",
+      "caption": "Workplace",
+      "fileUrl": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-12T17:32:00Z"
+    },
+    {
+      "id": 2,
+      "categoryId": 1,
+      "categoryName": "Workplace",
+      "caption": "Workplace",
+      "fileUrl": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-12T17:33:00Z"
+    },
+    {
+      "id": 3,
+      "categoryId": 1,
+      "categoryName": "Workplace",
+      "caption": "Workplace",
+      "fileUrl": "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=80",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-12T17:34:00Z"
+    },
+    {
+      "id": 4,
+      "categoryId": 1,
+      "categoryName": "Workplace",
+      "caption": "Workplace",
+      "fileUrl": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-12T17:35:00Z"
+    },
+    {
+      "id": 5,
+      "categoryId": 1,
+      "categoryName": "Workplace",
+      "caption": "Workplace",
+      "fileUrl": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-12T17:36:00Z"
+    },
+    {
+      "id": 6,
+      "categoryId": 1,
+      "categoryName": "Workplace",
+      "caption": "Workplace",
+      "fileUrl": "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=800&q=80",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-12T17:37:00Z"
+    },
+    {
+      "id": 7,
+      "categoryId": 1,
+      "categoryName": "Workplace",
+      "caption": "Workplace",
+      "fileUrl": "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-12T17:38:00Z"
+    },
+    {
+      "id": 8,
+      "categoryId": 2,
+      "categoryName": "Life @ AT",
+      "caption": "Party & Celebrations",
+      "fileUrl": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-14T18:00:00Z"
+    },
+    {
+      "id": 9,
+      "categoryId": 2,
+      "categoryName": "Life @ AT",
+      "caption": "Party & Celebrations",
+      "fileUrl": "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=800&q=80",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-14T18:01:00Z"
+    },
+    {
+      "id": 10,
+      "categoryId": 3,
+      "categoryName": "Team",
+      "caption": "Engineering Team",
+      "fileUrl": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-16T19:00:00Z"
+    }
+  ],
+  "sliders": [
+    {
+      "id": 1,
+      "title": "Modern Website And Mobile Solutions",
+      "subtitle": "High Performance & Scalable Architectures",
+      "description": "Transforming enterprise businesses with next-generation web & mobile technologies.",
+      "imageUrl": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80",
+      "buttonText": "Get Started",
+      "buttonLink": "/contact",
+      "sequence": 3,
+      "status": "Active",
+      "createdAt": "2026-10-01T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "title": "Digital Service For Modern Business",
+      "subtitle": "End-to-End Product Engineering",
+      "description": "Bespoke custom software, cloud automation, and high-conversion web platforms.",
+      "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+      "buttonText": "Get Started",
+      "buttonLink": "/contact",
+      "sequence": 2,
+      "status": "Active",
+      "createdAt": "2026-10-02T10:00:00Z"
+    },
+    {
+      "id": 3,
+      "title": "Custom Software For Modern Business",
+      "subtitle": "Enterprise Agility & Scalability",
+      "description": "Reliable, scalable architectures tailored to streamline your company operations.",
+      "imageUrl": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=80",
+      "buttonText": "Get Started",
+      "buttonLink": "/contact",
+      "sequence": 1,
+      "status": "Active",
+      "createdAt": "2026-10-03T10:00:00Z"
+    }
+  ],
+  "ourApps": [
+    {
+      "id": 1,
+      "name": "Fast Hanuman Chalisa Player",
+      "slug": "fast-hanuman-chalisa-player",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.chalisa.player",
+      "appStoreUrl": "https://apps.apple.com/app/chalisa-audio",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-10T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "name": "Whats Us",
+      "slug": "whats-us",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.whatsus.direct",
+      "appStoreUrl": "https://apps.apple.com/app/whatsus",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-11T10:00:00Z"
+    },
+    {
+      "id": 3,
+      "name": "Camilleri Berries",
+      "slug": "camilleri-berries",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.camilleri.berries",
+      "appStoreUrl": "https://apps.apple.com/app/camilleri-berries",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-12T10:00:00Z"
+    },
+    {
+      "id": 4,
+      "name": "Ambe Aarti & Stuti",
+      "slug": "ambe-aarti-stuti",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.aarti.ambe",
+      "appStoreUrl": "https://apps.apple.com/app/ambe-aarti",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-13T10:00:00Z"
+    },
+    {
+      "id": 5,
+      "name": "Quotes & Status App",
+      "slug": "quotes-status-app",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.quotes.status",
+      "appStoreUrl": "https://apps.apple.com/app/quotes-status",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-14T10:00:00Z"
+    },
+    {
+      "id": 6,
+      "name": "Fast Hanuman Chalisa Player (Lite)",
+      "slug": "fast-hanuman-chalisa-lite",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.chalisa.lite",
+      "appStoreUrl": "https://apps.apple.com/app/chalisa-lite",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-15T10:00:00Z"
+    },
+    {
+      "id": 7,
+      "name": "Expense Record",
+      "slug": "expense-record",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.expense.record",
+      "appStoreUrl": "https://apps.apple.com/app/expense-record",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-16T10:00:00Z"
+    },
+    {
+      "id": 8,
+      "name": "Status Saver",
+      "slug": "status-saver",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.status.saver",
+      "appStoreUrl": "https://apps.apple.com/app/status-saver",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-17T10:00:00Z"
+    },
+    {
+      "id": 9,
+      "name": "We Design",
+      "slug": "we-design",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.wedesign.portfolio",
+      "appStoreUrl": "https://apps.apple.com/app/wedesign",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-18T10:00:00Z"
+    },
+    {
+      "id": 10,
+      "name": "Sip Calculator",
+      "slug": "sip-calculator",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.sip.calculator",
+      "appStoreUrl": "https://apps.apple.com/app/sip-calculator",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-19T10:00:00Z"
+    },
+    {
+      "id": 11,
+      "name": "Fun With Game",
+      "slug": "fun-with-game",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.funwith.game",
+      "appStoreUrl": "https://apps.apple.com/app/fun-with-game",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-20T10:00:00Z"
+    }
+  ],
+  "testimonials": [
+    {
+      "id": 1,
+      "name": "Jigar Shah",
+      "designation": "Managing Director",
+      "companyName": "Fintech Solutions Ltd",
+      "review": "Aarnik Technology transformed our manual accounting workflows into a seamless cloud web portal. Exceptional speed and precision.",
+      "rating": 5,
+      "avatarUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+      "sequence": 1,
+      "status": "Active",
+      "createdAt": "2026-10-10T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "name": "Chintal Patel",
+      "designation": "Operations VP",
+      "companyName": "Apex Health Systems",
+      "review": "Their technical capability in Flutter and Next.js is world-class. Always responsive and proactive with architecture solutions.",
+      "rating": 5,
+      "avatarUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80",
+      "sequence": 2,
+      "status": "Active",
+      "createdAt": "2026-10-11T10:00:00Z"
+    },
+    {
+      "id": 3,
+      "name": "Bharat Prajapati",
+      "designation": "Founder",
+      "companyName": "LogiTech Freight Hub",
+      "review": "High quality software engineering team. Delivered our warehouse tracking system within deadline and within budget.",
+      "rating": 5,
+      "avatarUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
+      "sequence": 3,
+      "status": "Active",
+      "createdAt": "2026-10-12T10:00:00Z"
+    },
+    {
+      "id": 4,
+      "name": "Ayush Mehta",
+      "designation": "CEO",
+      "companyName": "OmniCommerce Global",
+      "review": "The ERP platform designed by Aarnik Technology scaled effortlessly during our high-traffic festive season. Highly recommend their backend engineering.",
+      "rating": 5,
+      "avatarUrl": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=80",
+      "sequence": 4,
+      "status": "Active",
+      "createdAt": "2026-10-13T10:00:00Z"
+    },
+    {
+      "id": 5,
+      "name": "Deep Bagadiya",
+      "designation": "Head of Engineering",
+      "companyName": "CloudScale Informatics",
+      "review": "Flawless communication, clean code structure, and solid documentation. Working with Aarnik feels like an extension of our internal tech team.",
+      "rating": 5,
+      "avatarUrl": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80",
+      "sequence": 5,
+      "status": "Active",
+      "createdAt": "2026-10-14T10:00:00Z"
+    },
+    {
+      "id": 6,
+      "name": "Rohan Prajapati",
+      "designation": "Product Lead",
+      "companyName": "SmartRetail Mobility",
+      "review": "From Figma designs to live Play Store & App Store deployments, Aarnik executed our mobile roadmap with impeccable attention to performance.",
+      "rating": 5,
+      "avatarUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80",
+      "sequence": 6,
+      "status": "Active",
+      "createdAt": "2026-10-15T10:00:00Z"
+    }
+  ],
+  "qrCodes": [],
+  "workshops": [
+    {
+      "id": 1,
+      "name": "Full Stack Next.js & React 19 Workshop",
+      "title": "Hands-on Modern Full Stack Bootcamp",
+      "description": "Deep dive into Next.js App Router, Server Components, Server Actions, and Tailwind CSS.",
+      "organizer": "Aarnik Tech Labs",
+      "institute": "Gujarat Technological University (GTU)",
+      "speaker": "Mittu Prajapati",
+      "date": "15 Dec 2026",
+      "time": "10:00 AM - 04:00 PM",
+      "venue": "Auditorium Hall, Ahmedabad",
+      "images": [],
+      "imageCount": 0,
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-15T10:00:00Z"
+    }
+  ],
+  "clients": [
+    {
+      "id": 1,
+      "name": "Best Voyage",
+      "imageUrl": "https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?auto=format&fit=crop&w=200&q=80",
+      "websiteUrl": "https://bestvoyage.com",
+      "industry": "Tours & Travels",
+      "sequence": 1,
+      "status": "Active",
+      "createdAt": "2026-10-10T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "name": "Saras Detergent",
+      "imageUrl": "https://images.unsplash.com/photo-1542744094-24638eff58bb?auto=format&fit=crop&w=200&q=80",
+      "websiteUrl": "https://saras.in",
+      "industry": "FMCG & Consumer Goods",
+      "sequence": 2,
+      "status": "Active",
+      "createdAt": "2026-10-11T10:00:00Z"
+    },
+    {
+      "id": 3,
+      "name": "Oshin Fresh",
+      "imageUrl": "https://images.unsplash.com/photo-1516876437184-593fda40c7ce?auto=format&fit=crop&w=200&q=80",
+      "websiteUrl": "https://oshinfresh.com",
+      "industry": "Retail & Organics",
+      "sequence": 3,
+      "status": "Active",
+      "createdAt": "2026-10-12T10:00:00Z"
+    },
+    {
+      "id": 4,
+      "name": "Sofor",
+      "imageUrl": "https://images.unsplash.com/photo-1572021335469-31706a17aaef?auto=format&fit=crop&w=200&q=80",
+      "websiteUrl": "https://sofor.com",
+      "industry": "Enterprise Tech",
+      "sequence": 4,
+      "status": "Active",
+      "createdAt": "2026-10-13T10:00:00Z"
+    },
+    {
+      "id": 5,
+      "name": "Manju Art Cake",
+      "imageUrl": "https://images.unsplash.com/photo-1535141192574-5d4897c13136?auto=format&fit=crop&w=200&q=80",
+      "websiteUrl": "https://manjuartcake.com",
+      "industry": "Hospitality & Bakery",
+      "sequence": 5,
+      "status": "Active",
+      "createdAt": "2026-10-14T10:00:00Z"
+    },
+    {
+      "id": 6,
+      "name": "Easy To Buy",
+      "imageUrl": "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=200&q=80",
+      "websiteUrl": "https://easytobuy.in",
+      "industry": "E-Commerce",
+      "sequence": 6,
+      "status": "Active",
+      "createdAt": "2026-10-15T10:00:00Z"
+    },
+    {
+      "id": 7,
+      "name": "O Pizza",
+      "imageUrl": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=200&q=80",
+      "websiteUrl": "https://opizza.in",
+      "industry": "Food & Beverage",
+      "sequence": 7,
+      "status": "Active",
+      "createdAt": "2026-10-16T10:00:00Z"
+    },
+    {
+      "id": 8,
+      "name": "Gautam Labdhi",
+      "imageUrl": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=200&q=80",
+      "websiteUrl": "https://gautamlabdhi.com",
+      "industry": "Real Estate & Infrastructure",
+      "sequence": 8,
+      "status": "Active",
+      "createdAt": "2026-10-17T10:00:00Z"
+    },
+    {
+      "id": 9,
+      "name": "MK Jewellers",
+      "imageUrl": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=200&q=80",
+      "websiteUrl": "https://mkjewellers.in",
+      "industry": "Luxury & Jewellery",
+      "sequence": 9,
+      "status": "Active",
+      "createdAt": "2026-10-18T10:00:00Z"
+    },
+    {
+      "id": 10,
+      "name": "Ahar Sabji Fal",
+      "imageUrl": "https://images.unsplash.com/photo-1610348725531-843dff563e2c?auto=format&fit=crop&w=200&q=80",
+      "websiteUrl": "https://aharsabjifal.com",
+      "industry": "AgriTech & Fresh Supply",
+      "sequence": 10,
+      "status": "Active",
+      "createdAt": "2026-10-19T10:00:00Z"
+    },
+    {
+      "id": 11,
+      "name": "Future Motorsports",
+      "imageUrl": "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=200&q=80",
+      "websiteUrl": "https://futuremotorsports.com",
+      "industry": "Automotive & Racing",
+      "sequence": 11,
+      "status": "Active",
+      "createdAt": "2026-10-20T10:00:00Z"
+    },
+    {
+      "id": 12,
+      "name": "Bliss Group",
+      "imageUrl": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=200&q=80",
+      "websiteUrl": "https://blissgroup.in",
+      "industry": "Hospitality & Wellness",
+      "sequence": 12,
+      "status": "Active",
+      "createdAt": "2026-10-21T10:00:00Z"
+    },
+    {
+      "id": 13,
+      "name": "Birla",
+      "imageUrl": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=200&q=80",
+      "websiteUrl": "https://birla.com",
+      "industry": "Conglomerate & Manufacturing",
+      "sequence": 13,
+      "status": "Active",
+      "createdAt": "2026-10-22T10:00:00Z"
+    },
+    {
+      "id": 14,
+      "name": "Camilleri Berries",
+      "imageUrl": "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=200&q=80",
+      "websiteUrl": "https://camilleriberries.com.au",
+      "industry": "Agriculture & Exports",
+      "sequence": 14,
+      "status": "Active",
+      "createdAt": "2026-10-23T10:00:00Z"
+    },
+    {
+      "id": 15,
+      "name": "Kheeru Shop",
+      "imageUrl": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=200&q=80",
+      "websiteUrl": "https://kheerushop.com",
+      "industry": "Food Retail & Packaged",
+      "sequence": 15,
+      "status": "Active",
+      "createdAt": "2026-10-24T10:00:00Z"
+    },
+    {
+      "id": 16,
+      "name": "Barvaya",
+      "imageUrl": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=200&q=80",
+      "websiteUrl": "https://barvaya.com",
+      "industry": "Textiles & Fashion",
+      "sequence": 16,
+      "status": "Active",
+      "createdAt": "2026-10-25T10:00:00Z"
+    },
+    {
+      "id": 17,
+      "name": "BlueH2O",
+      "imageUrl": "https://images.unsplash.com/photo-1548839140-29a749e1bc4e?auto=format&fit=crop&w=200&q=80",
+      "websiteUrl": "https://blueh2o.com",
+      "industry": "Water Solutions & Engineering",
+      "sequence": 17,
+      "status": "Active",
+      "createdAt": "2026-10-26T10:00:00Z"
+    },
+    {
+      "id": 18,
+      "name": "Kemchhofresh",
+      "imageUrl": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=200&q=80",
+      "websiteUrl": "https://kemchhofresh.in",
+      "industry": "Quick Commerce & Grocery",
+      "sequence": 18,
+      "status": "Active",
+      "createdAt": "2026-10-27T10:00:00Z"
+    },
+    {
+      "id": 19,
+      "name": "Ankur",
+      "imageUrl": "https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=200&q=80",
+      "websiteUrl": "https://ankuroil.com",
+      "industry": "Edible Oils & Commodities",
+      "sequence": 19,
+      "status": "Active",
+      "createdAt": "2026-10-28T10:00:00Z"
+    },
+    {
+      "id": 20,
+      "name": "Madhukar",
+      "imageUrl": "https://images.unsplash.com/photo-1509356843151-3e7d96241e11?auto=format&fit=crop&w=200&q=80",
+      "websiteUrl": "https://madhukar.in",
+      "industry": "Financial Advisory",
+      "sequence": 20,
+      "status": "Active",
+      "createdAt": "2026-10-29T10:00:00Z"
+    }
+  ],
+  "aboutSections": [
+    {
+      "id": 1,
+      "for": "Industry Server",
+      "heading": "Architecting Modern Digital Products with Engineering Excellence",
+      "subtitle": "Founded with a vision to deliver world-class digital innovation",
+      "companyIntroduction": "Aarnik Technology has emerged as a trusted technology partner for startups, enterprises, and visionary brands across the globe.",
+      "aboutDescription": "We combine strategic product thinking, cutting-edge software engineering, and customer-first agility to turn ambitious concepts into scalable, revenue-generating software.",
+      "missionHeading": "Our Mission",
+      "missionDescription": "To empower forward-looking businesses by engineering robust, scalable, and intuitive digital solutions that solve real-world problems and drive sustainable competitive advantage.",
+      "visionHeading": "Our Vision",
+      "visionDescription": "To be recognized globally as a benchmark of technology craftsmanship, delivering next-generation software architectures, frictionless user experiences, and measurable ROI for our partners.",
+      "yearsExperience": 8,
+      "projectsDelivered": 250,
+      "happyClients": 180,
+      "bannerImage": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80",
+      "aboutImage": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80",
+      "metaAuthor": "Aarnik Technology",
+      "metaTitle": "About Aarnik Technology - Leading Software Development & IT Solutions",
+      "metaKeywords": "about aarnik, software company ahmedabad, IT solutions",
+      "metaDescription": "Learn about Aarnik Technology, our corporate mission, vision, leadership, and track record in delivering high-performance software.",
+      "status": "Active",
+      "updatedAt": "2026-11-25T10:00:00Z"
+    }
+  ],
+  "globalFaqs": [
+    {
+      "id": 1,
+      "moduleType": "General",
+      "question": "What is a BCA Project Internship?",
+      "answer": "It is an industrial practical training program where final year BCA students develop live client web applications under senior tech guidance.",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-01T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "moduleType": "General",
+      "question": "What topics are covered in the NodeJS training in Ahmedabad?",
+      "answer": "ExpressJS, NestJS, RESTful APIs, WebSockets, MongoDB, MySQL, authentication, and Docker deployment.",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-02T10:00:00Z"
+    },
+    {
+      "id": 3,
+      "moduleType": "General",
+      "question": "Who can apply for a BCA Project Internship?",
+      "answer": "Students currently enrolled in BCA, BSc IT, MCA, or related computer science engineering curricula.",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-03T10:00:00Z"
+    },
+    {
+      "id": 4,
+      "moduleType": "General",
+      "question": "Is prior JavaScript knowledge required to join the NodeJS course?",
+      "answer": "Basic programming fundamentals are helpful, but we begin with foundational JavaScript fundamentals and ES6 syntax.",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-04T10:00:00Z"
+    },
+    {
+      "id": 5,
+      "moduleType": "General",
+      "question": "Which technologies are available for BCA project development?",
+      "answer": "Next.js, React, Node.js, PHP/Laravel, Python/Django, Flutter, Android (Kotlin), and iOS (Swift).",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-05T10:00:00Z"
+    },
+    {
+      "id": 6,
+      "moduleType": "General",
+      "question": "Does the NodeJS training include API development and backend projects?",
+      "answer": "Yes, every participant builds at least 2 real-world production-grade REST and GraphQL microservices.",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-06T10:00:00Z"
+    },
+    {
+      "id": 7,
+      "moduleType": "General",
+      "question": "What types of projects can BCA students develop?",
+      "answer": "E-commerce platforms, ERP systems, health portals, fintech dashboards, and mobile utility applications.",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-07T10:00:00Z"
+    },
+    {
+      "id": 8,
+      "moduleType": "General",
+      "question": "How long does it take to complete the NodeJS training program?",
+      "answer": "Programs run typically for 3 months to 6 months including final capstone project submission.",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-08T10:00:00Z"
+    },
+    {
+      "id": 9,
+      "moduleType": "General",
+      "question": "Can I complete my BCA final-year project at Akash Technolabs / Aarnik?",
+      "answer": "Yes, you receive authorized industrial project certificates, source code repositories, and viva presentation coaching.",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-09T10:00:00Z"
+    },
+    {
+      "id": 10,
+      "moduleType": "General",
+      "question": "What career opportunities are available after completing NodeJS training?",
+      "answer": "Full Stack Developer, Backend Engineer, Node.js API Specialist, and Cloud Software Engineer.",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-10T10:00:00Z"
+    },
+    {
+      "id": 11,
+      "moduleType": "General",
+      "question": "Which technologies are available for MCA internship programs?",
+      "answer": "Next.js 15, Spring Boot, Microservices, Python Machine Learning, Flutter, and Cloud Native DevOps.",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-11T10:00:00Z"
+    },
+    {
+      "id": 12,
+      "moduleType": "General",
+      "question": "What does a Graphic Designer do in your company?",
+      "answer": "Designs user interfaces, marketing collateral, social media banners, client brand identities, and product pitch decks.",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-12T10:00:00Z"
+    },
+    {
+      "id": 13,
+      "moduleType": "General",
+      "question": "Will I get practical project experience during the internship?",
+      "answer": "Yes, 100% of the program is conducted on actual live client codebases with senior code reviews.",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-13T10:00:00Z"
+    },
+    {
+      "id": 14,
+      "moduleType": "General",
+      "question": "What skills are required for this position?",
+      "answer": "Strong logical reasoning, basic computer proficiency, eagerness to learn modern frameworks, and collaboration skills.",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-14T10:00:00Z"
+    },
+    {
+      "id": 15,
+      "moduleType": "General",
+      "question": "Can I complete my MCA final semester internship at Akash Technolabs?",
+      "answer": "Yes, we provide official university project guides, weekly milestone evaluations, and final completion letters.",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-15T10:00:00Z"
+    },
+    {
+      "id": 16,
+      "moduleType": "General",
+      "question": "Is prior experience required?",
+      "answer": "No prior experience is necessary for student internships. We train and mentor you from foundational levels.",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-16T10:00:00Z"
+    },
+    {
+      "id": 17,
+      "moduleType": "General",
+      "question": "Who can apply for an MCA Last Semester Internship?",
+      "answer": "All MCA and MSc IT final semester students enrolled in recognized universities.",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-17T10:00:00Z"
+    },
+    {
+      "id": 18,
+      "moduleType": "General",
+      "question": "What is an MCA Last Semester Internship?",
+      "answer": "A 6-month intensive industrial training immersion designed to bridge the gap between academic theory and enterprise engineering.",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-18T10:00:00Z"
+    }
+  ],
+  "universities": [
+    {
+      "id": 1,
+      "name": "GLS University",
+      "shortName": "GLS",
+      "location": "Ahmedabad, Gujarat",
+      "websiteUrl": "https://glsuniversity.ac.in",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-01T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "name": "Charusat University",
+      "shortName": "CHARUSAT",
+      "location": "Changa, Gujarat",
+      "websiteUrl": "https://charusat.ac.in",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-02T10:00:00Z"
+    },
+    {
+      "id": 3,
+      "name": "Indus",
+      "shortName": "INDUS",
+      "location": "Rancharda, Ahmedabad",
+      "websiteUrl": "https://indusuni.ac.in",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-03T10:00:00Z"
+    },
+    {
+      "id": 4,
+      "name": "PDPU",
+      "shortName": "PDEU",
+      "location": "Gandhinagar, Gujarat",
+      "websiteUrl": "https://pdpu.ac.in",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-04T10:00:00Z"
+    },
+    {
+      "id": 5,
+      "name": "LJ",
+      "shortName": "LJU",
+      "location": "Ahmedabad, Gujarat",
+      "websiteUrl": "https://ljku.edu.in",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-05T10:00:00Z"
+    },
+    {
+      "id": 6,
+      "name": "Parul",
+      "shortName": "PU",
+      "location": "Vadodara, Gujarat",
+      "websiteUrl": "https://paruluniversity.ac.in",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-06T10:00:00Z"
+    },
+    {
+      "id": 7,
+      "name": "Silver Oak",
+      "shortName": "SOU",
+      "location": "Gota, Ahmedabad",
+      "websiteUrl": "https://silveroakuni.ac.in",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-07T10:00:00Z"
+    },
+    {
+      "id": 8,
+      "name": "Marwadi University",
+      "shortName": "MU",
+      "location": "Rajkot, Gujarat",
+      "websiteUrl": "https://marwadiuniversity.ac.in",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-08T10:00:00Z"
+    },
+    {
+      "id": 9,
+      "name": "Karnavati University",
+      "shortName": "KU",
+      "location": "Uvarsad, Gandhinagar",
+      "websiteUrl": "https://karnavatiuniversity.edu.in",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-09T10:00:00Z"
+    },
+    {
+      "id": 10,
+      "name": "Sal Education",
+      "shortName": "SAL",
+      "location": "Bhadaj, Ahmedabad",
+      "websiteUrl": "https://sal.edu.in",
+      "sequence": 0,
+      "status": "Active",
+      "createdAt": "2026-10-10T10:00:00Z"
+    }
+  ],
+  "technologies": [
+    {
+      "id": 1,
+      "name": "Python",
+      "category": "Backend & AI",
+      "sequence": 1,
+      "isTop": true,
+      "status": "Active",
+      "createdAt": "2026-10-01T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "name": "AI/ML",
+      "category": "Artificial Intelligence",
+      "sequence": 2,
+      "isTop": true,
+      "status": "Active",
+      "createdAt": "2026-10-02T10:00:00Z"
+    },
+    {
+      "id": 3,
+      "name": "Data Science",
+      "category": "Data & Analytics",
+      "sequence": 3,
+      "isTop": true,
+      "status": "Active",
+      "createdAt": "2026-10-03T10:00:00Z"
+    },
+    {
+      "id": 4,
+      "name": "Data Analytics",
+      "category": "Data & Analytics",
+      "sequence": 4,
+      "isTop": true,
+      "status": "Active",
+      "createdAt": "2026-10-04T10:00:00Z"
+    },
+    {
+      "id": 5,
+      "name": "Full Stack",
+      "category": "Web Development",
+      "sequence": 5,
+      "isTop": true,
+      "status": "Active",
+      "createdAt": "2026-10-05T10:00:00Z"
+    },
+    {
+      "id": 6,
+      "name": "Mern Stack",
+      "category": "Web Development",
+      "sequence": 6,
+      "isTop": true,
+      "status": "Active",
+      "createdAt": "2026-10-06T10:00:00Z"
+    },
+    {
+      "id": 7,
+      "name": "PHP",
+      "category": "Backend",
+      "sequence": 7,
+      "isTop": true,
+      "status": "Active",
+      "createdAt": "2026-10-07T10:00:00Z"
+    },
+    {
+      "id": 8,
+      "name": "Laravel",
+      "category": "Backend Framework",
+      "sequence": 8,
+      "isTop": true,
+      "status": "Active",
+      "createdAt": "2026-10-08T10:00:00Z"
+    },
+    {
+      "id": 9,
+      "name": "Node JS",
+      "category": "Backend Runtime",
+      "sequence": 9,
+      "isTop": true,
+      "status": "Active",
+      "createdAt": "2026-10-09T10:00:00Z"
+    },
+    {
+      "id": 10,
+      "name": "Express JS",
+      "category": "Backend Framework",
+      "sequence": 10,
+      "isTop": true,
+      "status": "Active",
+      "createdAt": "2026-10-10T10:00:00Z"
+    },
+    {
+      "id": 11,
+      "name": "React JS",
+      "category": "Frontend",
+      "sequence": 11,
+      "isTop": true,
+      "status": "Active",
+      "createdAt": "2026-10-11T10:00:00Z"
+    },
+    {
+      "id": 12,
+      "name": "Flutter",
+      "category": "Mobile App",
+      "sequence": 12,
+      "isTop": true,
+      "status": "Active",
+      "createdAt": "2026-10-12T10:00:00Z"
+    },
+    {
+      "id": 13,
+      "name": ".Net",
+      "category": "Backend & Enterprise",
+      "sequence": 46,
+      "isTop": false,
+      "status": "Active",
+      "createdAt": "2026-10-13T10:00:00Z"
+    },
+    {
+      "id": 14,
+      "name": "Android",
+      "category": "Mobile App",
+      "sequence": 46,
+      "isTop": false,
+      "status": "Active",
+      "createdAt": "2026-10-14T10:00:00Z"
+    },
+    {
+      "id": 15,
+      "name": "Angular",
+      "category": "Frontend",
+      "sequence": 46,
+      "isTop": false,
+      "status": "Active",
+      "createdAt": "2026-10-15T10:00:00Z"
+    },
+    {
+      "id": 16,
+      "name": "Apple",
+      "category": "iOS Mobile",
+      "sequence": 46,
+      "isTop": false,
+      "status": "Active",
+      "createdAt": "2026-10-16T10:00:00Z"
+    },
+    {
+      "id": 17,
+      "name": "Final Year Project Training",
+      "category": "Academic Training",
+      "sequence": 46,
+      "isTop": false,
+      "status": "Active",
+      "createdAt": "2026-10-17T10:00:00Z"
+    },
+    {
+      "id": 18,
+      "name": "Live Project Training",
+      "category": "Industrial Training",
+      "sequence": 46,
+      "isTop": false,
+      "status": "Active",
+      "createdAt": "2026-10-18T10:00:00Z"
+    }
+  ],
+  "fileManagerFolders": [
+    {
+      "id": "f-about",
+      "name": "about",
+      "path": "/uploads/about",
+      "type": "folder",
+      "modifiedAt": "12 Oct, 2026"
+    },
+    {
+      "id": "f-banner-meta",
+      "name": "banner-meta",
+      "path": "/uploads/banner-meta",
+      "type": "folder",
+      "modifiedAt": "21 Oct, 2026"
+    },
+    {
+      "id": "f-blog",
+      "name": "blog",
+      "path": "/uploads/blog",
+      "type": "folder",
+      "modifiedAt": "22 May, 2026"
+    },
+    {
+      "id": "f-career",
+      "name": "career",
+      "path": "/uploads/career",
+      "type": "folder",
+      "modifiedAt": "19 Nov, 2026"
+    },
+    {
+      "id": "f-client",
+      "name": "client",
+      "path": "/uploads/client",
+      "type": "folder",
+      "modifiedAt": "10 Oct, 2026"
+    },
+    {
+      "id": "f-college",
+      "name": "college",
+      "path": "/uploads/college",
+      "type": "folder",
+      "modifiedAt": "29 Apr, 2026"
+    },
+    {
+      "id": "f-counters",
+      "name": "counters",
+      "path": "/uploads/counters",
+      "type": "folder",
+      "modifiedAt": "20 Sep, 2024"
+    },
+    {
+      "id": "f-country",
+      "name": "country",
+      "path": "/uploads/country",
+      "type": "folder",
+      "modifiedAt": "29 Apr, 2026"
+    },
+    {
+      "id": "f-free-quote",
+      "name": "free-quote",
+      "path": "/uploads/free-quote",
+      "type": "folder",
+      "modifiedAt": "19 Oct, 2026"
+    },
+    {
+      "id": "f-gallery",
+      "name": "gallery",
+      "path": "/uploads/gallery",
+      "type": "folder",
+      "modifiedAt": "12 Oct, 2026"
+    },
+    {
+      "id": "f-gallery-category",
+      "name": "gallery-category",
+      "path": "/uploads/gallery-category",
+      "type": "folder",
+      "modifiedAt": "25 Apr, 2026"
+    },
+    {
+      "id": "f-hiring-position",
+      "name": "hiring-position",
+      "path": "/uploads/hiring-position",
+      "type": "folder",
+      "modifiedAt": "04 Aug, 2026"
+    },
+    {
+      "id": "f-internship",
+      "name": "internship",
+      "path": "/uploads/internship",
+      "type": "folder",
+      "modifiedAt": "25 Nov, 2026"
+    },
+    {
+      "id": "f-portfolio",
+      "name": "portfolio",
+      "path": "/uploads/portfolio",
+      "type": "folder",
+      "modifiedAt": "25 Nov, 2026"
+    },
+    {
+      "id": "f-products",
+      "name": "products",
+      "path": "/uploads/products",
+      "type": "folder",
+      "modifiedAt": "25 Nov, 2026"
+    },
+    {
+      "id": "f-services",
+      "name": "services",
+      "path": "/uploads/services",
+      "type": "folder",
+      "modifiedAt": "25 Nov, 2026"
+    },
+    {
+      "id": "f-slider",
+      "name": "slider",
+      "path": "/uploads/slider",
+      "type": "folder",
+      "modifiedAt": "03 Oct, 2026"
+    },
+    {
+      "id": "f-testimonial",
+      "name": "testimonial",
+      "path": "/uploads/testimonial",
+      "type": "folder",
+      "modifiedAt": "12 Oct, 2026"
+    },
+    {
+      "id": "f-technology",
+      "name": "technology",
+      "path": "/uploads/technology",
+      "type": "folder",
+      "modifiedAt": "18 Oct, 2026"
+    },
+    {
+      "id": "f-university",
+      "name": "university",
+      "path": "/uploads/university",
+      "type": "folder",
+      "modifiedAt": "10 Oct, 2026"
+    },
+    {
+      "id": "f-workshop",
+      "name": "workshop",
+      "path": "/uploads/workshop",
+      "type": "folder",
+      "modifiedAt": "15 Oct, 2026"
+    },
+    {
+      "id": "f-qr-codes",
+      "name": "qr-codes",
+      "path": "/uploads/qr-codes",
+      "type": "folder",
+      "modifiedAt": "25 Nov, 2026"
+    }
+  ],
+  "fileManagerFiles": [
+    {
+      "id": "file-1",
+      "name": "aarnik-corporate-logo.png",
+      "path": "/uploads/client/aarnik-corporate-logo.png",
+      "type": "file",
+      "mimeType": "image/png",
+      "size": 142300,
+      "formattedSize": "139 KB",
+      "extension": "png",
+      "url": "https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?auto=format&fit=crop&w=400&q=80",
+      "modifiedAt": "10 Oct, 2026"
+    },
+    {
+      "id": "file-2",
+      "name": "hero-banner-main.jpg",
+      "path": "/uploads/slider/hero-banner-main.jpg",
+      "type": "file",
+      "mimeType": "image/jpeg",
+      "size": 852000,
+      "formattedSize": "832 KB",
+      "extension": "jpg",
+      "url": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80",
+      "modifiedAt": "03 Oct, 2026"
+    },
+    {
+      "id": "file-3",
+      "name": "workplace-floor-1.jpg",
+      "path": "/uploads/gallery/workplace-floor-1.jpg",
+      "type": "file",
+      "mimeType": "image/jpeg",
+      "size": 620400,
+      "formattedSize": "605 KB",
+      "extension": "jpg",
+      "url": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80",
+      "modifiedAt": "12 Oct, 2026"
+    }
+  ]
+}

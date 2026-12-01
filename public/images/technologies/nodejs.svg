@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="100%" height="100%">
+  <defs>
+    <linearGradient id="nodeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#339933" />
+      <stop offset="100%" stop-color="#215721" />
+    </linearGradient>
+  </defs>
+  <!-- Node Hexagon -->
+  <polygon points="64,12 114,40 114,96 64,124 14,96 14,40" fill="url(#nodeGrad)" />
+  <polygon points="64,20 106,44 106,92 64,116 22,92 22,44" fill="#026E00" />
+  <polygon points="64,24 102,46 102,90 64,112 26,90 26,46" fill="#339933" />
+  <!-- Node js text inside -->
+  <text x="64" y="74" font-family="system-ui, sans-serif" font-size="28" fill="#FFFFFF" font-weight="900" text-anchor="middle">node</text>
+  <text x="64" y="94" font-family="system-ui, sans-serif" font-size="14" fill="#E2E8F0" font-weight="700" text-anchor="middle">.JS</text>
+</svg>

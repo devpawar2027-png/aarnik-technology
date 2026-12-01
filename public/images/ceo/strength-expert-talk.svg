@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 350" width="100%" height="100%">
+  <defs>
+    <linearGradient id="etBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5F3FF" />
+      <stop offset="50%" stop-color="#EDE9FE" />
+      <stop offset="100%" stop-color="#DDD6FE" />
+    </linearGradient>
+    <linearGradient id="etPurple" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7C3AED" />
+      <stop offset="100%" stop-color="#6D28D9" />
+    </linearGradient>
+    <filter id="etShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#7C3AED" flood-opacity="0.12" />
+    </filter>
+  </defs>
+
+  <rect width="500" height="350" rx="20" fill="url(#etBg)" />
+  <circle cx="410" cy="90" r="90" fill="#C4B5FD" opacity="0.35" />
+  <circle cx="90" cy="270" r="70" fill="#DDD6FE" opacity="0.5" />
+
+  <!-- Keynote Podium & Auditorium Presentation -->
+  <g filter="url(#etShadow)" transform="translate(60, 40)">
+    <!-- Main Presentation Screen -->
+    <rect x="30" y="10" width="320" height="180" rx="16" fill="#0F172A" />
+    <!-- Slide Header -->
+    <rect x="42" y="22" width="296" height="156" rx="10" fill="#1E1B4B" />
+    <circle cx="60" cy="40" r="10" fill="#7C3AED" />
+    <text x="80" y="44" font-family="system-ui, sans-serif" font-size="12" fill="#E0E7FF" font-weight="800">Tech Leadership &amp; Innovation Keynote</text>
+
+    <!-- Slide Content Visuals -->
+    <rect x="60" y="65" width="120" height="8" rx="4" fill="#A78BFA" />
+    <rect x="60" y="80" width="180" height="6" rx="3" fill="#818CF8" />
+    <rect x="60" y="92" width="150" height="6" rx="3" fill="#6366F1" />
+
+    <!-- Bar chart inside presentation slide -->
+    <g transform="translate(230, 95)">
+      <rect x="0" y="30" width="12" height="30" rx="3" fill="#818CF8" />
+      <rect x="18" y="18" width="12" height="42" rx="3" fill="#A78BFA" />
+      <rect x="36" y="5" width="12" height="55" rx="3" fill="#F43F5E" />
+      <rect x="54" y="0" width="12" height="60" rx="3" fill="#10B981" />
+    </g>
+
+    <!-- Speaker Podium & Microphone in Foreground -->
+    <g transform="translate(90, 160)">
+      <!-- Keynote Podium -->
+      <polygon points="120,40 160,40 170,105 110,105" fill="#312E81" />
+      <rect x="110" y="35" width="60" height="8" rx="3" fill="#4338CA" />
+      <!-- Mic Stem & Capsule -->
+      <path d="M 140 35 L 142 15 L 148 18" fill="none" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round" />
+      <circle cx="149" cy="19" r="3.5" fill="#EF4444" />
+      <!-- Gold Badge on Podium -->
+      <circle cx="140" cy="65" r="8" fill="#F59E0B" />
+      <text x="140" y="68" font-family="system-ui, sans-serif" font-size="7" fill="#000" font-weight="900" text-anchor="middle">★</text>
+    </g>
+
+    <!-- Audience Silhouette Heads -->
+    <ellipse cx="60" cy="255" rx="16" ry="12" fill="#1E1B4B" opacity="0.6" />
+    <ellipse cx="140" cy="252" rx="18" ry="14" fill="#1E1B4B" opacity="0.75" />
+    <ellipse cx="230" cy="254" rx="16" ry="13" fill="#1E1B4B" opacity="0.7" />
+    <ellipse cx="310" cy="256" rx="18" ry="14" fill="#1E1B4B" opacity="0.6" />
+  </g>
+</svg>

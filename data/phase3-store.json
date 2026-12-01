@@ -1,0 +1,1083 @@
+{
+  "initialized": true,
+  "projectSettings": {
+    "companyName": "Aarnik Technology",
+    "favicon": "/favicon.png",
+    "headerLogo": "/images/logo.png",
+    "footerLogo": "/images/logo.png",
+    "loader": "/images/loader.gif",
+    "openingHours": "Monday To Saturday <br> 10:30 AM To 07:00 PM",
+    "contactNumber": "+91 95862 48516",
+    "otherContactNumber": "+91 79 4890 2000",
+    "whatsappNumber": "+91 95862 48516",
+    "mailId": "info@aarniktechnology.com",
+    "otherMailId": "hr@aarniktechnology.com",
+    "addressLink": "https://maps.app.goo.gl/HAwYTRtE8PxNrx7",
+    "gstNumber": "24BBZPP8049L1ZD",
+    "brochureDownload": "/downloads/aarnik-brochure.pdf",
+    "address": "202, Aarya Arcade, Mithakhali Six Rd, Navrangpura, Ahmedabad, Gujarat 380009",
+    "addressIframe": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3671.7596704452135!2d72.5651523150217!3d23.0325048259048!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e84f67c2957b1%3A0x6b7473a2167d6439!2sAarya%20Arcade!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin\" width=\"100%\" height=\"250\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\"></iframe>",
+    "updatedAt": "2026-11-30T06:29:50.338Z"
+  },
+  "socialMedia": {
+    "facebook": {
+      "url": "https://www.facebook.com/AarnikTechnology/",
+      "enabled": true
+    },
+    "instagram": {
+      "url": "https://www.instagram.com/aarniktechnology/",
+      "enabled": true
+    },
+    "linkedin": {
+      "url": "https://www.linkedin.com/company/aarniktechnology/",
+      "enabled": true
+    },
+    "pinterest": {
+      "url": "https://www.pinterest.com/aarniktechnology/",
+      "enabled": false
+    },
+    "skype": {
+      "url": "skype:aarniktechnology?chat",
+      "enabled": false
+    },
+    "twitter": {
+      "url": "https://twitter.com/AarnikTech",
+      "enabled": true
+    },
+    "youtube": {
+      "url": "https://www.youtube.com/@aarniktechnology",
+      "enabled": true
+    },
+    "googlePlus": {
+      "url": "",
+      "enabled": false
+    },
+    "whatsapp": {
+      "url": "https://api.whatsapp.com/send?phone=919586248516&text=Hello%20Aarnik%20Technology",
+      "enabled": true
+    },
+    "telegram": {
+      "url": "https://t.me/aarniktechnology",
+      "enabled": false
+    },
+    "updatedAt": "2026-11-30T06:29:50.338Z"
+  },
+  "counters": [
+    {
+      "id": 1,
+      "name": "Years of Experience",
+      "number": 7,
+      "sign": "+",
+      "icon": "Award"
+    },
+    {
+      "id": 2,
+      "name": "Projects Completed",
+      "number": 150,
+      "sign": "+",
+      "icon": "CheckCircle"
+    },
+    {
+      "id": 3,
+      "name": "Satisfied Global Clients",
+      "number": 120,
+      "sign": "+",
+      "icon": "Users"
+    },
+    {
+      "id": 4,
+      "name": "Technical Engineers",
+      "number": 25,
+      "sign": "+",
+      "icon": "Code"
+    },
+    {
+      "id": 5,
+      "name": "Trained & Certified Interns",
+      "number": 500,
+      "sign": "+",
+      "icon": "GraduationCap"
+    },
+    {
+      "id": 6,
+      "name": "Support Availability SLA",
+      "number": 24,
+      "sign": "/7",
+      "icon": "Clock"
+    },
+    {
+      "id": 7,
+      "name": "Enterprise App Downloads",
+      "number": 50,
+      "sign": "K+",
+      "icon": "Smartphone"
+    },
+    {
+      "id": 8,
+      "name": "Academic & Tech Workshops",
+      "number": 45,
+      "sign": "+",
+      "icon": "Presentation"
+    }
+  ],
+  "receiveMails": [
+    {
+      "id": 1,
+      "email": "info@aarniktechnology.com",
+      "label": "Primary Contact Inquiries",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "email": "sales@aarniktechnology.com",
+      "label": "Client Quotations & RFPs",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 3,
+      "email": "internship@aarniktechnology.com",
+      "label": "Student Internship Desk",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 4,
+      "email": "career@aarniktechnology.com",
+      "label": "HR Resumes & Job Applications",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 5,
+      "email": "support@aarniktechnology.com",
+      "label": "24/7 SLA Technical Support",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    }
+  ],
+  "metaBanners": [
+    {
+      "id": 1,
+      "pageKey": "home",
+      "pageName": "Home",
+      "metaTitle": "Aarnik Technology - Leading Software Development & IT Solutions in Ahmedabad",
+      "metaDescription": "Aarnik Technology delivers cutting-edge web applications, mobile apps, enterprise software, UI/UX design, and IT training services.",
+      "metaKeywords": "software development, web development, mobile apps, react, nextjs, ahmedabad it company",
+      "author": "Aarnik Technology Team",
+      "ogTitle": "Aarnik Technology | Engineering Digital Excellence",
+      "ogDescription": "Premier full-stack engineering, cloud infrastructure, and technical internship labs in Ahmedabad, Gujarat.",
+      "bannerImage": "/images/hero-bg.jpg",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "pageKey": "about",
+      "pageName": "About Us",
+      "metaTitle": "About Us | Aarnik Technology Leadership, Vision & Values",
+      "metaDescription": "Learn about Aarnik Technology, our mission to engineer high-performance software, and our leadership team.",
+      "metaKeywords": "about aarnik technology, it leadership, ahmedabad software company mission",
+      "bannerImage": "/images/about-banner.jpg",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 3,
+      "pageKey": "services",
+      "pageName": "Services",
+      "metaTitle": "Enterprise IT Services & Engineering Solutions | Aarnik Technology",
+      "metaDescription": "Explore our full spectrum of IT services including custom web development, mobile apps, AI automation, and cloud DevOps.",
+      "metaKeywords": "software services, web engineering, mobile development, flutter, nextjs, cloud",
+      "bannerImage": "/images/services-banner.jpg",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 4,
+      "pageKey": "internship",
+      "pageName": "Internship",
+      "metaTitle": "Technical Internship Programs in Ahmedabad with Stipend | Aarnik Technology",
+      "metaDescription": "Hands-on live project internship for IT/CE students in Python, MERN, Flutter, AI/ML, PHP, and Mobile App Development.",
+      "metaKeywords": "internship ahmedabad, it internship with stipend, live project training, mern internship",
+      "bannerImage": "/images/internship-banner.jpg",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 5,
+      "pageKey": "career",
+      "pageName": "Career / Hiring",
+      "metaTitle": "Career Opportunities & Job Openings | Join Aarnik Technology",
+      "metaDescription": "Build your career with Aarnik Technology. Explore current job openings for developers, UI/UX designers, and QA engineers.",
+      "metaKeywords": "it jobs ahmedabad, developer hiring, full stack engineer vacancy",
+      "bannerImage": "/images/career-banner.jpg",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 6,
+      "pageKey": "contact",
+      "pageName": "Contact Us",
+      "metaTitle": "Contact Aarnik Technology | Office Address, Phone & Email",
+      "metaDescription": "Get in touch with Aarnik Technology for project inquiries, custom quotations, or internship admissions.",
+      "metaKeywords": "contact aarnik technology, ahmedabad office address, phone number",
+      "bannerImage": "/images/contact-banner.jpg",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 7,
+      "pageKey": "our-apps",
+      "pageName": "Our Apps",
+      "metaTitle": "Mobile Apps & Digital Products | Aarnik Technology",
+      "metaDescription": "Browse enterprise and consumer mobile applications designed and engineered by Aarnik Technology.",
+      "metaKeywords": "mobile apps, android apps, ios applications, play store apps",
+      "bannerImage": "/images/apps-banner.jpg",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 8,
+      "pageKey": "our-clients",
+      "pageName": "Our Clients",
+      "metaTitle": "Our Global Clients & Enterprise Partners | Aarnik Technology",
+      "metaDescription": "Trusted by innovative startups and established enterprises across India, USA, UK, and Australia.",
+      "metaKeywords": "clients, partners, portfolio brands, enterprise customers",
+      "bannerImage": "/images/clients-banner.jpg",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    }
+  ],
+  "projectScripts": [
+    {
+      "id": 1,
+      "name": "Google Tag Manager (Container)",
+      "location": "After Head Start",
+      "scriptCode": "<!-- Google Tag Manager -->\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-AARNIK01');</script>\n<!-- End Google Tag Manager -->",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "name": "Google Analytics 4 (GA4)",
+      "location": "Before Head End",
+      "scriptCode": "<!-- Global site tag (gtag.js) - Google Analytics -->\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-AARNIKTECH26\"></script>\n<script>\n  window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n  gtag('config', 'G-AARNIKTECH26');\n</script>",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 3,
+      "name": "Meta / Facebook Pixel",
+      "location": "Before Head End",
+      "scriptCode": "<!-- Meta Pixel Code -->\n<script>\n!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', '984521748291038');\nfbq('track', 'PageView');\n</script>",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 4,
+      "name": "GTM Body Noscript Fallback",
+      "location": "After Body Start",
+      "scriptCode": "<!-- Google Tag Manager (noscript) -->\n<noscript><iframe src=\"https://www.googletagmanager.com/ns.html?id=GTM-AARNIK01\"\nheight=\"0\" width=\"0\" style=\"display:none;visibility:hidden\"></iframe></noscript>\n<!-- End Google Tag Manager (noscript) -->",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    }
+  ],
+  "themeColor": {
+    "sidebarBg": "#1f2937",
+    "sidebarFontMenu": "#9ca3af",
+    "activeMenuBg": "#0B3D91",
+    "activeMenuFont": "#ffffff",
+    "activeSubmenuBg": "#111827",
+    "activeSubmenuFont": "#60a5fa",
+    "isDefault": true,
+    "updatedAt": "2026-11-30T06:29:50.338Z"
+  },
+  "cronjobs": [
+    {
+      "id": 1,
+      "name": "Nightly Database Backup & Cloud Storage",
+      "command": "0 0 * * * curl -s https://aarniktechnology.com/api/admin/cronjobs/backup-db",
+      "schedule": "0 0 * * * (Daily midnight)",
+      "description": "Generates automated database snapshot and syncs to cloud storage",
+      "lastRun": "2026-11-26 00:00:02",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "name": "Inquiry & Candidate Digest Email",
+      "command": "0 9 * * * curl -s https://aarniktechnology.com/api/admin/cronjobs/daily-digest",
+      "schedule": "0 9 * * * (Daily at 9:00 AM)",
+      "description": "Summarizes all new client inquiries and internship applications for managers",
+      "lastRun": "2026-11-26 09:00:01",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 3,
+      "name": "Expired Session & Token Cleanup",
+      "command": "0 */6 * * * curl -s https://aarniktechnology.com/api/admin/cronjobs/clean-sessions",
+      "schedule": "0 */6 * * * (Every 6 hours)",
+      "description": "Purges expired JWT credentials and temporary upload directory cache",
+      "lastRun": "2026-11-26 06:00:01",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    }
+  ],
+  "userTypes": [
+    {
+      "id": 1,
+      "name": "Developer",
+      "slug": "developer",
+      "description": "Full administrative and system-level configuration access across code and database",
+      "permissions": {
+        "inquiry": {
+          "view": true,
+          "add": true,
+          "edit": true,
+          "delete": true
+        },
+        "services": {
+          "view": true,
+          "add": true,
+          "edit": true,
+          "delete": true
+        },
+        "internship": {
+          "view": true,
+          "add": true,
+          "edit": true,
+          "delete": true
+        },
+        "products": {
+          "view": true,
+          "add": true,
+          "edit": true,
+          "delete": true
+        },
+        "portfolio": {
+          "view": true,
+          "add": true,
+          "edit": true,
+          "delete": true
+        },
+        "blog": {
+          "view": true,
+          "add": true,
+          "edit": true,
+          "delete": true
+        },
+        "hiring": {
+          "view": true,
+          "add": true,
+          "edit": true,
+          "delete": true
+        },
+        "gallery": {
+          "view": true,
+          "add": true,
+          "edit": true,
+          "delete": true
+        },
+        "slider": {
+          "view": true,
+          "add": true,
+          "edit": true,
+          "delete": true
+        },
+        "our_app": {
+          "view": true,
+          "add": true,
+          "edit": true,
+          "delete": true
+        },
+        "testimonial": {
+          "view": true,
+          "add": true,
+          "edit": true,
+          "delete": true
+        },
+        "settings": {
+          "view": true,
+          "add": true,
+          "edit": true,
+          "delete": true
+        },
+        "users": {
+          "view": true,
+          "add": true,
+          "edit": true,
+          "delete": true
+        },
+        "locations": {
+          "view": true,
+          "add": true,
+          "edit": true,
+          "delete": true
+        }
+      },
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "name": "Admin",
+      "slug": "admin",
+      "description": "Corporate manager with access to manage all CMS modules and view inquiries",
+      "permissions": {
+        "inquiry": {
+          "view": true,
+          "add": true,
+          "edit": true,
+          "delete": true
+        },
+        "services": {
+          "view": true,
+          "add": true,
+          "edit": true,
+          "delete": true
+        },
+        "internship": {
+          "view": true,
+          "add": true,
+          "edit": true,
+          "delete": true
+        },
+        "products": {
+          "view": true,
+          "add": true,
+          "edit": true,
+          "delete": true
+        },
+        "portfolio": {
+          "view": true,
+          "add": true,
+          "edit": true,
+          "delete": true
+        },
+        "blog": {
+          "view": true,
+          "add": true,
+          "edit": true,
+          "delete": true
+        },
+        "hiring": {
+          "view": true,
+          "add": true,
+          "edit": true,
+          "delete": true
+        },
+        "gallery": {
+          "view": true,
+          "add": true,
+          "edit": true,
+          "delete": true
+        },
+        "slider": {
+          "view": true,
+          "add": true,
+          "edit": true,
+          "delete": true
+        },
+        "our_app": {
+          "view": true,
+          "add": true,
+          "edit": true,
+          "delete": true
+        },
+        "testimonial": {
+          "view": true,
+          "add": true,
+          "edit": true,
+          "delete": true
+        },
+        "settings": {
+          "view": true,
+          "add": false,
+          "edit": true,
+          "delete": false
+        },
+        "users": {
+          "view": true,
+          "add": true,
+          "edit": true,
+          "delete": false
+        },
+        "locations": {
+          "view": true,
+          "add": true,
+          "edit": true,
+          "delete": true
+        }
+      },
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 3,
+      "name": "Recipient",
+      "slug": "recipient",
+      "description": "Departmental viewer allowed to respond to incoming inquiries and candidate applications",
+      "permissions": {
+        "inquiry": {
+          "view": true,
+          "add": false,
+          "edit": true,
+          "delete": false
+        },
+        "services": {
+          "view": true,
+          "add": false,
+          "edit": false,
+          "delete": false
+        },
+        "internship": {
+          "view": true,
+          "add": false,
+          "edit": true,
+          "delete": false
+        },
+        "products": {
+          "view": true,
+          "add": false,
+          "edit": false,
+          "delete": false
+        },
+        "portfolio": {
+          "view": true,
+          "add": false,
+          "edit": false,
+          "delete": false
+        },
+        "blog": {
+          "view": true,
+          "add": false,
+          "edit": false,
+          "delete": false
+        },
+        "hiring": {
+          "view": true,
+          "add": false,
+          "edit": true,
+          "delete": false
+        },
+        "gallery": {
+          "view": true,
+          "add": false,
+          "edit": false,
+          "delete": false
+        },
+        "slider": {
+          "view": true,
+          "add": false,
+          "edit": false,
+          "delete": false
+        },
+        "our_app": {
+          "view": true,
+          "add": false,
+          "edit": false,
+          "delete": false
+        },
+        "testimonial": {
+          "view": true,
+          "add": false,
+          "edit": false,
+          "delete": false
+        },
+        "settings": {
+          "view": false,
+          "add": false,
+          "edit": false,
+          "delete": false
+        },
+        "users": {
+          "view": false,
+          "add": false,
+          "edit": false,
+          "delete": false
+        },
+        "locations": {
+          "view": true,
+          "add": false,
+          "edit": false,
+          "delete": false
+        }
+      },
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    }
+  ],
+  "adminUsers": [
+    {
+      "id": 1,
+      "name": "Mittu Prajapati",
+      "email": "admin@aarniktechnology.com",
+      "contact": "+91 95862 48516",
+      "userTypeId": 1,
+      "userTypeName": "Developer",
+      "remember": true,
+      "lastLogin": "26 Nov, 2026 10:43 AM",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "name": "Akash Padhiyar",
+      "email": "akash@aarniktechnology.com",
+      "contact": "+91 99786 21654",
+      "userTypeId": 2,
+      "userTypeName": "Admin",
+      "remember": true,
+      "lastLogin": "25 Nov, 2026 04:12 PM",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 3,
+      "name": "Admissions Desk",
+      "email": "admissions@aarniktechnology.com",
+      "contact": "+91 79 4890 2000",
+      "userTypeId": 3,
+      "userTypeName": "Recipient",
+      "remember": false,
+      "lastLogin": "24 Nov, 2026 11:30 AM",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    }
+  ],
+  "pageItems": [
+    {
+      "id": 1,
+      "name": "Pages",
+      "slug": "/admin/users/pages",
+      "groupName": "Role & User",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "name": "Page Access",
+      "slug": "/admin/users/access",
+      "groupName": "Role & User",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 3,
+      "name": "User Type",
+      "slug": "/admin/users/types",
+      "groupName": "Role & User",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 4,
+      "name": "User",
+      "slug": "/admin/users",
+      "groupName": "Role & User",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 5,
+      "name": "Activity logs",
+      "slug": "/admin/logs/activity",
+      "groupName": "Role & User",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 6,
+      "name": "Login logs",
+      "slug": "/admin/logs/login",
+      "groupName": "Role & User",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 7,
+      "name": "Change Password",
+      "slug": "/admin/profile/change-password",
+      "groupName": "Role & User",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 8,
+      "name": "Profile",
+      "slug": "/admin/profile",
+      "groupName": "Role & User",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 9,
+      "name": "Project Details",
+      "slug": "/admin/settings/project",
+      "groupName": "Setting",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 10,
+      "name": "SMTP Setting",
+      "slug": "/admin/settings/smtp",
+      "groupName": "Setting",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 11,
+      "name": "Social Media",
+      "slug": "/admin/settings/social-media",
+      "groupName": "Setting",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 12,
+      "name": "Counters",
+      "slug": "/admin/settings/counter",
+      "groupName": "Setting",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 13,
+      "name": "Receive Mail",
+      "slug": "/admin/settings/receive-mail",
+      "groupName": "Setting",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 14,
+      "name": "Meta & Banner",
+      "slug": "/admin/settings/meta-banner",
+      "groupName": "Setting",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 15,
+      "name": "Project Scripts",
+      "slug": "/admin/settings/project-scripts",
+      "groupName": "Setting",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 16,
+      "name": "Theme Color",
+      "slug": "/admin/settings/theme-color",
+      "groupName": "Setting",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 17,
+      "name": "Database",
+      "slug": "/admin/settings/database",
+      "groupName": "Setting",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 18,
+      "name": "Cronjobs",
+      "slug": "/admin/settings/cronjobs",
+      "groupName": "Setting",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 19,
+      "name": "Country",
+      "slug": "/admin/locations/country",
+      "groupName": "Location",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 20,
+      "name": "State",
+      "slug": "/admin/locations/state",
+      "groupName": "Location",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 21,
+      "name": "City",
+      "slug": "/admin/locations/city",
+      "groupName": "Location",
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    }
+  ],
+  "countries": [
+    {
+      "id": 1,
+      "name": "India",
+      "code": "IN",
+      "phoneCode": "+91",
+      "sequence": 1,
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "name": "United States",
+      "code": "US",
+      "phoneCode": "+1",
+      "sequence": 2,
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 3,
+      "name": "United Kingdom",
+      "code": "GB",
+      "phoneCode": "+44",
+      "sequence": 3,
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 4,
+      "name": "Canada",
+      "code": "CA",
+      "phoneCode": "+1",
+      "sequence": 4,
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 5,
+      "name": "Australia",
+      "code": "AU",
+      "phoneCode": "+61",
+      "sequence": 5,
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 6,
+      "name": "Germany",
+      "code": "DE",
+      "phoneCode": "+49",
+      "sequence": 6,
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    }
+  ],
+  "states": [
+    {
+      "id": 1,
+      "countryId": 1,
+      "countryName": "India",
+      "name": "Gujarat",
+      "sequence": 1,
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "countryId": 1,
+      "countryName": "India",
+      "name": "Maharashtra",
+      "sequence": 2,
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 3,
+      "countryId": 1,
+      "countryName": "India",
+      "name": "Karnataka",
+      "sequence": 3,
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 4,
+      "countryId": 1,
+      "countryName": "India",
+      "name": "Rajasthan",
+      "sequence": 4,
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 5,
+      "countryId": 2,
+      "countryName": "United States",
+      "name": "California",
+      "sequence": 1,
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 6,
+      "countryId": 2,
+      "countryName": "United States",
+      "name": "Texas",
+      "sequence": 2,
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 7,
+      "countryId": 2,
+      "countryName": "United States",
+      "name": "New York",
+      "sequence": 3,
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 8,
+      "countryId": 3,
+      "countryName": "United Kingdom",
+      "name": "England",
+      "sequence": 1,
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    }
+  ],
+  "cities": [
+    {
+      "id": 1,
+      "countryId": 1,
+      "countryName": "India",
+      "stateId": 1,
+      "stateName": "Gujarat",
+      "name": "Ahmedabad",
+      "sequence": 1,
+      "isDeparture": true,
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "countryId": 1,
+      "countryName": "India",
+      "stateId": 1,
+      "stateName": "Gujarat",
+      "name": "Surat",
+      "sequence": 2,
+      "isDeparture": true,
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 3,
+      "countryId": 1,
+      "countryName": "India",
+      "stateId": 1,
+      "stateName": "Gujarat",
+      "name": "Vadodara",
+      "sequence": 3,
+      "isDeparture": false,
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 4,
+      "countryId": 1,
+      "countryName": "India",
+      "stateId": 1,
+      "stateName": "Gujarat",
+      "name": "Rajkot",
+      "sequence": 4,
+      "isDeparture": false,
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 5,
+      "countryId": 1,
+      "countryName": "India",
+      "stateId": 1,
+      "stateName": "Gujarat",
+      "name": "Gandhinagar",
+      "sequence": 5,
+      "isDeparture": true,
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 6,
+      "countryId": 1,
+      "countryName": "India",
+      "stateId": 2,
+      "stateName": "Maharashtra",
+      "name": "Mumbai",
+      "sequence": 1,
+      "isDeparture": true,
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 7,
+      "countryId": 1,
+      "countryName": "India",
+      "stateId": 2,
+      "stateName": "Maharashtra",
+      "name": "Pune",
+      "sequence": 2,
+      "isDeparture": false,
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 8,
+      "countryId": 1,
+      "countryName": "India",
+      "stateId": 3,
+      "stateName": "Karnataka",
+      "name": "Bengaluru",
+      "sequence": 1,
+      "isDeparture": true,
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 9,
+      "countryId": 2,
+      "countryName": "United States",
+      "stateId": 5,
+      "stateName": "California",
+      "name": "San Francisco",
+      "sequence": 1,
+      "isDeparture": true,
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    },
+    {
+      "id": 10,
+      "countryId": 2,
+      "countryName": "United States",
+      "stateId": 5,
+      "stateName": "California",
+      "name": "San Jose",
+      "sequence": 2,
+      "isDeparture": false,
+      "status": "Active",
+      "createdAt": "2026-01-10T10:00:00Z"
+    }
+  ],
+  "smtpSettings": {
+    "host": "smtp.gmail.com",
+    "port": 587,
+    "encryption": "TLS",
+    "username": "info@aarniktechnology.com",
+    "password": "••••••••••••",
+    "fromEmail": "no-reply@aarniktechnology.com",
+    "fromName": "Aarnik Technology",
+    "updatedAt": "2026-11-30T06:29:50.338Z"
+  }
+}

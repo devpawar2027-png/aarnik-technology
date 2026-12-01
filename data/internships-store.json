@@ -1,0 +1,938 @@
+{
+  "initialized": true,
+  "categories": [
+    {
+      "id": 1,
+      "name": "Python Internship",
+      "slug": "python-internship",
+      "description": "Master Python programming, backend scripting, automation & frameworks",
+      "icon": "Terminal",
+      "isActive": true,
+      "sequence": 10,
+      "status": "Active",
+      "metaAuthor": "Aarnik Technology",
+      "metaTitle": "Python Internship in Ahmedabad - Aarnik Technology",
+      "metaKeywords": "python internship, it internship ahmedabad, live project training, aarnik technology",
+      "metaDescription": "Master Python programming, backend scripting, automation & frameworks",
+      "createdAt": "2026-11-27T10:33:33.985Z",
+      "updatedAt": "2026-11-27T10:33:33.985Z"
+    },
+    {
+      "id": 2,
+      "name": "MERN Stack Internship",
+      "slug": "mern-stack-internship",
+      "description": "MongoDB, Express.js, React.js & Node.js full stack development",
+      "icon": "Layers",
+      "isActive": true,
+      "sequence": 20,
+      "status": "Active",
+      "metaAuthor": "Aarnik Technology",
+      "metaTitle": "MERN Stack Internship in Ahmedabad - Aarnik Technology",
+      "metaKeywords": "mern stack internship, it internship ahmedabad, live project training, aarnik technology",
+      "metaDescription": "MongoDB, Express.js, React.js & Node.js full stack development",
+      "createdAt": "2026-11-27T10:33:33.985Z",
+      "updatedAt": "2026-11-27T10:33:33.985Z"
+    },
+    {
+      "id": 3,
+      "name": "React.js Internship",
+      "slug": "reactjs-internship",
+      "description": "Build scalable client-side web apps with React 19, Redux & Tailwind CSS",
+      "icon": "Code2",
+      "isActive": true,
+      "sequence": 30,
+      "status": "Active",
+      "metaAuthor": "Aarnik Technology",
+      "metaTitle": "React.js Internship in Ahmedabad - Aarnik Technology",
+      "metaKeywords": "react.js internship, it internship ahmedabad, live project training, aarnik technology",
+      "metaDescription": "Build scalable client-side web apps with React 19, Redux & Tailwind CSS",
+      "createdAt": "2026-11-27T10:33:33.985Z",
+      "updatedAt": "2026-11-27T10:33:33.985Z"
+    },
+    {
+      "id": 4,
+      "name": "Flutter Internship",
+      "slug": "flutter-internship",
+      "description": "Cross-platform mobile application engineering for Android and iOS",
+      "icon": "Smartphone",
+      "isActive": true,
+      "sequence": 40,
+      "status": "Active",
+      "metaAuthor": "Aarnik Technology",
+      "metaTitle": "Flutter Internship in Ahmedabad - Aarnik Technology",
+      "metaKeywords": "flutter internship, it internship ahmedabad, live project training, aarnik technology",
+      "metaDescription": "Cross-platform mobile application engineering for Android and iOS",
+      "createdAt": "2026-11-27T10:33:33.985Z",
+      "updatedAt": "2026-11-27T10:33:33.985Z"
+    },
+    {
+      "id": 5,
+      "name": "Django Internship",
+      "slug": "django-internship",
+      "description": "Robust Python web development with Django, ORM & REST APIs",
+      "icon": "Server",
+      "isActive": true,
+      "sequence": 50,
+      "status": "Active",
+      "metaAuthor": "Aarnik Technology",
+      "metaTitle": "Django Internship in Ahmedabad - Aarnik Technology",
+      "metaKeywords": "django internship, it internship ahmedabad, live project training, aarnik technology",
+      "metaDescription": "Robust Python web development with Django, ORM & REST APIs",
+      "createdAt": "2026-11-27T10:33:33.985Z",
+      "updatedAt": "2026-11-27T10:33:33.985Z"
+    },
+    {
+      "id": 6,
+      "name": "Angular Internship",
+      "slug": "angular-internship",
+      "description": "Enterprise single-page web app architecture using TypeScript & Angular",
+      "icon": "Boxes",
+      "isActive": true,
+      "sequence": 60,
+      "status": "Active",
+      "metaAuthor": "Aarnik Technology",
+      "metaTitle": "Angular Internship in Ahmedabad - Aarnik Technology",
+      "metaKeywords": "angular internship, it internship ahmedabad, live project training, aarnik technology",
+      "metaDescription": "Enterprise single-page web app architecture using TypeScript & Angular",
+      "createdAt": "2026-11-27T10:33:33.985Z",
+      "updatedAt": "2026-11-27T10:33:33.985Z"
+    },
+    {
+      "id": 7,
+      "name": "Node.js Internship",
+      "slug": "nodejs-internship",
+      "description": "Asynchronous backend engineering, microservices & REST APIs",
+      "icon": "Cpu",
+      "isActive": true,
+      "sequence": 70,
+      "status": "Active",
+      "metaAuthor": "Aarnik Technology",
+      "metaTitle": "Node.js Internship in Ahmedabad - Aarnik Technology",
+      "metaKeywords": "node.js internship, it internship ahmedabad, live project training, aarnik technology",
+      "metaDescription": "Asynchronous backend engineering, microservices & REST APIs",
+      "createdAt": "2026-11-27T10:33:33.985Z",
+      "updatedAt": "2026-11-27T10:33:33.985Z"
+    },
+    {
+      "id": 8,
+      "name": "PHP Internship",
+      "slug": "php-internship",
+      "description": "Modern PHP 8, Laravel framework & relational database engineering",
+      "icon": "FileCode",
+      "isActive": true,
+      "sequence": 80,
+      "status": "Active",
+      "metaAuthor": "Aarnik Technology",
+      "metaTitle": "PHP Internship in Ahmedabad - Aarnik Technology",
+      "metaKeywords": "php internship, it internship ahmedabad, live project training, aarnik technology",
+      "metaDescription": "Modern PHP 8, Laravel framework & relational database engineering",
+      "createdAt": "2026-11-27T10:33:33.985Z",
+      "updatedAt": "2026-11-27T10:33:33.985Z"
+    },
+    {
+      "id": 9,
+      "name": "Java Internship",
+      "slug": "java-internship",
+      "description": "Core Java, Spring Boot, microservices architecture & enterprise OOP",
+      "icon": "FileCode2",
+      "isActive": true,
+      "sequence": 90,
+      "status": "Active",
+      "metaAuthor": "Aarnik Technology",
+      "metaTitle": "Java Internship in Ahmedabad - Aarnik Technology",
+      "metaKeywords": "java internship, it internship ahmedabad, live project training, aarnik technology",
+      "metaDescription": "Core Java, Spring Boot, microservices architecture & enterprise OOP",
+      "createdAt": "2026-11-27T10:33:33.985Z",
+      "updatedAt": "2026-11-27T10:33:33.985Z"
+    },
+    {
+      "id": 10,
+      "name": "UI/UX Design Internship",
+      "slug": "ui-ux-design-internship",
+      "description": "Human-centered UX research, wireframing & high-fidelity Figma prototypes",
+      "icon": "Palette",
+      "isActive": true,
+      "sequence": 100,
+      "status": "Active",
+      "metaAuthor": "Aarnik Technology",
+      "metaTitle": "UI/UX Design Internship in Ahmedabad - Aarnik Technology",
+      "metaKeywords": "ui/ux design internship, it internship ahmedabad, live project training, aarnik technology",
+      "metaDescription": "Human-centered UX research, wireframing & high-fidelity Figma prototypes",
+      "createdAt": "2026-11-27T10:33:33.985Z",
+      "updatedAt": "2026-11-27T10:33:33.985Z"
+    },
+    {
+      "id": 11,
+      "name": "Data Science Internship",
+      "slug": "data-science-internship",
+      "description": "Data analytics, Pandas, NumPy, statistical modeling & visualization",
+      "icon": "Database",
+      "isActive": true,
+      "sequence": 110,
+      "status": "Active",
+      "metaAuthor": "Aarnik Technology",
+      "metaTitle": "Data Science Internship in Ahmedabad - Aarnik Technology",
+      "metaKeywords": "data science internship, it internship ahmedabad, live project training, aarnik technology",
+      "metaDescription": "Data analytics, Pandas, NumPy, statistical modeling & visualization",
+      "createdAt": "2026-11-27T10:33:33.985Z",
+      "updatedAt": "2026-11-27T10:33:33.985Z"
+    },
+    {
+      "id": 12,
+      "name": "Machine Learning Internship",
+      "slug": "machine-learning-internship",
+      "description": "Supervised & unsupervised ML algorithms, Scikit-Learn & neural networks",
+      "icon": "Sparkles",
+      "isActive": true,
+      "sequence": 120,
+      "status": "Active",
+      "metaAuthor": "Aarnik Technology",
+      "metaTitle": "Machine Learning Internship in Ahmedabad - Aarnik Technology",
+      "metaKeywords": "machine learning internship, it internship ahmedabad, live project training, aarnik technology",
+      "metaDescription": "Supervised & unsupervised ML algorithms, Scikit-Learn & neural networks",
+      "createdAt": "2026-11-27T10:33:33.985Z",
+      "updatedAt": "2026-11-27T10:33:33.985Z"
+    },
+    {
+      "id": 13,
+      "name": "Web Development Internship",
+      "slug": "web-development-internship",
+      "description": "Modern responsive web development with HTML5, CSS3, JS & Next.js",
+      "icon": "Globe",
+      "isActive": true,
+      "sequence": 130,
+      "status": "Active",
+      "metaAuthor": "Aarnik Technology",
+      "metaTitle": "Web Development Internship in Ahmedabad - Aarnik Technology",
+      "metaKeywords": "web development internship, it internship ahmedabad, live project training, aarnik technology",
+      "metaDescription": "Modern responsive web development with HTML5, CSS3, JS & Next.js",
+      "createdAt": "2026-11-27T10:33:33.985Z",
+      "updatedAt": "2026-11-27T10:33:33.985Z"
+    },
+    {
+      "id": 14,
+      "name": "Full Stack Development Internship",
+      "slug": "full-stack-development-internship",
+      "description": "Complete end-to-end web & mobile product architecture and deployment",
+      "icon": "Monitor",
+      "isActive": true,
+      "sequence": 140,
+      "status": "Active",
+      "metaAuthor": "Aarnik Technology",
+      "metaTitle": "Full Stack Development Internship in Ahmedabad - Aarnik Technology",
+      "metaKeywords": "full stack development internship, it internship ahmedabad, live project training, aarnik technology",
+      "metaDescription": "Complete end-to-end web & mobile product architecture and deployment",
+      "createdAt": "2026-11-27T10:33:33.985Z",
+      "updatedAt": "2026-11-27T10:33:33.985Z"
+    }
+  ],
+  "internships": [
+    {
+      "id": 18,
+      "title": "dddd",
+      "slug": "dddd",
+      "companyName": "Aarnik Technology",
+      "companyLogo": "/images/logo.png",
+      "image": "/uploads/internships/thumbnail-1796016821643-fttssm.jpg",
+      "categoryId": 2,
+      "shortDescription": "gbgbcb",
+      "description": "{\"overview\":\"bvcxvbcvb\",\"metaTitle\":\"d in Ahmedabad | Aarnik Technology\",\"metaDescription\":\"gbgbcb\",\"metaKeywords\":\"\",\"banner\":\"/uploads/internships/banner-1796016821643-sf1uwq.jpg\",\"thumbnail\":\"/uploads/internships/thumbnail-1796016821643-fttssm.jpg\",\"brochure\":\"\",\"youtubeImage\":\"\",\"youtubeLink\":\"\",\"section1Title\":\"Includes\",\"section1Content\":\"\",\"section2Title\":\"Prerequisites\",\"section2Content\":\"\",\"section3Title\":\"Offers (Sidebar)\",\"section3Content\":\"\"}",
+      "responsibilities": "[]",
+      "requirements": "[]",
+      "eligibility": "[]",
+      "duration": "3 Months",
+      "mode": "Hybrid",
+      "location": "Ahmedabad, Gujarat",
+      "internshipType": "Paid",
+      "stipend": "Performance-based Stipend",
+      "availablePositions": 5,
+      "applicationDeadline": null,
+      "selectionProcess": "[]",
+      "benefits": "[]",
+      "certificateDetails": "Official Verified Internship Experience Certificate by Aarnik Technology.",
+      "status": "Active",
+      "isPublished": true,
+      "createdAt": "2026-11-30T05:33:41.657Z",
+      "updatedAt": "2026-11-30T05:33:41.657Z"
+    },
+    {
+      "id": 101,
+      "title": "Python Internship in Ahmedabad",
+      "slug": "python-internship-in-ahmedabad",
+      "companyName": "Aarnik Technology",
+      "companyLogo": "/images/logo.png",
+      "image": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80",
+      "categoryId": 1,
+      "category": {
+        "id": 1,
+        "name": "Python Internship",
+        "slug": "python-internship",
+        "description": "Master Python programming, backend scripting, automation & frameworks",
+        "icon": "Terminal",
+        "isActive": true
+      },
+      "shortDescription": "Comprehensive industry-oriented Python internship in Ahmedabad covering Core Python, OOPs, Django web framework, relational database design, and hands-on live client project training with 100% placement support.",
+      "description": "{\"metaTitle\":\"Python Internship in Ahmedabad | Live Project Python Training\",\"metaDescription\":\"Join the premier Python Internship in Ahmedabad at Aarnik Technology. Learn Core Python, OOP, Django, MySQL, and REST APIs with live client projects and 100% placement support.\",\"metaKeywords\":\"python internship in ahmedabad, python training ahmedabad, django internship, python live project training, python certification ahmedabad, gtu python project\",\"banner\":\"https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1920&q=80\",\"thumbnail\":\"https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80\",\"brochure\":\"https://www.aarniktechnology.com/brochures/python-internship-curriculum.pdf\",\"youtubeImage\":\"https://img.youtube.com/vi/jf4-3x7ybNc/maxresdefault.jpg\",\"youtubeLink\":\"https://youtu.be/jf4-3x7ybNc\",\"overview\":\"Welcome to the most comprehensive and practical Python Internship Program in Ahmedabad by Aarnik Technology.\\n\\nPython is recognized as the world's fastest-growing and most versatile programming language, dominating web development, data engineering, artificial intelligence, and cloud automation. Our internship program is specifically engineered to bridge the gap between academic theory and enterprise software development standards.\\n\\n### Who Should Apply?\\n• Students pursuing BE / B.Tech (Computer Engineering, IT), MCA, MSc IT, BCA, or Diploma.\\n• Final-year engineering students seeking authorized GTU / University live capstone projects.\\n• Fresh graduates looking to kickstart high-paying careers as Python Developers, Backend Engineers, and Full-Stack Specialists.\\n\\n### Program Highlights:\\n• 100% Practical & Live Project-Driven Learning.\\n• 1-on-1 Mentorship from Senior Software Engineers with 10+ years of enterprise experience.\\n• Real-world database architecture with MySQL, PostgreSQL, and SQLite.\\n• Modern Web Frameworks: In-depth Django MVT Architecture and Flask Microframework.\\n• Industry-standard Git workflows, Agile sprints, and automated code review processes.\\n• Flexible training modes available in Classroom (Navrangpura, Ahmedabad) and Hybrid options.\",\"section1Title\":\"Course Curriculum & Syllabus\",\"section1Content\":\"### Module 1: Python Foundations & Core Fundamentals\\n• Introduction to Python, Python Interpreter, and Virtual Environments (venv)\\n• Variables, Dynamic Typing, Operators, and String Manipulation\\n• Control Flow: If-Else Conditionals, Match-Case, While & For Loops\\n• Built-in Data Structures: Lists, Tuples, Sets, and Dictionaries with Comprehensions\\n• Functions: Positional/Keyword Arguments, *args, **kwargs, Lambda functions, and Scope\\n\\n### Module 2: Object-Oriented Programming (OOPs) in Python\\n• Classes, Objects, Attributes, and Constructors (__init__)\\n• Inheritance (Single, Multiple, Multi-level, Hierarchical)\\n• Polymorphism, Method Overriding, and Operator Overloading\\n• Encapsulation, Data Hiding, and Public/Private Member conventions\\n• Abstract Classes, Interfaces, and Magic/Dunder Methods (__str__, __repr__, __len__)\\n\\n### Module 3: Advanced Python & Error Handling\\n• Exception Handling: try, except, else, finally blocks and Custom Exceptions\\n• File I/O: Reading and Writing Text, JSON, and CSV Files\\n• Regular Expressions (re module) for Data Validation & Pattern Matching\\n• Functional Programming: map(), filter(), reduce(), and Generators (yield)\\n• Decorators and Context Managers (with statement)\\n\\n### Module 4: Relational Database Architecture & MySQL Integration\\n• Database Design: Tables, Primary Keys, Foreign Keys, Normalization\\n• MySQL Connectivity with Python (mysql-connector-python / PyMySQL)\\n• CRUD Operations (Create, Read, Update, Delete) with parameterized queries\\n• SQL Transactions, Commit, Rollback, and Connection Pooling\\n\\n### Module 5: Enterprise Web Development with Django Framework\\n• Django Architecture: Model-View-Template (MVT) Pattern\\n• Django Settings, Applications, URL Routing, and Static Assets\\n• Django ORM: Defining Models, Migrations, QuerySets, Relationships (OneToOne, ForeignKey, ManyToMany)\\n• Django Forms, ModelForms, and Server-Side CSRF Validation\\n• User Authentication System: Signup, Login, Password Reset, and Role-Based Permissions\\n• Django Built-in Admin Interface Customization\\n\\n### Module 6: RESTful API Development (Django REST Framework - DRF)\\n• Principles of REST Architecture and HTTP Methods (GET, POST, PUT, PATCH, DELETE)\\n• Serializers and ModelSerializers in DRF\\n• API Views, ViewSets, and Routers\\n• Token Authentication, JWT (JSON Web Tokens), and Permissions\\n• Postman API Testing, Documentation, and Response Status Codes\\n\\n### Module 7: Version Control, Testing & Cloud Deployment\\n• Git Fundamentals: Branching, Merging, Resolving Conflicts, and Pull Requests\\n• GitHub Collaboration: Managing issues, code reviews, and releases\\n• Unit Testing with unittest and PyTest\\n• Production Deployment: WSGI/ASGI servers (Gunicorn, Uvicorn), Nginx reverse proxy, and Linux VPS hosting\",\"section2Title\":\"Live Industry Projects\",\"section2Content\":\"During the internship, every student develops and deploys production-ready software applications:\\n\\n### 1. Enterprise E-Commerce Platform\\nA full-stack online shopping marketplace featuring:\\n• Product catalogs with faceted category search and filtering\\n• Dynamic shopping cart, wishlist, and session management\\n• Secure checkout with Razorpay / Stripe payment gateway integration\\n• Admin dashboard for inventory tracking, order management, and automated sales reporting\\n\\n### 2. ERP & Inventory Management System\\nA robust business management suite featuring:\\n• Role-based access control (Admin, Manager, Staff)\\n• Stock in/out workflows, vendor tracking, and barcode scanning support\\n• Automated PDF invoice generation and email receipt notifications\\n• Multi-branch warehouse analytics with chart visualizations\\n\\n### 3. AI-Powered Customer Analytics & Microservices\\nA modern Python microservice featuring:\\n• Background tasks and asynchronous processing\\n• REST API endpoints serving customer sentiment and behavioral telemetry\\n• Clean Docker containerization and continuous integration (CI) workflows\\n\\n### 4. University / GTU Final Semester Capstone Project\\n• Complete documentation support, including System Requirement Specification (SRS), Entity-Relationship (ER) Diagrams, Data Flow Diagrams (DFD), and UML class diagrams for university submission.\",\"section3Title\":\"Certification & Career Support\",\"section3Content\":\"### 1. Authorized Corporate Certificate\\nUpon completion, you will receive an official, verifiable Internship Experience Letter and Certificate from Aarnik Technology recognizing your technical contributions on live production projects.\\n\\n### 2. 100% Placement & Career Assistance\\n• Dedicated HR and placement team providing interview opportunities at leading IT firms across Ahmedabad, Gandhinagar, and pan-India.\\n• Professional Resume and LinkedIn Profile Optimization highlighting real-world tech stacks.\\n• Technical Mock Interviews replicating actual hiring rounds of product and service companies.\\n• Coding challenge evaluations covering Data Structures and Algorithms (DSA) in Python.\\n\\n### 3. College & University Project Approvals\\n• Official Internship Joining Letter on Aarnik Technology corporate letterhead for your college/university.\\n• Bi-weekly progress review sign-offs and Mid-term evaluation approvals.\\n• Final project completion sign-off and recommendation letters from technical leads.\"}",
+      "responsibilities": [
+        "Develop real-world web applications and backend APIs using Python and Django.",
+        "Architect relational database schemas, write SQL queries, and optimize performance in MySQL.",
+        "Collaborate with senior technical leads and mentors in an Agile software development environment.",
+        "Conduct code reviews, write automated unit tests, and maintain version-controlled code on GitHub."
+      ],
+      "requirements": [
+        "Basic familiarity with programming logic, variables, and problem-solving.",
+        "Basic knowledge of HTML, CSS, and web fundamentals is advantageous.",
+        "Passion for software development, backend architectures, and enterprise technology.",
+        "Willingness to learn, code daily, and collaborate in team environments."
+      ],
+      "eligibility": [
+        "BE / B.Tech / BCA / MCA / MSc IT / Diploma engineering students and fresh graduates.",
+        "Final-year students seeking 6th/8th semester live industrial project training (GTU & private universities).",
+        "Available for 3 to 6 months in Ahmedabad (Navrangpura) or Hybrid."
+      ],
+      "duration": "3 - 6 Months",
+      "mode": "Hybrid",
+      "location": "Ahmedabad, Gujarat",
+      "internshipType": "Paid",
+      "stipend": "₹10,000 - ₹15,000 / month (Performance-based)",
+      "availablePositions": 8,
+      "applicationDeadline": "2026-12-31",
+      "selectionProcess": [
+        "Online / In-person Application Review",
+        "Basic Python / Technical Aptitude Screening",
+        "Interactive Technical & Mentorship Discussion",
+        "Internship Offer Letter & Project Allocation"
+      ],
+      "benefits": [
+        "Live client project development experience on enterprise-grade codebases",
+        "1-on-1 mentorship by senior engineers with 10+ years industry experience",
+        "Authorized Internship Completion Certificate from Aarnik Technology",
+        "100% Placement Assistance with resume optimization & mock technical interviews",
+        "University / GTU Capstone Project Report guidance and approval"
+      ],
+      "certificateDetails": "Official Verified Experience Certificate & Letter of Recommendation by Aarnik Technology.",
+      "status": "Active",
+      "isPublished": true,
+      "createdAt": "2026-11-04T10:00:00Z"
+    },
+    {
+      "id": 1,
+      "title": "React.js & Next.js Frontend Developer Internship",
+      "slug": "reactjs-nextjs-frontend-developer-internship",
+      "companyName": "Aarnik Technology",
+      "companyLogo": "/images/logo.png",
+      "image": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=1200&q=80",
+      "categoryId": 3,
+      "category": {
+        "id": 3,
+        "name": "React.js Internship",
+        "slug": "reactjs-internship",
+        "description": "Build scalable client-side web apps with React 19, Redux & Tailwind CSS",
+        "icon": "Code2",
+        "isActive": true
+      },
+      "shortDescription": "Work on live enterprise web dashboards, server components, and responsive customer-facing interfaces using React 19, Next.js App Router, and Tailwind CSS.",
+      "description": "\n### Internship Overview\nAarnik Technology is offering a high-impact, hands-on **React.js & Next.js Frontend Developer Internship** at our Ahmedabad engineering facility (with Hybrid flexibility). You will work alongside our senior software engineers, turning interactive Figma prototypes into fast, accessible, and responsive production web applications.\n\n### What You Will Learn & Build\n- Modern React 19 architectural principles: Server Components, Client Components, and Actions.\n- Performance optimization: Core Web Vitals, code-splitting, image optimization, and caching.\n- State management with React Hooks, Zustand, and Context API.\n- Integrating RESTful endpoints and real-time WebSockets with MySQL backend systems.\n    ",
+      "responsibilities": [
+        "Translate high-fidelity Figma designs into pixel-perfect React & Next.js components",
+        "Collaborate with backend engineers to integrate REST APIs and stateful payloads",
+        "Write clean, modular, and maintainable TypeScript code with strict type-safety",
+        "Ensure cross-browser compatibility and mobile responsiveness across all devices",
+        "Participate in daily agile standups, sprint reviews, and pair-programming sessions"
+      ],
+      "requirements": [
+        "Strong foundational grasp of JavaScript (ES6+), HTML5, and CSS3",
+        "Hands-on familiarity with React.js basics: Components, Props, State, and Hooks",
+        "Understanding of Git version control (branches, commits, pull requests)",
+        "Eagerness to learn Next.js App Router, Tailwind CSS, and TypeScript",
+        "Strong analytical mindset and attention to visual detail"
+      ],
+      "eligibility": [
+        "B.Tech / B.E. (Computer Science, IT), BCA, MCA, or related tech degree",
+        "Final year students, recent graduates, or passionate self-taught developers",
+        "Available for a minimum duration of 3 to 6 months"
+      ],
+      "duration": "3 Months",
+      "mode": "Hybrid",
+      "location": "Ahmedabad, Gujarat (Hybrid)",
+      "internshipType": "Paid",
+      "stipend": "₹8,000 - ₹12,000 / month",
+      "availablePositions": 5,
+      "applicationDeadline": "2026-12-15",
+      "selectionProcess": [
+        "Online Technical Screening & Portfolio Review",
+        "Short Coding Assessment / Component Challenge",
+        "Technical Video / In-Person Interview with Tech Lead",
+        "Offer Letter & Onboarding"
+      ],
+      "benefits": [
+        "Live Industry Project Experience on Enterprise Software",
+        "Mentorship from Senior Solutions Architects",
+        "Authorized Internship Completion Certificate",
+        "Letter of Recommendation (LOR) for top performers",
+        "Pre-Placement Offer (PPO) opportunity for full-time employment"
+      ],
+      "certificateDetails": "Official Verified Internship Experience Certificate with Project Verification ID issued by Aarnik Technology.",
+      "status": "Active",
+      "isPublished": true,
+      "createdAt": "2026-10-25T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "title": "Flutter Cross-Platform Mobile App Development Internship",
+      "slug": "flutter-cross-platform-mobile-app-internship",
+      "companyName": "Aarnik Technology",
+      "companyLogo": "/images/logo.png",
+      "image": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80",
+      "categoryId": 4,
+      "category": {
+        "id": 4,
+        "name": "Flutter Internship",
+        "slug": "flutter-internship",
+        "description": "Cross-platform mobile application engineering for Android and iOS",
+        "icon": "Smartphone",
+        "isActive": true
+      },
+      "shortDescription": "Build smooth 60fps native iOS and Android mobile apps from a single codebase using Flutter, Dart, BLoC state management, and Firebase.",
+      "description": "\n### Internship Overview\nJoin our mobile division to develop high-performance iOS and Android applications. As a Flutter intern at Aarnik Technology, you will engineer native-feeling UI components, implement offline caching, integrate camera/location hardware APIs, and publish builds to real test devices.\n\n### What You Will Build\n- Complete commercial mobile applications with smooth transitions and micro-interactions.\n- State management implementations utilizing BLoC and Provider.\n- Push notifications, biometric login, and secure payment gateway integrations.\n    ",
+      "responsibilities": [
+        "Develop responsive mobile UI widgets adhering to Material 3 and iOS Cupertino guidelines",
+        "Implement robust state management using BLoC or Riverpod",
+        "Integrate cloud backends via Firebase and custom RESTful APIs",
+        "Perform cross-device testing on Android and iOS hardware",
+        "Debug platform-specific anomalies and profile rendering performance"
+      ],
+      "requirements": [
+        "Basic understanding of Dart programming language and Object-Oriented Programming (OOP)",
+        "Experience with Flutter widgets, layouts, and stateful vs stateless concepts",
+        "Familiarity with consuming JSON APIs using HTTP / Dio packages",
+        "Basic experience using Android Studio or VS Code for mobile debugging"
+      ],
+      "eligibility": [
+        "Students pursuing B.E., B.Tech, MCA, MSc IT, or BCA",
+        "Candidates looking for final-semester mandatory academic internship",
+        "Prior academic or personal Flutter project in GitHub portfolio"
+      ],
+      "duration": "6 Months",
+      "mode": "Offline",
+      "location": "Ahmedabad, Gujarat",
+      "internshipType": "Paid",
+      "stipend": "₹10,000 - ₹15,000 / month",
+      "availablePositions": 4,
+      "applicationDeadline": "2026-12-20",
+      "selectionProcess": [
+        "Profile & GitHub Review",
+        "Practical Mobile UI Task",
+        "Technical Discussion with Mobile Lead",
+        "Final Selection"
+      ],
+      "benefits": [
+        "Deploy commercial applications to Google Play Store & Apple TestFlight",
+        "Direct 1-on-1 mentorship from senior Flutter leads",
+        "Modern development workstations and test mobile devices provided",
+        "Pre-Placement Offer (PPO) upon successful completion"
+      ],
+      "certificateDetails": "Industry-accredited Mobile Engineering Internship Certificate by Aarnik Technology.",
+      "status": "Active",
+      "isPublished": true,
+      "createdAt": "2026-10-26T10:00:00Z"
+    },
+    {
+      "id": 3,
+      "title": "Python & Django Backend Engineering Internship",
+      "slug": "python-django-backend-engineering-internship",
+      "companyName": "Aarnik Technology",
+      "companyLogo": "/images/logo.png",
+      "image": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80",
+      "categoryId": 5,
+      "category": {
+        "id": 5,
+        "name": "Django Internship",
+        "slug": "django-internship",
+        "description": "Robust Python web development with Django, ORM & REST APIs",
+        "icon": "Server",
+        "isActive": true
+      },
+      "shortDescription": "Master Python backend development, Django REST Framework (DRF), relational database modeling in MySQL, and secure authentication.",
+      "description": "\n### Internship Overview\nStep into the world of scalable backend systems. You will engineer database models, write optimized SQL queries, create RESTful API endpoints, implement JWT authorization, and work with Celery background task workers.\n\n### Core Tech Covered\n- Python 3.12+, Django & Django REST Framework (DRF).\n- Relational schema architecture with MySQL / PostgreSQL.\n- API testing with Postman and automated unit testing in PyTest.\n- Docker containers and cloud deployment fundamentals.\n    ",
+      "responsibilities": [
+        "Design clean relational models and migrations for enterprise database schemas",
+        "Develop secure, well-documented REST APIs using Django REST Framework",
+        "Implement role-based authorization (RBAC) and data sanitization",
+        "Write automated unit tests to verify API response status codes and schema integrity",
+        "Work closely with frontend engineers to debug payload integration issues"
+      ],
+      "requirements": [
+        "Proficient in Python core syntax: data structures, OOP, decorators, and file I/O",
+        "Familiarity with Django MVT architecture or web backend fundamentals",
+        "Basic understanding of SQL queries: SELECT, JOIN, GROUP BY, and indexing",
+        "Experience with Git version control"
+      ],
+      "eligibility": [
+        "Graduating or recently graduated students in Computer Engineering, IT, or MCA",
+        "Availability for 3 or 6 months internship duration"
+      ],
+      "duration": "3 Months",
+      "mode": "Hybrid",
+      "location": "Ahmedabad, Gujarat",
+      "internshipType": "Paid",
+      "stipend": "₹8,000 - ₹12,000 / month",
+      "availablePositions": 3,
+      "applicationDeadline": "2026-12-10",
+      "selectionProcess": [
+        "Resume & Code Assessment",
+        "Python Problem Solving Interview",
+        "System Architecture Basics Discussion"
+      ],
+      "benefits": [
+        "Hands-on experience with production MySQL databases handling millions of rows",
+        "Official certificate & LinkedIn recommendation from our Engineering Director",
+        "PPO consideration for Full-Time Junior Backend Developer role"
+      ],
+      "certificateDetails": "Backend Software Engineering Internship Certificate with verification QR code.",
+      "status": "Active",
+      "isPublished": true,
+      "createdAt": "2026-10-27T10:00:00Z"
+    },
+    {
+      "id": 4,
+      "title": "MERN Stack Full Stack Development Internship",
+      "slug": "mern-stack-full-stack-development-internship",
+      "companyName": "Aarnik Technology",
+      "companyLogo": "/images/logo.png",
+      "image": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
+      "categoryId": 2,
+      "category": {
+        "id": 2,
+        "name": "MERN Stack Internship",
+        "slug": "mern-stack-internship",
+        "description": "MongoDB, Express.js, React.js & Node.js full stack development",
+        "icon": "Layers",
+        "isActive": true
+      },
+      "shortDescription": "End-to-end full stack web engineering covering MongoDB, Express.js, React.js, Node.js, and real-time socket communication.",
+      "description": "\n### Internship Overview\nBecome a versatile full-stack software engineer. This comprehensive internship covers both client-side UI development in React and server-side logic in Node.js & Express, bridging the gap between design and scalable server infrastructure.\n\n### Projects You Will Work On\n- High-traffic SaaS web portals with subscription billing integration.\n- Real-time chat & collaboration systems powered by WebSockets.\n- Centralized administration dashboards with data visualization charts.\n    ",
+      "responsibilities": [
+        "Build dynamic React user interfaces connected to Express.js REST APIs",
+        "Implement secure JWT user authentication and password hashing with bcrypt",
+        "Design document schemas in MongoDB and relational tables in MySQL",
+        "Deploy full-stack applications to cloud platforms like Vercel and AWS",
+        "Collaborate with agile team members across weekly sprint cycles"
+      ],
+      "requirements": [
+        "Solid foundation in modern JavaScript (ES6+), async/await, and Promises",
+        "Hands-on practice building simple apps using React and Node.js",
+        "Familiarity with NPM, Express routing, and MongoDB or SQL basics",
+        "Good communication skills and proactive problem-solving mindset"
+      ],
+      "eligibility": [
+        "B.Tech / B.E. / MCA / BCA students or career transitioners with coding projects",
+        "Available for 3 to 6 months full-time / hybrid engagement"
+      ],
+      "duration": "6 Months",
+      "mode": "Hybrid",
+      "location": "Ahmedabad, Gujarat",
+      "internshipType": "Paid",
+      "stipend": "₹10,000 - ₹14,000 / month",
+      "availablePositions": 6,
+      "applicationDeadline": "2026-12-25",
+      "selectionProcess": [
+        "Application Screening",
+        "Full-Stack Coding Assignment (Mini App)",
+        "Technical Review & Interview"
+      ],
+      "benefits": [
+        "Real-world enterprise codebase contribution experience",
+        "Weekly code review feedback from seasoned tech leads",
+        "Verified Certificate of Completion & Employment Assistance"
+      ],
+      "certificateDetails": "Full Stack Web Engineering Credential issued by Aarnik Technology.",
+      "status": "Active",
+      "isPublished": true,
+      "createdAt": "2026-10-27T12:00:00Z"
+    },
+    {
+      "id": 5,
+      "title": "UI/UX Product Design & Figma Prototyping Internship",
+      "slug": "ui-ux-product-design-figma-internship",
+      "companyName": "Aarnik Technology",
+      "companyLogo": "/images/logo.png",
+      "image": "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=1200&q=80",
+      "categoryId": 10,
+      "category": {
+        "id": 10,
+        "name": "UI/UX Design Internship",
+        "slug": "ui-ux-design-internship",
+        "description": "Human-centered UX research, wireframing & high-fidelity Figma prototypes",
+        "icon": "Palette",
+        "isActive": true
+      },
+      "shortDescription": "Conduct user research, design wireframes, build responsive Figma design systems, and craft micro-animations for enterprise applications.",
+      "description": "\n### Internship Overview\nPassionate about human-centered product design? As a UI/UX intern, you will collaborate with product managers, developers, and founders to craft intuitive, accessible, and aesthetically pleasing digital experiences for web and mobile apps.\n\n### Core Experience\n- User journey mapping, persona definition, and information architecture.\n- Advanced Figma: Auto-Layout, Components, Variants, and Interactive Prototyping.\n- Design-to-code handoffs following WCAG accessibility guidelines.\n    ",
+      "responsibilities": [
+        "Create low-fidelity wireframes and high-fidelity interactive Figma prototypes",
+        "Build and maintain reusable UI design systems, token kits, and iconography",
+        "Conduct usability tests and iterate designs based on real user feedback",
+        "Collaborate directly with developers to ensure pixel-perfect CSS execution"
+      ],
+      "requirements": [
+        "Proficient in Figma (Auto-layout, Components, Smart Animate)",
+        "Understanding of typography, color harmony, visual hierarchy, and spacing",
+        "Strong portfolio demonstrating web or mobile UI/UX design case studies",
+        "Basic familiarity with HTML/CSS design constraints is a plus"
+      ],
+      "eligibility": [
+        "Design students (B.Des, M.Des), engineering graduates, or self-taught UI/UX designers",
+        "Portfolio with at least 2 detailed design case studies"
+      ],
+      "duration": "3 Months",
+      "mode": "Online",
+      "location": "Remote / Ahmedabad",
+      "internshipType": "Paid",
+      "stipend": "₹8,000 - ₹12,000 / month",
+      "availablePositions": 2,
+      "applicationDeadline": "2026-12-18",
+      "selectionProcess": [
+        "Portfolio Review & Design Walkthrough",
+        "Design Thinking Challenge / Quick Wireframe Task",
+        "Culture Fit & Offer Discussion"
+      ],
+      "benefits": [
+        "Have your designs built and shipped to thousands of real enterprise users",
+        "1-on-1 mentorship from seasoned Lead Product Designers",
+        "Endorsement on Behance, Dribbble, and LinkedIn"
+      ],
+      "certificateDetails": "Professional UI/UX Product Design Certificate from Aarnik Technology.",
+      "status": "Active",
+      "isPublished": true,
+      "createdAt": "2026-10-28T10:00:00Z"
+    },
+    {
+      "id": 6,
+      "title": "PHP & Laravel Web Systems Development Internship",
+      "slug": "php-laravel-web-systems-internship",
+      "companyName": "Aarnik Technology",
+      "companyLogo": "/images/logo.png",
+      "image": "https://images.unsplash.com/photo-1599507593499-a3f7f7d97667?auto=format&fit=crop&w=1200&q=80",
+      "categoryId": 8,
+      "category": {
+        "id": 8,
+        "name": "PHP Internship",
+        "slug": "php-internship",
+        "description": "Modern PHP 8, Laravel framework & relational database engineering",
+        "icon": "FileCode",
+        "isActive": true
+      },
+      "shortDescription": "Build robust enterprise ERP systems, relational database models, and web applications utilizing PHP 8, Laravel, and MySQL.",
+      "description": "\n### Internship Overview\nMaster the enterprise PHP ecosystem. In this internship, you will architect secure database schemas, write Eloquent ORM queries, manage background queues, and engineer robust web portals.\n    ",
+      "responsibilities": [
+        "Develop modular web applications using Laravel 11 and Blade / Vue components",
+        "Design normalized relational database schemas in MySQL",
+        "Integrate payment gateways (Razorpay, Stripe) and third-party APIs",
+        "Troubleshoot SQL performance bottlenecks and implement query indexing"
+      ],
+      "requirements": [
+        "Good understanding of PHP OOP principles and MVC architectural patterns",
+        "Familiarity with Laravel fundamentals (Routing, Controllers, Eloquent, Migrations)",
+        "Basic SQL proficiency (MySQL/MariaDB)"
+      ],
+      "eligibility": [
+        "Students pursuing IT, Computer Engineering, BCA, or MCA",
+        "Available for 3 to 6 months internship"
+      ],
+      "duration": "3 Months",
+      "mode": "Offline",
+      "location": "Ahmedabad, Gujarat",
+      "internshipType": "Paid",
+      "stipend": "₹7,500 - ₹11,000 / month",
+      "availablePositions": 4,
+      "applicationDeadline": "2026-12-22",
+      "selectionProcess": [
+        "Resume Screening",
+        "Basic PHP/SQL MCQ & Coding Test",
+        "Personal Interview"
+      ],
+      "benefits": [
+        "Work on live commercial software systems",
+        "Guidance from senior Laravel architects",
+        "Certificate of Internship & Potential Full-Time Conversion"
+      ],
+      "certificateDetails": "Enterprise PHP & Laravel Development Certificate from Aarnik Technology.",
+      "status": "Active",
+      "isPublished": true,
+      "createdAt": "2026-10-28T14:00:00Z"
+    },
+    {
+      "id": 7,
+      "title": "Data Science & Machine Learning Internship",
+      "slug": "data-science-machine-learning-internship",
+      "companyName": "Aarnik Technology",
+      "companyLogo": "/images/logo.png",
+      "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+      "categoryId": 11,
+      "category": {
+        "id": 11,
+        "name": "Data Science Internship",
+        "slug": "data-science-internship",
+        "description": "Data analytics, Pandas, NumPy, statistical modeling & visualization",
+        "icon": "Database",
+        "isActive": true
+      },
+      "shortDescription": "Analyze datasets, build predictive machine learning models, and engineer data pipelines using Python, Pandas, Scikit-Learn, and SQL.",
+      "description": "\n### Internship Overview\nDelve into data engineering and applied machine learning. Work with structured business datasets to perform exploratory data analysis, train predictive models, evaluate precision/recall metrics, and deploy models as REST API endpoints.\n    ",
+      "responsibilities": [
+        "Clean, normalize, and preprocess raw relational and time-series data",
+        "Build and evaluate regression, classification, and clustering models",
+        "Create interactive data visualization dashboards using Matplotlib and Seaborn",
+        "Deploy trained models using FastAPI or Flask for production inferences"
+      ],
+      "requirements": [
+        "Strong Python programming and mathematical/statistical foundations",
+        "Experience with Pandas, NumPy, and Scikit-Learn in Jupyter notebooks",
+        "Familiarity with SQL data extraction queries"
+      ],
+      "eligibility": [
+        "B.Tech/M.Tech, BCA/MCA, MSc Statistics, or Data Science students",
+        "Available for 3 to 6 months"
+      ],
+      "duration": "6 Months",
+      "mode": "Hybrid",
+      "location": "Ahmedabad, Gujarat",
+      "internshipType": "Paid",
+      "stipend": "₹10,000 - ₹15,000 / month",
+      "availablePositions": 3,
+      "applicationDeadline": "2026-12-30",
+      "selectionProcess": [
+        "Data Analysis Case Study Review",
+        "Technical Python & Statistics Interview",
+        "Final Selection"
+      ],
+      "benefits": [
+        "Real-world business data science project portfolio pieces",
+        "Guidance on building production AI/ML pipelines",
+        "Recognized Internship Certificate & Placement Support"
+      ],
+      "certificateDetails": "Applied Data Science & Machine Learning Engineering Certificate.",
+      "status": "Active",
+      "isPublished": true,
+      "createdAt": "2026-10-29T10:00:00Z"
+    },
+    {
+      "id": 8,
+      "title": "Node.js & Cloud Microservices Backend Internship",
+      "slug": "nodejs-cloud-microservices-backend-internship",
+      "companyName": "Aarnik Technology",
+      "companyLogo": "/images/logo.png",
+      "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
+      "categoryId": 7,
+      "category": {
+        "id": 7,
+        "name": "Node.js Internship",
+        "slug": "nodejs-internship",
+        "description": "Asynchronous backend engineering, microservices & REST APIs",
+        "icon": "Cpu",
+        "isActive": true
+      },
+      "shortDescription": "Architect event-driven Node.js backend services, Redis caching layers, and high-throughput microservices for modern cloud applications.",
+      "description": "\n### Internship Overview\nFocus on high-concurrency backend engineering. You will learn how to design asynchronous architectures in Node.js, implement Redis in-memory caching, manage relational transactions in MySQL, and build fault-tolerant microservices.\n    ",
+      "responsibilities": [
+        "Develop performant backend microservices using Node.js and TypeScript",
+        "Implement Redis caching to optimize database response times",
+        "Write automated integration tests and API documentation with Swagger/Postman",
+        "Participate in architecture reviews and database indexing workshops"
+      ],
+      "requirements": [
+        "Solid knowledge of JavaScript/TypeScript, event loop, and asynchronous programming",
+        "Hands-on experience with Express.js or NestJS",
+        "Understanding of relational databases (MySQL/PostgreSQL) and ORMs like Prisma"
+      ],
+      "eligibility": [
+        "Engineering or computer application students in final year / recent graduates",
+        "Available for 3 or 6 months"
+      ],
+      "duration": "3 Months",
+      "mode": "Hybrid",
+      "location": "Ahmedabad, Gujarat",
+      "internshipType": "Paid",
+      "stipend": "₹9,000 - ₹13,000 / month",
+      "availablePositions": 4,
+      "applicationDeadline": "2026-12-28",
+      "selectionProcess": [
+        "Technical Resume Screening",
+        "Node.js API Coding Task",
+        "Technical Interview"
+      ],
+      "benefits": [
+        "Exposure to cloud microservices and distributed database environments",
+        "Direct code mentorship from senior backend architects",
+        "Official Verified Internship Experience Certificate"
+      ],
+      "certificateDetails": "Cloud Backend Systems Engineering Credential by Aarnik Technology.",
+      "status": "Active",
+      "isPublished": true,
+      "createdAt": "2026-10-29T12:00:00Z"
+    }
+  ],
+  "applications": [
+    {
+      "id": 301,
+      "internshipId": 1,
+      "internship": {
+        "id": 1,
+        "title": "Python Full Stack Internship",
+        "slug": "python-full-stack"
+      },
+      "fullName": "Riya Prajapati",
+      "email": "prajapatiriya2609@gmail.com",
+      "phone": "8980466180",
+      "college": "L.D. College of Engineering",
+      "qualification": "B.Tech IT",
+      "course": "Information Technology",
+      "graduationYear": "2026",
+      "skills": "Python, Django, React, SQL",
+      "resume": "https://aarniktechnology.com/resumes/riya_resume.pdf",
+      "status": "Pending",
+      "createdAt": "2026-11-24T17:26:00Z"
+    },
+    {
+      "id": 302,
+      "internshipId": 2,
+      "internship": {
+        "id": 2,
+        "title": "Java Enterprise Internship",
+        "slug": "java-enterprise"
+      },
+      "fullName": "Diya Katharotiya",
+      "email": "diyahkatharotiya@gmail.com",
+      "phone": "7990404483",
+      "college": "Vishwakarma Government Engineering College",
+      "qualification": "B.E. Computer Engineering",
+      "course": "Computer Engineering",
+      "graduationYear": "2026",
+      "skills": "Java, Spring Boot, MySQL, HTML/CSS",
+      "resume": "https://aarniktechnology.com/resumes/diya_resume.pdf",
+      "status": "Under Review",
+      "createdAt": "2026-11-24T14:42:00Z"
+    },
+    {
+      "id": 303,
+      "internshipId": 3,
+      "internship": {
+        "id": 3,
+        "title": "React & Next.js Frontend Internship",
+        "slug": "react-nextjs"
+      },
+      "fullName": "Dipali Akhaja",
+      "email": "dipalakhaja@gmail.com",
+      "phone": "8780748825",
+      "college": "Government Engineering College, Gandhinagar",
+      "qualification": "B.E. CE",
+      "course": "Computer Engineering",
+      "graduationYear": "2026",
+      "skills": "React, Next.js, Node.js, JavaScript, Tailwind",
+      "resume": "https://aarniktechnology.com/resumes/dipali_resume.pdf",
+      "status": "Shortlisted",
+      "createdAt": "2026-11-22T18:56:00Z"
+    },
+    {
+      "id": 304,
+      "internshipId": 4,
+      "internship": {
+        "id": 4,
+        "title": "Flutter Mobile App Internship",
+        "slug": "flutter-mobile"
+      },
+      "fullName": "Neeraj Kumar",
+      "email": "neerajkumar18880@gmail.com",
+      "phone": "9622552604",
+      "college": "Nirma University",
+      "qualification": "MCA",
+      "course": "Computer Applications",
+      "graduationYear": "2025",
+      "skills": "Flutter, Dart, Firebase, REST APIs",
+      "resume": "https://aarniktechnology.com/resumes/neeraj_resume.pdf",
+      "status": "Selected",
+      "createdAt": "2026-11-22T17:24:00Z"
+    },
+    {
+      "id": 305,
+      "internshipId": 5,
+      "internship": {
+        "id": 5,
+        "title": "PHP & Laravel Backend Internship",
+        "slug": "php-laravel"
+      },
+      "fullName": "Bhargav Vaghela",
+      "email": "vaghelebhargav1010@gmail.com",
+      "phone": "8732968164",
+      "college": "Sal Institute of Technology",
+      "qualification": "B.E. IT",
+      "course": "Information Technology",
+      "graduationYear": "2026",
+      "skills": "PHP, Laravel, MySQL, Bootstrap",
+      "resume": "https://aarniktechnology.com/resumes/bhargav_resume.pdf",
+      "status": "Pending",
+      "createdAt": "2026-11-21T14:17:00Z"
+    },
+    {
+      "id": 306,
+      "internshipId": 6,
+      "internship": {
+        "id": 6,
+        "title": "MERN Stack Web Internship",
+        "slug": "mern-stack"
+      },
+      "fullName": "Chhatrasinh Ninama",
+      "email": "chhatrasinh747@gmail.com",
+      "phone": "6354622848",
+      "college": "Silver Oak University",
+      "qualification": "B.Tech CSE",
+      "course": "Computer Science",
+      "graduationYear": "2026",
+      "skills": "MERN Stack, Express, MongoDB, Redux",
+      "resume": "https://aarniktechnology.com/resumes/chhatra_resume.pdf",
+      "status": "Under Review",
+      "createdAt": "2026-11-18T10:15:00Z"
+    },
+    {
+      "id": 307,
+      "internshipId": 7,
+      "internship": {
+        "id": 7,
+        "title": "AI & Data Science Internship",
+        "slug": "ai-data-science"
+      },
+      "fullName": "Krishna Mali",
+      "email": "malikrishna15@gmail.com",
+      "phone": "8205754845",
+      "college": "Indus University",
+      "qualification": "B.Tech IT",
+      "course": "Information Technology",
+      "graduationYear": "2026",
+      "skills": "Python, Data Analysis, Pandas, Machine Learning",
+      "resume": "https://aarniktechnology.com/resumes/krishna_resume.pdf",
+      "status": "Shortlisted",
+      "createdAt": "2026-11-15T16:30:00Z"
+    },
+    {
+      "id": 308,
+      "internshipId": 8,
+      "internship": {
+        "id": 8,
+        "title": "UI/UX Design Internship",
+        "slug": "ui-ux-design"
+      },
+      "fullName": "Ami Prajapati",
+      "email": "patelami2810@gmail.com",
+      "phone": "9428739120",
+      "college": "Gujarat Technological University",
+      "qualification": "B.E. Computer",
+      "course": "Computer Engineering",
+      "graduationYear": "2025",
+      "skills": "UI/UX Design, Figma, Adobe XD, HTML/CSS",
+      "resume": "https://aarniktechnology.com/resumes/ami_resume.pdf",
+      "status": "Selected",
+      "createdAt": "2026-11-10T12:00:00Z"
+    }
+  ]
+}

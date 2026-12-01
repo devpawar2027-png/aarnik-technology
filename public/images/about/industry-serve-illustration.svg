@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="indBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC" />
+      <stop offset="100%" stop-color="#EFF6FF" />
+    </linearGradient>
+    <filter id="boxShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0B3D91" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <rect width="900" height="450" rx="24" fill="url(#indBg)" />
+
+  <!-- 6 Sector Showcase Cards Grid (3 columns x 2 rows) -->
+  
+  <!-- 1. E-Commerce & Retail -->
+  <g filter="url(#boxShadow)">
+    <rect x="40" y="40" width="250" height="165" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+    <circle cx="85" cy="85" r="24" fill="#EFF6FF" />
+    <path d="M 77 82 L 80 94 L 93 94 L 95 82 Z M 75 78 L 97 78 M 82 78 C 82 74 88 74 88 78" stroke="#0B3D91" stroke-width="2.5" fill="none" stroke-linecap="round" />
+    <circle cx="81" cy="98" r="2" fill="#0B3D91" />
+    <circle cx="91" cy="98" r="2" fill="#0B3D91" />
+    <text x="120" y="80" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#0B3D91">E-Commerce</text>
+    <text x="120" y="96" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#64748B">& Retail Marketplaces</text>
+    <text x="60" y="135" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Omnichannel storefronts, secure checkout, inventory automation.</text>
+    <rect x="60" y="170" width="60" height="18" rx="4" fill="#EFF6FF" />
+    <text x="68" y="183" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#0B3D91">High Scale</text>
+  </g>
+
+  <!-- 2. Healthcare & Telemedicine -->
+  <g filter="url(#boxShadow)">
+    <rect x="325" y="40" width="250" height="165" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+    <circle cx="370" cy="85" r="24" fill="#ECFDF5" />
+    <!-- Medical Cross -->
+    <path d="M 370 73 L 370 97 M 358 85 L 382 85" stroke="#10B981" stroke-width="4" stroke-linecap="round" />
+    <text x="405" y="80" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#065F46">Healthcare</text>
+    <text x="405" y="96" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#64748B">& Digital Health</text>
+    <text x="345" y="135" font-family="system-ui, sans-serif" font-size="11" fill="#475569">HIPAA-ready patient portals, appointment EHR systems, telehealth.</text>
+    <rect x="345" y="170" width="70" height="18" rx="4" fill="#ECFDF5" />
+    <text x="353" y="183" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#065F46">Encrypted</text>
+  </g>
+
+  <!-- 3. Automotive & Logistics -->
+  <g filter="url(#boxShadow)">
+    <rect x="610" y="40" width="250" height="165" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+    <circle cx="655" cy="85" r="24" fill="#FEF2F2" />
+    <!-- Car / Logistics -->
+    <path d="M 643 88 L 647 80 L 663 80 L 667 88 L 671 91 L 671 97 L 639 97 L 639 91 Z" stroke="#DC2626" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="648" cy="97" r="3" fill="#DC2626" />
+    <circle cx="662" cy="97" r="3" fill="#DC2626" />
+    <text x="690" y="80" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#991B1B">Automotive</text>
+    <text x="690" y="96" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#64748B">& Fleet Logistics</text>
+    <text x="630" y="135" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Real-time GPS tracking, dispatch portals, IoT sensors.</text>
+    <rect x="630" y="170" width="65" height="18" rx="4" fill="#FEF2F2" />
+    <text x="638" y="183" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#991B1B">Real-time</text>
+  </g>
+
+  <!-- 4. Manufacturing & Engineering -->
+  <g filter="url(#boxShadow)">
+    <rect x="40" y="240" width="250" height="165" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+    <circle cx="85" cy="285" r="24" fill="#FFFBEB" />
+    <!-- Factory / Gear -->
+    <path d="M 74 297 L 74 280 L 82 287 L 82 280 L 90 287 L 90 273 L 96 273 L 96 297 Z" stroke="#D97706" stroke-width="2.5" fill="none" stroke-linejoin="round" />
+    <text x="120" y="280" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#92400E">Manufacturing</text>
+    <text x="120" y="296" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#64748B">& Industrial ERP</text>
+    <text x="60" y="335" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Supply chain visibility, shopfloor tracking, inventory audits.</text>
+    <rect x="60" y="370" width="60" height="18" rx="4" fill="#FFFBEB" />
+    <text x="68" y="383" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#92400E">Industry 4.0</text>
+  </g>
+
+  <!-- 5. Food, Beverage & Dairy -->
+  <g filter="url(#boxShadow)">
+    <rect x="325" y="240" width="250" height="165" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+    <circle cx="370" cy="285" r="24" fill="#F5F3FF" />
+    <!-- Food Plate / Utensils -->
+    <circle cx="370" cy="285" r="14" stroke="#7C3AED" stroke-width="2" fill="none" />
+    <path d="M 366 280 L 366 290 M 374 280 L 374 290" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" />
+    <text x="405" y="280" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#5B21B6">Food & Dairy</text>
+    <text x="405" y="296" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#64748B">& Quick Service Retail</text>
+    <text x="345" y="335" font-family="system-ui, sans-serif" font-size="11" fill="#475569">Restaurant ordering, dairy collection networks, FMCG distribution.</text>
+    <rect x="345" y="370" width="65" height="18" rx="4" fill="#F5F3FF" />
+    <text x="353" y="383" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#5B21B6">Traceability</text>
+  </g>
+
+  <!-- 6. Education, EdTech & Universities -->
+  <g filter="url(#boxShadow)">
+    <rect x="610" y="240" width="250" height="165" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+    <circle cx="655" cy="285" r="24" fill="#EFF6FF" />
+    <!-- Graduation Cap -->
+    <polygon points="655,274 672,282 655,290 638,282" fill="#0B3D91" />
+    <path d="M 645 287 L 645 296 Q 655 301 665 296 L 665 287" stroke="#0B3D91" stroke-width="2" fill="none" />
+    <text x="690" y="280" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#0B3D91">EdTech</text>
+    <text x="690" y="296" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#64748B">& Academia Portals</text>
+    <text x="630" y="335" font-family="system-ui, sans-serif" font-size="11" fill="#475569">LMS platforms, student management, university certifications.</text>
+    <rect x="630" y="370" width="70" height="18" rx="4" fill="#EFF6FF" />
+    <text x="638" y="383" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#0B3D91">Certified</text>
+  </g>
+</svg>

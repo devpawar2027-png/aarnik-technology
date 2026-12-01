@@ -1,0 +1,335 @@
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Admin {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   @default("ADMIN")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("admins")
+}
+
+model SiteSettings {
+  id              Int      @id @default(autoincrement())
+  companyName     String   @default("Aarnik Technology")
+  logoUrl         String   @default("/images/logo.png")
+  primaryPhone    String   @default("+91 95862 48516")
+  secondaryPhone  String?
+  email           String   @default("info@aarniktechnology.com")
+  supportEmail    String?  @default("support@aarniktechnology.com")
+  address         String   @default("K8 Shree Krishna Center, Navrangpura, Ahmedabad, Gujarat 380009")
+  facebookUrl     String?  @default("https://facebook.com/aarniktechnology")
+  twitterUrl      String?  @default("https://twitter.com/aarniktech")
+  linkedinUrl     String?  @default("https://linkedin.com/company/aarnik-technology")
+  instagramUrl    String?  @default("https://instagram.com/aarniktechnology")
+  githubUrl       String?  @default("https://github.com/aarniktechnology")
+  footerText      String   @db.Text
+  copyrightText   String   @default("Copyright © 2026 Aarnik Technology. All Rights Reserved.")
+  metaTitle       String   @default("Aarnik Technology - Leading IT Solutions & Software Development")
+  metaDescription String   @db.Text
+  updatedAt       DateTime @updatedAt
+
+  @@map("site_settings")
+}
+
+model CompanyInformation {
+  id                 Int      @id @default(autoincrement())
+  tagline            String   @default("Building Digital Solutions That Move Businesses Forward")
+  aboutHeading       String   @default("Empowering Enterprises with Transformative Digital Capabilities")
+  aboutDescription   String   @db.Text
+  missionHeading     String   @default("Our Mission")
+  missionDescription String   @db.Text
+  visionHeading      String   @default("Our Vision")
+  visionDescription  String   @db.Text
+  yearsExperience    Int      @default(8)
+  projectsDelivered  Int      @default(250)
+  happyClients       Int      @default(180)
+  supportMaintenance String   @default("24/7 Dedicated")
+  updatedAt          DateTime @updatedAt
+
+  @@map("company_information")
+}
+
+model HomepageContent {
+  id                   Int      @id @default(autoincrement())
+  heroBadge            String   @default("Trusted Technology Innovation Partner")
+  heroHeading          String   @default("Building Digital Solutions That Move Businesses Forward")
+  heroSubheading       String   @db.Text
+  heroCtaText          String   @default("Let's Talk")
+  heroCtaLink          String   @default("/contact")
+  heroSecondaryCtaText String   @default("Explore Our Work")
+  heroSecondaryCtaLink String   @default("/portfolio")
+  whyChooseHeading     String   @default("Why Choose Aarnik Technology?")
+  whyChooseSubheading  String   @db.Text
+  processHeading       String   @default("Our Proven Development Process")
+  processSubheading    String   @db.Text
+  updatedAt            DateTime @updatedAt
+
+  @@map("homepage_content")
+}
+
+model Service {
+  id               Int      @id @default(autoincrement())
+  slug             String   @unique
+  title            String
+  subtitle         String?
+  shortDescription String   @db.Text
+  fullDescription  String   @db.Text
+  icon             String   @default("Code")
+  featuredImage    String?
+  benefits         String?  @db.Text
+  features         String?  @db.Text
+  order            Int      @default(0)
+  isPublished      Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@map("services")
+}
+
+model Technology {
+  id          Int      @id @default(autoincrement())
+  name        String
+  category    String   // Frontend, Backend, Mobile, Database, Cloud & DevOps
+  icon        String   // icon identifier or image path
+  description String?
+  order       Int      @default(0)
+  isFeatured  Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  @@map("technologies")
+}
+
+model ProjectCategory {
+  id        Int       @id @default(autoincrement())
+  name      String
+  slug      String    @unique
+  projects  Project[]
+  createdAt DateTime  @default(now())
+
+  @@map("project_categories")
+}
+
+model Project {
+  id               Int             @id @default(autoincrement())
+  slug             String          @unique
+  title            String
+  categoryId       Int
+  category         ProjectCategory @relation(fields: [categoryId], references: [id])
+  shortDescription String          @db.Text
+  fullDescription  String          @db.Text
+  clientName       String?
+  duration         String?
+  liveUrl          String?
+  githubUrl        String?
+  thumbnail        String
+  images           String?         @db.Text
+  technologies     String          // comma-separated or JSON
+  isFeatured       Boolean         @default(true)
+  order            Int             @default(0)
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  @@map("projects")
+}
+
+model Testimonial {
+  id          Int      @id @default(autoincrement())
+  clientName  String
+  designation String
+  companyName String
+  rating      Int      @default(5)
+  review      String   @db.Text
+  avatarUrl   String?
+  isPublished Boolean  @default(true)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  @@map("testimonials")
+}
+
+model BlogCategory {
+  id        Int        @id @default(autoincrement())
+  name      String
+  slug      String     @unique
+  posts     BlogPost[]
+  createdAt DateTime   @default(now())
+
+  @@map("blog_categories")
+}
+
+model BlogPost {
+  id            Int          @id @default(autoincrement())
+  slug          String       @unique
+  title         String
+  categoryId    Int
+  category      BlogCategory @relation(fields: [categoryId], references: [id])
+  authorName    String       @default("Aarnik Editorial Team")
+  authorRole    String       @default("Tech Lead")
+  authorAvatar  String?
+  excerpt       String       @db.Text
+  content       String       @db.LongText
+  featuredImage String
+  readTime      String       @default("5 min read")
+  isPublished   Boolean      @default(true)
+  publishedAt   DateTime     @default(now())
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  @@map("blog_posts")
+}
+
+model JobOpening {
+  id               Int              @id @default(autoincrement())
+  slug             String           @unique
+  title            String
+  department       String
+  location         String           @default("Ahmedabad, Gujarat (On-site / Hybrid)")
+  type             String           @default("Full-time")
+  experienceLevel  String           @default("2-4 Years")
+  description      String           @db.Text
+  requirements     String           @db.Text
+  responsibilities String           @db.Text
+  benefits         String?          @db.Text
+  isActive         Boolean          @default(true)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  applications     JobApplication[]
+
+  @@map("job_openings")
+}
+
+model JobApplication {
+  id            Int        @id @default(autoincrement())
+  jobId         Int
+  job           JobOpening @relation(fields: [jobId], references: [id])
+  applicantName String
+  email         String
+  phone         String
+  experience    String
+  resumeUrl     String?
+  coverLetter   String?    @db.Text
+  status        String     @default("Pending") // Pending, Reviewed, Shortlisted, Rejected
+  notes         String?    @db.Text
+  createdAt     DateTime   @default(now())
+
+  @@map("job_applications")
+}
+
+model ContactEnquiry {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  phone     String?
+  subject   String?
+  message   String   @db.Text
+  status    String   @default("New") // New, InProgress, Resolved, Archived
+  notes     String?  @db.Text
+  createdAt DateTime @default(now())
+
+  @@map("contact_enquiries")
+}
+
+model QuoteRequest {
+  id              Int      @id @default(autoincrement())
+  name            String
+  email           String
+  phone           String
+  company         String?
+  serviceRequired String
+  budget          String?
+  timeline        String?
+  projectDetails  String   @db.Text
+  status          String   @default("New") // New, Contacted, Quoted, Closed
+  notes           String?  @db.Text
+  createdAt       DateTime @default(now())
+
+  @@map("quote_requests")
+}
+
+model InternshipCategory {
+  id          Int          @id @default(autoincrement())
+  name        String       @unique
+  slug        String       @unique
+  description String?      @db.Text
+  icon        String       @default("Code")
+  isActive    Boolean      @default(true)
+  internships Internship[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@map("internship_categories")
+}
+
+model Internship {
+  id                  Int                     @id @default(autoincrement())
+  title               String
+  slug                String                  @unique
+  companyName         String                  @default("Aarnik Technology")
+  companyLogo         String                  @default("/images/logo.png")
+  image               String                  @db.VarChar(500)
+  categoryId          Int
+  category            InternshipCategory      @relation(fields: [categoryId], references: [id])
+  shortDescription    String                  @db.Text
+  description         String                  @db.LongText
+  responsibilities    String                  @db.Text
+  requirements        String                  @db.Text
+  eligibility         String                  @db.Text
+  duration            String                  @default("3 Months") // e.g. 1 Month, 3 Months, 6 Months
+  mode                String                  @default("Hybrid") // Online, Offline, Hybrid
+  location            String                  @default("Ahmedabad, Gujarat")
+  internshipType      String                  @default("Paid") // Paid, Unpaid
+  stipend             String?                 @default("Performance-based Stipend")
+  availablePositions  Int                     @default(5)
+  applicationDeadline DateTime?
+  selectionProcess    String?                 @db.Text
+  benefits            String?                 @db.Text
+  certificateDetails  String?                 @db.Text
+  status              String                  @default("Active") // Active, Upcoming, Closed, Expired
+  isPublished         Boolean                 @default(true)
+  applications        InternshipApplication[]
+  createdAt           DateTime                @default(now())
+  updatedAt           DateTime                @updatedAt
+
+  @@index([categoryId])
+  @@index([status, isPublished])
+  @@map("internships")
+}
+
+model InternshipApplication {
+  id             Int        @id @default(autoincrement())
+  internshipId   Int
+  internship     Internship @relation(fields: [internshipId], references: [id], onDelete: Cascade)
+  fullName       String
+  email          String
+  phone          String
+  college        String
+  qualification  String
+  course         String
+  graduationYear String
+  skills         String     @db.Text
+  resume         String     @db.VarChar(500)
+  portfolioUrl   String?
+  linkedInUrl    String?
+  message        String?    @db.Text
+  status         String     @default("Pending") // Pending, Under Review, Shortlisted, Selected, Rejected
+  adminNotes     String?    @db.Text
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  @@unique([internshipId, email], name: "unique_internship_applicant")
+  @@index([internshipId])
+  @@index([status])
+  @@map("internship_applications")
+}
+

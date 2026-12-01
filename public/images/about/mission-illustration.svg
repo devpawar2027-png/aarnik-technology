@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="mGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF2F2" />
+      <stop offset="100%" stop-color="#FEE2E2" />
+    </linearGradient>
+    <linearGradient id="dartGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EF4444" />
+      <stop offset="100%" stop-color="#B91C1C" />
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="300" rx="20" fill="url(#mGrad)" />
+  <circle cx="200" cy="150" r="110" fill="#FECACA" opacity="0.3" />
+
+  <!-- Target Dartboard Graphic -->
+  <circle cx="200" cy="140" r="75" fill="#FFFFFF" stroke="#DC2626" stroke-width="3" />
+  <circle cx="200" cy="140" r="55" fill="#FEE2E2" stroke="#EF4444" stroke-width="2" />
+  <circle cx="200" cy="140" r="35" fill="#FFFFFF" stroke="#DC2626" stroke-width="2" />
+  <circle cx="200" cy="140" r="16" fill="url(#dartGrad)" />
+
+  <!-- Rocket / Dart Striking Bullseye -->
+  <path d="M 200 140 L 270 70 M 270 70 L 285 75 L 290 60 L 275 65 Z" stroke="#0B3D91" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#0B3D91" />
+  <path d="M 255 85 L 265 95 M 245 75 L 255 85" stroke="#EF4444" stroke-width="2" />
+
+  <!-- Mission Trajectory Arc -->
+  <path d="M 100 220 Q 150 120 200 140" stroke="#0B3D91" stroke-width="2.5" stroke-dasharray="5,5" fill="none" />
+
+  <rect x="140" y="245" width="120" height="26" rx="13" fill="#FFFFFF" stroke="#FECACA" stroke-width="1" />
+  <text x="200" y="262" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#DC2626" text-anchor="middle">PURPOSE-DRIVEN</text>
+</svg>
