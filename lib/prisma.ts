@@ -1,4 +1,6 @@
-let prismaInstance: any = null;
+import type { PrismaClient } from '@prisma/client';
+
+let prismaInstance: PrismaClient | null = null;
 
 try {
   const globalForPrisma = globalThis as unknown as { prisma: any };

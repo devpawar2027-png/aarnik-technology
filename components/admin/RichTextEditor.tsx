@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 
 interface RichTextEditorProps {
-  label: string;
+  label?: string;
   value: string;
   onChange: (value: string) => void;
   placeholder?: string;
@@ -224,9 +224,11 @@ export default function RichTextEditor({
 
   return (
     <div className="space-y-1.5" ref={containerRef}>
-      <label className="block text-xs sm:text-sm font-bold text-slate-800">
-        {label}
-      </label>
+      {label ? (
+        <label className="block text-xs sm:text-sm font-bold text-slate-800">
+          {label}
+        </label>
+      ) : null}
 
       {/* Editor Box */}
       <div className="border border-slate-300 rounded overflow-visible bg-white shadow-sm focus-within:ring-1 focus-within:ring-[#007bff] focus-within:border-[#007bff] transition-all relative">

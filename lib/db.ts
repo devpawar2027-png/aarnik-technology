@@ -85,7 +85,7 @@ const inMemoryStore = {
       slug: 'web',
       description: 'Modern web architectures, Next.js, React, Node.js, PHP',
       sequence: 0,
-      status: 'Active' as const,
+      status: 'Active',
       metaAuthor: 'Aarnik Technology',
       metaTitle: 'Web Development Services - Aarnik Technology',
       metaKeywords: 'web development, next.js, react, node.js, php, ahmedabad',
@@ -139,7 +139,7 @@ const inMemoryStore = {
       metaKeywords: 'ui/ux design, figma prototyping, design system, user research',
       metaDescription: 'Human-centered user experience design, wireframing, high-fidelity Figma prototypes, and scalable design systems.',
     },
-  ],
+  ] as ServiceCategoryRecord[],
 };
 
 // Initialize MySQL Tables if they don't exist yet
@@ -646,12 +646,13 @@ export function categorizeService(svc: { category?: string | null; subtitle?: st
 
 async function ensureServicesSeeded() {
   if (prisma) {
+    const db = prisma;
     try {
-      const count = await executePrismaWithRetry(() => prisma.service.count());
+      const count = await executePrismaWithRetry(() => db.service.count());
       if (count === 0 && servicesInitial.length > 0) {
         for (const item of servicesInitial) {
           await executePrismaWithRetry(() =>
-            prisma.service.create({
+            db.service.create({
               data: {
                 slug: item.slug,
                 title: item.title,
@@ -677,9 +678,10 @@ export async function getServices(): Promise<ServiceData[]> {
   await ensureServicesSeeded();
 
   if (prisma) {
+    const db = prisma;
     try {
       const records = await executePrismaWithRetry(() =>
-        prisma.service.findMany({
+        db.service.findMany({
           where: { isPublished: true },
           orderBy: { order: 'asc' },
         })
@@ -805,9 +807,10 @@ export async function getAllServicesAdmin(): Promise<ServiceData[]> {
   await ensureServicesSeeded();
 
   if (prisma) {
+    const db = prisma;
     try {
       const records = await executePrismaWithRetry(() =>
-        prisma.service.findMany({
+        db.service.findMany({
           orderBy: [{ order: 'asc' }, { id: 'desc' }],
         })
       );
@@ -853,9 +856,10 @@ export async function getAllServicesAdmin(): Promise<ServiceData[]> {
 
 export async function getServiceBySlug(slug: string): Promise<ServiceData | null> {
   if (prisma) {
+    const db = prisma;
     try {
       const r = await executePrismaWithRetry(() =>
-        prisma.service.findUnique({
+        db.service.findUnique({
           where: { slug },
         })
       );
@@ -904,9 +908,10 @@ export async function getServiceBySlug(slug: string): Promise<ServiceData | null
 
 export async function getServiceById(id: number): Promise<ServiceData | null> {
   if (prisma) {
+    const db = prisma;
     try {
       const r = await executePrismaWithRetry(() =>
-        prisma.service.findUnique({
+        db.service.findUnique({
           where: { id },
         })
       );
@@ -1003,9 +1008,10 @@ export async function createService(data: any): Promise<ServiceData> {
   let createdId = Date.now();
 
   if (prisma) {
+    const db = prisma;
     try {
       const created = await executePrismaWithRetry(() =>
-        prisma.service.create({
+        db.service.create({
           data: servicePayload,
         })
       );
@@ -1114,9 +1120,10 @@ export async function updateService(id: number, data: any): Promise<ServiceData 
   let updatedRecord: any = null;
 
   if (prisma) {
+    const db = prisma;
     try {
       updatedRecord = await executePrismaWithRetry(() =>
-        prisma.service.update({
+        db.service.update({
           where: { id },
           data: updateData,
         })
@@ -1159,9 +1166,10 @@ export async function updateService(id: number, data: any): Promise<ServiceData 
 
 export async function deleteService(id: number): Promise<boolean> {
   if (prisma) {
+    const db = prisma;
     try {
       await executePrismaWithRetry(() =>
-        prisma.service.delete({
+        db.service.delete({
           where: { id },
         })
       );
@@ -2117,7 +2125,7 @@ export async function getCorporateDashboardData() {
       id: `app-${app.id}`,
       title: app.fullName,
       type: 'Application',
-      description: `Applied for ${app.internshipTitle || 'Internship'}`,
+      description: `Applied for ${app.internship?.title || 'Internship'}`,
       timestamp: app.createdAt ? new Date(app.createdAt).toLocaleDateString() : 'Recent',
       status: app.status || 'Pending',
       link: '/admin/internship-applications',

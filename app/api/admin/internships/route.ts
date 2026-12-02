@@ -141,9 +141,10 @@ export async function POST(request: Request) {
     let created: any = null;
 
     if (prisma) {
+      const db = prisma;
       try {
         created = await executePrismaWithRetry(() =>
-          prisma.internship.create({
+          db.internship.create({
             data: {
               title,
               slug: finalSlug,

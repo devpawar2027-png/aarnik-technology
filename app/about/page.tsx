@@ -685,9 +685,9 @@ export default async function AboutPage() {
                   className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs hover:shadow-md hover:border-[#0B3D91] transition-all flex flex-col items-center text-center group"
                 >
                   <div className="w-12 h-12 relative flex items-center justify-center mb-2.5">
-                    {tech.image ? (
+                    {tech.logoUrl ? (
                       <Image
-                        src={tech.image}
+                        src={tech.logoUrl}
                         alt={tech.name}
                         width={40}
                         height={40}

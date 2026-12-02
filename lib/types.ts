@@ -82,6 +82,7 @@ export interface ServiceData {
   benefits?: string[] | string | null;
   features?: string[] | string | null;
   order: number;
+  sequence?: number;
   isPublished: boolean;
   category?: string;
   assignedCategory?: 'web' | 'mobile' | 'marketing';
@@ -100,6 +101,7 @@ export interface ServiceData {
   section5?: string;
   fullDescriptionText?: string;
   faqs?: ServiceFAQItem[];
+  faqCount?: number;
 }
 
 export interface TechnologyData {

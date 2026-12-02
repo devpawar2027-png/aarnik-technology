@@ -46,13 +46,13 @@ export default async function WorkshopsPage() {
               <div>
                 <div className="relative aspect-16/9 w-full bg-slate-100 overflow-hidden">
                   <Image
-                    src={w.coverImage || '/images/hero-bg.jpg'}
+                    src={w.featuredImage || w.images?.[0]?.url || '/images/hero-bg.jpg'}
                     alt={w.title}
                     fill
                     className="object-cover"
                   />
                   <span className="absolute top-3 left-3 bg-blue-600 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md shadow-sm">
-                    {w.department || 'Computer Engineering'}
+                    {w.type || w.institute || 'Computer Engineering'}
                   </span>
                 </div>
 
@@ -71,11 +71,11 @@ export default async function WorkshopsPage() {
                     </div>
                     <div className="flex items-center space-x-2">
                       <MapPin className="w-3.5 h-3.5 text-[#EF4444]" />
-                      <span>{w.location || 'Ahmedabad, Gujarat'}</span>
+                      <span>{w.venue || 'Ahmedabad, Gujarat'}</span>
                     </div>
                     <div className="flex items-center space-x-2">
                       <Users className="w-3.5 h-3.5 text-emerald-600" />
-                      <span>{w.registeredCount || 50}+ Attendees</span>
+                      <span>50+ Attendees</span>
                     </div>
                   </div>
                 </div>

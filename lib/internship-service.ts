@@ -270,9 +270,10 @@ export async function getInternshipCategoriesAdmin(): Promise<InternshipCategory
 
   // 1. Try Prisma query
   if (prisma) {
+    const db = prisma;
     try {
       const records = await executePrismaWithRetry(() =>
-        prisma.internshipCategory.findMany({
+        db.internshipCategory.findMany({
           include: {
             _count: { select: { internships: true } },
           },
@@ -398,9 +399,10 @@ export async function createInternshipCategory(data: any): Promise<InternshipCat
 
   // 1. Try Prisma create
   if (prisma) {
+    const db = prisma;
     try {
       const created = await executePrismaWithRetry(() =>
-        prisma.internshipCategory.create({
+        db.internshipCategory.create({
           data: {
             name,
             slug,
@@ -478,9 +480,10 @@ export async function updateInternshipCategory(id: number, data: any): Promise<I
 
   // 1. Try Prisma update
   if (prisma) {
+    const db = prisma;
     try {
       await executePrismaWithRetry(() =>
-        prisma.internshipCategory.update({
+        db.internshipCategory.update({
           where: { id },
           data: {
             name,
@@ -547,15 +550,16 @@ export async function deleteInternshipCategory(id: number): Promise<{ success: b
 
   // Check in Prisma / MySQL
   if (prisma) {
+    const db = prisma;
     try {
-      const dbCount = await prisma.internship.count({ where: { categoryId: id } });
+      const dbCount = await db.internship.count({ where: { categoryId: id } });
       if (dbCount > 0) {
         return {
           success: false,
           error: `Cannot delete category. It has ${dbCount} linked internship program(s) in the database.`,
         };
       }
-      await executePrismaWithRetry(() => prisma.internshipCategory.delete({ where: { id } }));
+      await executePrismaWithRetry(() => db.internshipCategory.delete({ where: { id } }));
     } catch (e: any) {
       console.warn('Prisma delete category error:', e);
     }
@@ -594,7 +598,7 @@ export async function getInternships(filters: {
 
   // Public eligibility: must be published and Active or Upcoming
   let eligible = all.filter((i) => {
-    const isPub = i.isPublished !== false && i.isPublished !== 0 && String(i.isPublished) !== '0' && String(i.isPublished) !== 'false';
+    const isPub = i.isPublished !== false && String(i.isPublished) !== '0' && String(i.isPublished) !== 'false';
     const statusLower = (i.status || 'Active').toLowerCase().trim();
     const isActive = statusLower === 'active' || statusLower === 'upcoming';
     return isPub && isActive;
@@ -1098,7 +1102,6 @@ export async function createInternshipFallback(data: any): Promise<InternshipDat
       slug: cat.slug,
     },
     shortDescription: data.shortDescription,
-    description: typeof data.description === 'string' ? data.description : JSON.stringify(data.description || {}),
     responsibilities: parseJsonField(data.responsibilities),
     requirements: parseJsonField(data.requirements),
     eligibility: parseJsonField(data.eligibility),
@@ -1181,12 +1184,13 @@ export async function updateInternshipFallback(id: number, data: any): Promise<I
 
   if (idx !== -1) {
     const current = inMemoryStore.internships[idx];
-    updated = {
+    const updatedItem: InternshipData = {
       ...current,
       ...data,
       updatedAt: new Date().toISOString(),
     };
-    inMemoryStore.internships[idx] = updated;
+    updated = updatedItem;
+    inMemoryStore.internships[idx] = updatedItem;
     persistStoreToDisk();
   }
 

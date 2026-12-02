@@ -27,28 +27,12 @@ export default function AdminTopNav({ onMobileMenuToggle }: AdminTopNavProps) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  // Live formatted date
-  const [timeStr, setTimeStr] = useState<string>('');
+  // Live formatted date/time (client-only to avoid SSR hydration mismatch)
+  const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-      const datePart = now.toLocaleDateString('en-US', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-        weekday: 'short',
-      });
-      const timePart = now.toLocaleTimeString('en-US', {
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: true,
-      });
-      setTimeStr(`${datePart} • ${timePart}`);
-    };
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
+    setNow(new Date());
+    const interval = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(interval);
   }, []);
 
@@ -183,12 +167,16 @@ export default function AdminTopNav({ onMobileMenuToggle }: AdminTopNavProps) {
         <div className="hidden xl:flex items-center space-x-3 text-slate-700 font-medium">
           <div className="flex items-center space-x-1">
             <Calendar className="w-3.5 h-3.5 text-slate-500" />
-            <span className="font-semibold text-slate-800">{new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })} ({new Date().toLocaleDateString('en-GB', { weekday: 'short' })})</span>
+            <span className="font-semibold text-slate-800">
+              {now ? `${now.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })} (${now.toLocaleDateString('en-GB', { weekday: 'short' })})` : '\u00A0'}
+            </span>
           </div>
 
           <div className="flex items-center space-x-1">
             <Clock className="w-3.5 h-3.5 text-slate-500" />
-            <span className="font-mono text-slate-800">{new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true })}</span>
+            <span className="font-mono text-slate-800">
+              {now ? now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }) : '\u00A0'}
+            </span>
           </div>
 
           <div className="text-slate-600">

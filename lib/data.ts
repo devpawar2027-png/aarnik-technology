@@ -8,6 +8,9 @@ import {
   TestimonialData,
   BlogPostData,
   JobOpeningData,
+  ContactEnquiryData,
+  QuoteRequestData,
+  InternshipApplicationData,
 } from './types';
 
 export const siteSettingsInitial: SiteSettingsData = {

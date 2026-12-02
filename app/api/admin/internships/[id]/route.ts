@@ -44,8 +44,9 @@ export async function PUT(request: Request, { params }: RouteProps) {
     // Fetch current to preserve structured fields if doing partial update
     let current: any = null;
     if (prisma) {
+      const db = prisma;
       try {
-        current = await executePrismaWithRetry(() => prisma.internship.findUnique({ where: { id: numId } }));
+        current = await executePrismaWithRetry(() => db.internship.findUnique({ where: { id: numId } }));
       } catch (e) {}
     }
     if (!current) {
@@ -181,9 +182,10 @@ export async function PUT(request: Request, { params }: RouteProps) {
     let updated: any = null;
 
     if (prisma) {
+      const db = prisma;
       try {
         updated = await executePrismaWithRetry(() =>
-          prisma.internship.update({
+          db.internship.update({
             where: { id: numId },
             data: dataToUpdate,
           })
@@ -228,9 +230,10 @@ export async function DELETE(request: Request, { params }: RouteProps) {
   try {
     let deleted = false;
     if (prisma) {
+      const db = prisma;
       try {
         await executePrismaWithRetry(() =>
-          prisma.internship.delete({
+          db.internship.delete({
             where: { id: numId },
           })
         );

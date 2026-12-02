@@ -129,10 +129,6 @@ export default async function InternshipListPage({ searchParams }: InternshipLis
         initialFilters={{
           search: params?.search || '',
           category: params?.category || 'all',
-          duration: params?.duration || 'all',
-          mode: params?.mode || 'all',
-          location: params?.location || 'all',
-          type: params?.type || 'all',
         }}
       />
     </>
