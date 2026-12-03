@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import ServiceListingClient from '@/components/services/ServiceListingClient';
 import { getServicesPaginated } from '@/lib/db';
+import { buildPublicUrl, getPublicBaseUrl } from '@/lib/seo-slug';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -21,13 +22,13 @@ export const metadata: Metadata = {
     'IT Solutions Company Gujarat'
   ],
   alternates: {
-    canonical: 'https://www.aarniktechnology.com/services',
+    canonical: buildPublicUrl('/services'),
   },
   openGraph: {
     title: 'Technology Services - Aarnik Technology',
     description:
       'Full-cycle web development, mobile applications, bespoke software systems, and data-driven marketing services.',
-    url: 'https://www.aarniktechnology.com/services',
+    url: buildPublicUrl('/services'),
     siteName: 'Aarnik Technology',
     type: 'website',
   },
@@ -73,9 +74,9 @@ export default async function ServicesPage({ searchParams }: ServicesPageProps) 
         provider: {
           '@type': 'Organization',
           name: 'Aarnik Technology',
-          url: 'https://www.aarniktechnology.com',
+          url: getPublicBaseUrl(),
         },
-        url: `https://www.aarniktechnology.com/services/${item.slug}`,
+        url: buildPublicUrl(`/services/${item.slug}`),
       },
     })),
   };
