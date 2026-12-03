@@ -73,8 +73,10 @@ export async function POST(request: Request) {
 
     try {
       revalidatePath('/services');
+      revalidatePath('/service-list');
       revalidatePath('/admin/services');
-      revalidatePath('/');
+      revalidatePath('/sitemap.xml');
+      revalidatePath('/', 'layout');
       if (created?.slug) {
         revalidatePath(`/services/${created.slug}`);
       }
@@ -85,6 +87,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: true, data: created }, { status: 201 });
   } catch (error: any) {
     console.error('Create service error:', error);
-    return NextResponse.json({ error: error.message || 'Failed to create service' }, { status: 500 });
+    const msg = error?.message || 'Failed to create service';
+    const status = msg.includes('already exists') || msg.includes('reserved') || msg.includes('SEO URL') ? 409 : 500;
+    return NextResponse.json({ error: msg }, { status });
   }
 }

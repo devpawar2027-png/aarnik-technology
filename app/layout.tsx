@@ -2,12 +2,15 @@ import type { Metadata } from 'next';
 import './globals.css';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
-import { getSiteSettings, initializeDatabaseTables } from '@/lib/db';
+import { getSiteSettings, initializeDatabaseTables, getServices } from '@/lib/db';
 import {
   getProjectSettings,
   getActiveProjectScripts,
   getSocialMediaSettings,
 } from '@/lib/management-service-phase3';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: 'Aarnik Technology - Leading Software Development & IT Solutions',
@@ -32,11 +35,12 @@ export default async function RootLayout({
     // Graceful fallback
   }
 
-  const [dbSettings, projectSettings, scripts, socialSettings] = await Promise.all([
+  const [dbSettings, projectSettings, scripts, socialSettings, liveServices] = await Promise.all([
     getSiteSettings().catch(() => ({}) as any),
     getProjectSettings().catch(() => ({}) as any),
     getActiveProjectScripts().catch(() => []),
     getSocialMediaSettings().catch(() => ({}) as any),
+    getServices().catch(() => []),
   ]);
 
   // Merge settings so live changes in Admin Project Details immediately reflect in header, footer & contact
@@ -104,9 +108,9 @@ export default async function RootLayout({
           />
         ))}
 
-        <Header settings={mergedSettings} />
+        <Header settings={mergedSettings} services={liveServices} />
         <main className="flex-1">{children}</main>
-        <Footer settings={mergedSettings} />
+        <Footer settings={mergedSettings} services={liveServices} />
 
         {/* Scripts: Before Body End */}
         {bodyEndScripts.map((s) => (

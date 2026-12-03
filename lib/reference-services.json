@@ -1,0 +1,427 @@
+[
+  {
+    "id": 1,
+    "slug": "node-js-development",
+    "title": "Node JS Development",
+    "subtitle": "Web",
+    "category": "Web",
+    "shortDescription": "High-performance, event-driven backend architectures, real-time WebSocket applications, and scalable microservices powered by Node.js.",
+    "fullDescription": "{\"category\":\"Web\",\"name\":\"Node JS Development\",\"banner\":\"https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80\",\"feature\":\"https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80\",\"metaTitle\":\"Node JS Development Services - Aarnik Technology\",\"metaDescription\":\"Enterprise Node.js backend development, REST & GraphQL APIs, real-time WebSockets, and scalable microservices by Aarnik Technology.\",\"metaKeywords\":\"node js development, nodejs backend, express js, nestjs, rest api, microservices\",\"section1\":\"<p>Aarnik Technology engineers fast, non-blocking enterprise backends and real-time APIs with <strong>Node.js, Express.js, and NestJS</strong>, delivering high concurrency and low-latency performance.</p>\",\"section2\":\"<ul><li>RESTful and GraphQL API architecture</li><li>Real-time WebSocket &amp; Socket.io applications</li><li>NestJS modular TypeScript backends</li><li>Redis caching &amp; background job queues</li></ul>\",\"section3\":\"<p>Our Node.js process covers API contract design, relational &amp; NoSQL schema modeling, automated testing, and containerized Docker/AWS deployment.</p>\",\"section4\":\"<p>Strict TypeScript validation, JWT/OAuth2 authentication, rate limiting, and OWASP API security standards.</p>\",\"section5\":\"<p>Ongoing performance profiling, dependency updates, and 24/7 production monitoring.</p>\",\"faqs\":[{\"id\":1,\"question\":\"Why choose Node.js for backend development?\",\"answer\":\"Node.js offers non-blocking event-driven I/O ideal for high-throughput APIs, SaaS backends, and real-time applications.\",\"order\":1},{\"id\":2,\"question\":\"Which databases do you pair with Node.js?\",\"answer\":\"We integrate Node.js with MySQL, PostgreSQL, MongoDB, and Redis using Prisma ORM or optimized query pools.\",\"order\":2},{\"id\":3,\"question\":\"Do you provide API documentation and testing?\",\"answer\":\"Yes, we deliver OpenAPI/Swagger documentation and automated integration tests.\",\"order\":3}]}",
+    "icon": "Server",
+    "featuredImage": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
+    "benefits": [
+      "Ultra-fast asynchronous I/O and low-latency throughput",
+      "Seamless real-time duplex streaming with WebSockets",
+      "Enterprise microservices ready for cloud deployment",
+      "Unified JavaScript/TypeScript stack across frontend and backend"
+    ],
+    "features": [
+      "RESTful and GraphQL API development",
+      "NestJS modular architecture & TypeScript safety",
+      "Redis caching & background job queues",
+      "Microservices orchestration with Docker and AWS"
+    ],
+    "order": 1,
+    "isPublished": true
+  },
+  {
+    "id": 2,
+    "slug": "angular-js-development",
+    "title": "Angular JS Development",
+    "subtitle": "Web",
+    "category": "Web",
+    "shortDescription": "Enterprise single-page web applications with type-safe Angular architectures, dependency injection, and scalable state management.",
+    "fullDescription": "{\"category\":\"Web\",\"name\":\"Angular JS Development\",\"banner\":\"https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80\",\"feature\":\"https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80\",\"metaTitle\":\"Angular JS Development Services - Aarnik Technology\",\"metaDescription\":\"Scalable enterprise Angular web applications, dashboards, and SPA engineering by Aarnik Technology.\",\"metaKeywords\":\"angular js development, angular development, typescript spa, enterprise web app\",\"section1\":\"<p>Our Angular specialists construct enterprise-grade single-page applications with strict TypeScript typing, RxJS reactive streams, and maintainable modular structures.</p>\",\"section2\":\"<ul><li>Standalone Angular components &amp; lazy-loaded modules</li><li>NgRx reactive state management</li><li>Enterprise admin portals &amp; analytics dashboards</li><li>Progressive Web App (PWA) support</li></ul>\",\"section3\":\"<p>We architect reusable UI libraries, guarded routes, HTTP interceptors, and clean API integration layers.</p>\",\"section4\":\"<p>Strict linting, unit testing, and bundle optimization for fast initial load times.</p>\",\"section5\":\"<p>Angular version upgrades, legacy AngularJS migrations, and continuous support.</p>\",\"faqs\":[{\"id\":1,\"question\":\"Can you migrate legacy AngularJS apps to modern Angular?\",\"answer\":\"Yes, we safely upgrade legacy AngularJS codebases to modern TypeScript Angular with minimal disruption.\",\"order\":1},{\"id\":2,\"question\":\"Do you integrate Angular with REST and GraphQL APIs?\",\"answer\":\"Yes, we build strongly typed service layers with RxJS error handling and token refresh interceptors.\",\"order\":2}]}",
+    "icon": "Code",
+    "featuredImage": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80",
+    "benefits": [
+      "Strict enterprise architectural consistency",
+      "RxJS observable data streams and dynamic state",
+      "Built-in form validation and security protections",
+      "Maintainable modular TypeScript codebase"
+    ],
+    "features": [
+      "Modern Angular standalone components architecture",
+      "NgRx enterprise store and reactive state management",
+      "Custom enterprise dashboards and admin consoles",
+      "Progressive Web App (PWA) configuration"
+    ],
+    "order": 2,
+    "isPublished": true
+  },
+  {
+    "id": 3,
+    "slug": "react-js-development",
+    "title": "React JS Development",
+    "subtitle": "Web",
+    "category": "Web",
+    "shortDescription": "Interactive, component-driven user interfaces and web applications built with modern React, Next.js, and Tailwind CSS.",
+    "fullDescription": "{\"category\":\"Web\",\"name\":\"React JS Development\",\"banner\":\"https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=1200&q=80\",\"feature\":\"https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=1200&q=80\",\"metaTitle\":\"React JS Development Services - Aarnik Technology\",\"metaDescription\":\"Custom React.js and Next.js web application development for fast, SEO-friendly digital products.\",\"metaKeywords\":\"react js development, reactjs, nextjs, tailwind css, frontend development\",\"section1\":\"<p>We engineer pixel-perfect, highly responsive user experiences with <strong>React and Next.js</strong>, combining Server Components, atomic design systems, and optimized rendering pipelines.</p>\",\"section2\":\"<ul><li>Custom React design systems &amp; UI libraries</li><li>SEO-friendly Next.js SSR &amp; dynamic routing</li><li>Redux Toolkit &amp; Zustand state management</li><li>Interactive analytics dashboards &amp; portals</li></ul>\",\"section3\":\"<p>From Figma wireframes to production deployment, we deliver responsive, accessible components tested across devices.</p>\",\"section4\":\"<p>Core Web Vitals optimization, code splitting, and strict TypeScript interfaces.</p>\",\"section5\":\"<p>Feature iteration, React upgrades, and performance monitoring.</p>\",\"faqs\":[{\"id\":1,\"question\":\"Do you build both React SPAs and Next.js full-stack apps?\",\"answer\":\"Yes, we build client-side React applications as well as SSR/dynamic Next.js web platforms.\",\"order\":1},{\"id\":2,\"question\":\"Are your React applications mobile-responsive and SEO-ready?\",\"answer\":\"Yes, every build follows responsive Tailwind CSS standards and server-rendered SEO metadata.\",\"order\":2}]}",
+    "icon": "Monitor",
+    "featuredImage": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=1200&q=80",
+    "benefits": [
+      "Fast rendering with concurrent React & Next.js",
+      "Reusable atomic component libraries",
+      "Seamless integration with REST and GraphQL APIs",
+      "SEO-friendly server-side rendering"
+    ],
+    "features": [
+      "Custom React design systems and component suites",
+      "Redux Toolkit / Zustand state architectures",
+      "Interactive data visualizations and dashboards",
+      "Full mobile responsiveness and accessibility"
+    ],
+    "order": 3,
+    "isPublished": true
+  },
+  {
+    "id": 4,
+    "slug": "laravel-development",
+    "title": "Laravel Development",
+    "subtitle": "Web",
+    "category": "Web",
+    "shortDescription": "Enterprise web solutions, CRM portals, and scalable backends built with modern Laravel, PHP 8, and MySQL.",
+    "fullDescription": "{\"category\":\"Web\",\"name\":\"Laravel Development\",\"banner\":\"https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80\",\"feature\":\"https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80\",\"metaTitle\":\"Laravel Development Services - Aarnik Technology\",\"metaDescription\":\"Secure PHP & Laravel web application development, REST APIs, and enterprise portals by Aarnik Technology.\",\"metaKeywords\":\"laravel development, php laravel, eloquent orm, web portal development\",\"section1\":\"<p>Aarnik Technology builds secure, maintainable web applications and API backends with <strong>Laravel, PHP 8, Eloquent ORM, and MySQL</strong>.</p>\",\"section2\":\"<ul><li>Custom Laravel MVC web portals &amp; admin panels</li><li>RESTful APIs with Laravel Sanctum / Passport</li><li>Background job queues &amp; scheduled tasks</li><li>Multi-tenant SaaS &amp; ERP systems</li></ul>\",\"section3\":\"<p>We follow clean MVC patterns, database migrations, automated seeders, and query indexing for reliable throughput.</p>\",\"section4\":\"<p>Built-in protection against SQL injection, XSS, and CSRF along with role-based access control.</p>\",\"section5\":\"<p>Laravel upgrades, database tuning, and ongoing SLA maintenance.</p>\",\"faqs\":[{\"id\":1,\"question\":\"Can you integrate Razorpay, Stripe, or third-party APIs in Laravel?\",\"answer\":\"Yes, we regularly integrate payment gateways, SMS/email providers, and ERP webhooks into Laravel apps.\",\"order\":1},{\"id\":2,\"question\":\"Do you maintain existing Laravel applications?\",\"answer\":\"Yes, we provide bug fixes, security patches, and Laravel version upgrades.\",\"order\":2}]}",
+    "icon": "Layers",
+    "featuredImage": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80",
+    "benefits": [
+      "Rapid time-to-market with the Laravel ecosystem",
+      "Robust protection against SQL injection, XSS, and CSRF",
+      "Clean database migrations and schema management",
+      "Seamless payment gateway and webhook integrations"
+    ],
+    "features": [
+      "Laravel Blade, Livewire & Inertia.js systems",
+      "RESTful API architectures with Laravel Sanctum",
+      "Asynchronous queue processing & cron automation",
+      "Multi-tenant SaaS & enterprise portal builds"
+    ],
+    "order": 4,
+    "isPublished": true
+  },
+  {
+    "id": 5,
+    "slug": "python-development",
+    "title": "Python Development",
+    "subtitle": "Web",
+    "category": "Web",
+    "shortDescription": "Robust Python backends, Django web platforms, FastAPI microservices, and automated data processing pipelines.",
+    "fullDescription": "{\"category\":\"Web\",\"name\":\"Python Development\",\"banner\":\"https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80\",\"feature\":\"https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80\",\"metaTitle\":\"Python Development Services - Aarnik Technology\",\"metaDescription\":\"Enterprise Python, Django, and FastAPI web development, API engineering, and data automation by Aarnik Technology.\",\"metaKeywords\":\"python development, django development, fastapi, python backend, data engineering\",\"section1\":\"<p>Leverage Python's versatility for enterprise web applications with <strong>Django and FastAPI</strong>, automated data pipelines, and scalable backend services.</p>\",\"section2\":\"<ul><li>Django &amp; Django REST Framework web platforms</li><li>High-speed asynchronous FastAPI microservices</li><li>Automated ETL pipelines &amp; data processing</li><li>Third-party API &amp; cloud service integrations</li></ul>\",\"section3\":\"<p>Clean Pythonic architecture with virtual environments, automated unit tests, and containerized deployments.</p>\",\"section4\":\"<p>Strict input validation via Pydantic, secure ORM queries, and role-based authorization.</p>\",\"section5\":\"<p>Continuous monitoring, Python security updates, and scaling support.</p>\",\"faqs\":[{\"id\":1,\"question\":\"When should we choose Django vs FastAPI?\",\"answer\":\"Django excels for full-featured admin and CMS-driven web platforms, while FastAPI is ideal for lightweight, high-speed microservices and AI APIs.\",\"order\":1},{\"id\":2,\"question\":\"Can Python integrate with MySQL or PostgreSQL?\",\"answer\":\"Yes, we build production Python backends on MySQL, PostgreSQL, and Redis.\",\"order\":2}]}",
+    "icon": "Code",
+    "featuredImage": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80",
+    "benefits": [
+      "High developer productivity and clean codebase",
+      "Native compatibility with AI/ML & data tooling",
+      "Fast asynchronous APIs with FastAPI",
+      "Rich ecosystem of enterprise libraries"
+    ],
+    "features": [
+      "FastAPI & Django REST Framework development",
+      "Automated ETL and data processing workflows",
+      "Pandas & NumPy reporting engines",
+      "Cloud-ready containerized Python deployments"
+    ],
+    "order": 5,
+    "isPublished": true
+  },
+  {
+    "id": 6,
+    "slug": "custom-development",
+    "title": "Custom Development",
+    "subtitle": "Web",
+    "category": "Web",
+    "shortDescription": "Tailor-made software engineering, custom ERPs, CRMs, and proprietary platform architectures built for your exact business workflows.",
+    "fullDescription": "{\"category\":\"Web\",\"name\":\"Custom Development\",\"banner\":\"https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=80\",\"feature\":\"https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=80\",\"metaTitle\":\"Custom Software & Web Development - Aarnik Technology\",\"metaDescription\":\"Bespoke custom software, ERP, CRM, and enterprise workflow automation engineered by Aarnik Technology.\",\"metaKeywords\":\"custom development, custom software, erp development, crm software, bespoke systems\",\"section1\":\"<p>Off-the-shelf software rarely fits complex business processes. Aarnik Technology engineers bespoke software architectures from the ground up to match your operational rules, database model, and reporting needs.</p>\",\"section2\":\"<ul><li>Custom ERP, CRM &amp; supply chain portals</li><li>Automated billing &amp; invoicing engines</li><li>Role-based access control (RBAC) &amp; audit trails</li><li>Legacy system refactoring &amp; cloud migration</li></ul>\",\"section3\":\"<p>Discovery workshops, system architecture blueprints, iterative two-week sprints, QA validation, and production rollout.</p>\",\"section4\":\"<p>100% source code ownership, encrypted data handling, and scalable relational database design.</p>\",\"section5\":\"<p>Dedicated post-launch support, feature enhancements, and SLA uptime monitoring.</p>\",\"faqs\":[{\"id\":1,\"question\":\"Who owns the source code for custom development projects?\",\"answer\":\"You receive 100% intellectual property and repository ownership upon project completion.\",\"order\":1},{\"id\":2,\"question\":\"Can custom software integrate with our existing ERP or accounting tools?\",\"answer\":\"Yes, we build secure API connectors and data sync bridges with third-party and legacy software.\",\"order\":2}]}",
+    "icon": "Layers",
+    "featuredImage": "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=80",
+    "benefits": [
+      "100% custom-fit to unique operational processes",
+      "Full intellectual property ownership without licensing fees",
+      "Limitless scalability designed for your roadmap",
+      "Automated business logic & reduced manual errors"
+    ],
+    "features": [
+      "Enterprise ERP and CRM solutions",
+      "Custom billing and automated invoicing engines",
+      "Supply chain and inventory tracking portals",
+      "Legacy platform migration and modern refactoring"
+    ],
+    "order": 6,
+    "isPublished": true
+  },
+  {
+    "id": 7,
+    "slug": "ai-ml-development",
+    "title": "AI ML Development",
+    "subtitle": "Web",
+    "category": "Web",
+    "shortDescription": "Custom predictive models, deep learning, NLP, computer vision, generative AI chatbots, and intelligent enterprise automation.",
+    "fullDescription": "{\"category\":\"Web\",\"name\":\"AI ML Development\",\"banner\":\"https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1200&q=80\",\"feature\":\"https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1200&q=80\",\"metaTitle\":\"AI & ML Development Services - Aarnik Technology\",\"metaDescription\":\"Custom AI & Machine Learning development: predictive analytics, deep learning, NLP, computer vision, and generative AI chatbots.\",\"metaKeywords\":\"ai ml development, machine learning, deep learning, nlp, computer vision, generative ai, chatbots\",\"section1\":\"<p>Aarnik Technology builds production-ready <strong>Artificial Intelligence and Machine Learning</strong> systems that automate decisions, surface predictive insights, and power intelligent customer assistants.</p>\",\"section2\":\"<ul><li>Predictive analytics &amp; demand forecasting</li><li>Natural Language Processing (NLP) &amp; document parsing</li><li>Computer Vision &amp; automated OCR inspection</li><li>Generative AI &amp; RAG enterprise chatbots</li></ul>\",\"section3\":\"<p>Data readiness audit, Python/TensorFlow/PyTorch prototyping, FastAPI inference deployment, and continuous accuracy monitoring.</p>\",\"section4\":\"<p>Strict data privacy boundaries, deterministic fallback logic, and transparent model evaluation metrics.</p>\",\"section5\":\"<p>Ongoing model retraining, prompt optimization, and inference latency monitoring.</p>\",\"faqs\":[{\"id\":1,\"question\":\"Can you build an AI chatbot trained on our company documents?\",\"answer\":\"Yes, we implement Retrieval-Augmented Generation (RAG) pipelines with access-controlled knowledge bases.\",\"order\":1},{\"id\":2,\"question\":\"What frameworks do you use for AI/ML?\",\"answer\":\"We work with Python, TensorFlow, PyTorch, Scikit-Learn, LangChain, and FastAPI.\",\"order\":2}]}",
+    "icon": "Cpu",
+    "featuredImage": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1200&q=80",
+    "benefits": [
+      "Automated enterprise workflows & reduced manual effort",
+      "Data-driven predictive forecasting & anomaly detection",
+      "24/7 intelligent customer & internal support",
+      "100% ownership of custom models and pipelines"
+    ],
+    "features": [
+      "Custom Machine Learning & Deep Learning models",
+      "Predictive analytics & business intelligence",
+      "Natural Language Processing (NLP) & semantic search",
+      "Generative AI & RAG-powered chatbots"
+    ],
+    "order": 7,
+    "isPublished": true
+  },
+  {
+    "id": 8,
+    "slug": "website-maintenance-development",
+    "title": "Website Maintenance Development",
+    "subtitle": "Web",
+    "category": "Web",
+    "shortDescription": "Proactive website maintenance, 24/7 uptime monitoring, security patching, speed optimization, and ongoing technical support.",
+    "fullDescription": "{\"category\":\"Web\",\"name\":\"Website Maintenance Development\",\"banner\":\"https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80\",\"feature\":\"https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80\",\"metaTitle\":\"Website Maintenance Development - Aarnik Technology\",\"metaDescription\":\"24/7 website maintenance, security patching, backups, and performance optimization services by Aarnik Technology.\",\"metaKeywords\":\"website maintenance development, website support, security updates, uptime monitoring\",\"section1\":\"<p>Keep your corporate websites and web applications fast, secure, and continuously available with our dedicated <strong>Website Maintenance Development</strong> retainers.</p>\",\"section2\":\"<ul><li>24/7 uptime monitoring &amp; incident response</li><li>Security patching, SSL &amp; malware hardening</li><li>Automated database &amp; file backups</li><li>Core Web Vitals &amp; speed optimization</li></ul>\",\"section3\":\"<p>Baseline health audit, automated backup configuration, staging-tested updates, and monthly health reporting.</p>\",\"section4\":\"<p>Zero-downtime update workflows and rapid rollback safeguards.</p>\",\"section5\":\"<p>Ongoing feature tweaks, dependency upgrades, and SLA-backed support.</p>\",\"faqs\":[{\"id\":1,\"question\":\"Do you maintain websites built by other agencies?\",\"answer\":\"Yes, we perform an initial code &amp; server audit and take over ongoing maintenance seamlessly.\",\"order\":1},{\"id\":2,\"question\":\"How often are backups performed?\",\"answer\":\"We configure automated daily/weekly offsite backups based on your SLA plan.\",\"order\":2}]}",
+    "icon": "ShieldCheck",
+    "featuredImage": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80",
+    "benefits": [
+      "99.9% uptime monitoring & rapid incident response",
+      "Protected against vulnerabilities and malware",
+      "Automated offsite backups and disaster recovery",
+      "Predictable monthly support retainers"
+    ],
+    "features": [
+      "Security scanning & framework patching",
+      "Database optimization & speed audits",
+      "CMS & plugin compatibility updates",
+      "Monthly performance & health reports"
+    ],
+    "order": 8,
+    "isPublished": true
+  },
+  {
+    "id": 9,
+    "slug": "ecommerce-development",
+    "title": "Ecommerce Development",
+    "subtitle": "Web",
+    "category": "Web",
+    "shortDescription": "High-conversion omnichannel e-commerce storefronts with secure payment gateways, inventory tracking, and fast checkout flows.",
+    "fullDescription": "{\"category\":\"Web\",\"name\":\"Ecommerce Development\",\"banner\":\"https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1200&q=80\",\"feature\":\"https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1200&q=80\",\"metaTitle\":\"Ecommerce Development Services - Aarnik Technology\",\"metaDescription\":\"Custom B2C and B2B ecommerce website development, payment gateway integration, and inventory automation by Aarnik Technology.\",\"metaKeywords\":\"ecommerce development, online store development, payment gateway, headless commerce\",\"section1\":\"<p>Whether launching a D2C brand or a multi-vendor B2B marketplace, Aarnik Technology engineers secure, high-conversion <strong>Ecommerce Development</strong> platforms built for speed and scale.</p>\",\"section2\":\"<ul><li>Custom headless &amp; full-stack online stores</li><li>Razorpay, Stripe &amp; PayPal payment integrations</li><li>Automated inventory, GST invoicing &amp; shipping</li><li>Cart recovery &amp; promo coupon engines</li></ul>\",\"section3\":\"<p>Catalog modeling, checkout UX optimization, payment sandbox testing, and scalable cloud launch.</p>\",\"section4\":\"<p>PCI-compliant payment flows, HTTPS security, and high-traffic flash sale readiness.</p>\",\"section5\":\"<p>Store optimization, seasonal campaign updates, and conversion analytics.</p>\",\"faqs\":[{\"id\":1,\"question\":\"Which payment gateways can you integrate?\",\"answer\":\"We integrate Razorpay, Stripe, PayPal, Cashfree, and regional bank gateways with webhook verification.\",\"order\":1},{\"id\":2,\"question\":\"Can you connect our store with an ERP or shipping partner?\",\"answer\":\"Yes, we integrate Shiprocket, Delhivery, and custom ERP inventory APIs.\",\"order\":2}]}",
+    "icon": "ShoppingCart",
+    "featuredImage": "https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1200&q=80",
+    "benefits": [
+      "Streamlined checkout flow minimizing cart abandonment",
+      "Multi-currency & GST tax compliance",
+      "High-traffic resilience for sales events",
+      "Automated order tracking & logistics sync"
+    ],
+    "features": [
+      "Custom B2C & B2B e-commerce storefronts",
+      "Next.js, Laravel & headless commerce architectures",
+      "Payment gateways (Stripe, Razorpay, PayPal)",
+      "Inventory management & order dashboards"
+    ],
+    "order": 9,
+    "isPublished": true
+  },
+  {
+    "id": 10,
+    "slug": "mern-stack-development",
+    "title": "MERN Stack Development",
+    "subtitle": "Web",
+    "category": "Web",
+    "shortDescription": "Full-stack JavaScript web applications engineered with MongoDB, Express.js, React.js, and Node.js for rapid scalability.",
+    "fullDescription": "{\"category\":\"Web\",\"name\":\"MERN Stack Development\",\"banner\":\"https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80\",\"feature\":\"https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80\",\"metaTitle\":\"MERN Stack Development Services - Aarnik Technology\",\"metaDescription\":\"End-to-end MERN Stack (MongoDB, Express, React, Node.js) web application development by Aarnik Technology.\",\"metaKeywords\":\"mern stack development, mongodb express react node, full stack javascript\",\"section1\":\"<p>Aarnik Technology delivers unified full-stack web platforms using the <strong>MERN Stack (MongoDB, Express.js, React.js, and Node.js)</strong> for fast iteration and high concurrency.</p>\",\"section2\":\"<ul><li>SaaS multi-tenant web applications</li><li>Flexible MongoDB document schema design</li><li>Express.js &amp; Node.js REST/GraphQL APIs</li><li>Responsive React.js &amp; Next.js frontends</li></ul>\",\"section3\":\"<p>Unified JavaScript/TypeScript engineering from database models and JWT auth to responsive frontend UI.</p>\",\"section4\":\"<p>Indexed MongoDB aggregations, input sanitization, and horizontal cloud scaling.</p>\",\"section5\":\"<p>Continuous feature delivery, performance monitoring, and version maintenance.</p>\",\"faqs\":[{\"id\":1,\"question\":\"Why choose MERN Stack for a SaaS product?\",\"answer\":\"MERN uses JavaScript/TypeScript end-to-end, enabling faster delivery, real-time APIs, and flexible data modeling.\",\"order\":1},{\"id\":2,\"question\":\"Can MERN applications handle real-time updates?\",\"answer\":\"Yes, we pair Node.js and Express with Socket.io for live notifications and collaborative features.\",\"order\":2}]}",
+    "icon": "Monitor",
+    "featuredImage": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80",
+    "benefits": [
+      "Unified JavaScript/TypeScript architecture",
+      "Rapid MVP to enterprise scale delivery",
+      "Flexible NoSQL data modeling with MongoDB",
+      "Real-time interactive user experiences"
+    ],
+    "features": [
+      "MongoDB Atlas schema & aggregation pipelines",
+      "Express.js & Node.js secure API servers",
+      "React.js modular frontend architectures",
+      "JWT authentication & role-based dashboards"
+    ],
+    "order": 10,
+    "isPublished": true
+  },
+  {
+    "id": 11,
+    "slug": "cross-platform-app-development",
+    "title": "Cross Platform App Development",
+    "subtitle": "Web",
+    "category": "Web",
+    "shortDescription": "Unified cross-platform web and mobile applications built from a shared codebase using React Native, Flutter, and PWAs.",
+    "fullDescription": "{\"category\":\"Web\",\"name\":\"Cross Platform App Development\",\"banner\":\"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80\",\"feature\":\"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80\",\"metaTitle\":\"Cross Platform App Development - Aarnik Technology\",\"metaDescription\":\"Cost-effective cross-platform app development for Web, Android, and iOS from a single codebase by Aarnik Technology.\",\"metaKeywords\":\"cross platform app development, react native, flutter, pwa, multiplatform apps\",\"section1\":\"<p>Launch across Android, iOS, and Web faster with <strong>Cross Platform App Development</strong>—combining near-native performance with a shared, maintainable codebase.</p>\",\"section2\":\"<ul><li>React Native &amp; Flutter unified codebases</li><li>Progressive Web Apps (PWAs) &amp; hybrid portals</li><li>Shared API, state, and business logic layers</li><li>Consistent UI/UX across all screen sizes</li></ul>\",\"section3\":\"<p>Architecture planning, shared UI kit creation, native device bridge integration, and multi-platform QA.</p>\",\"section4\":\"<p>60fps animations, offline synchronization, and secure token storage.</p>\",\"section5\":\"<p>Simultaneous multi-platform releases and OS compatibility updates.</p>\",\"faqs\":[{\"id\":1,\"question\":\"How much cost can cross-platform development save?\",\"answer\":\"Sharing 80-90% of code across platforms typically reduces initial build and maintenance cost by 35-50%.\",\"order\":1},{\"id\":2,\"question\":\"Can cross-platform apps access camera, GPS, and notifications?\",\"answer\":\"Yes, native bridges give full access to device sensors, push notifications, and biometrics.\",\"order\":2}]}",
+    "icon": "Globe",
+    "featuredImage": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+    "benefits": [
+      "Single codebase across multiple platforms",
+      "Faster time-to-market and lower TCO",
+      "Consistent user experience on web and mobile",
+      "Simplified simultaneous feature updates"
+    ],
+    "features": [
+      "React Native & Flutter cross-platform apps",
+      "Progressive Web App (PWA) engineering",
+      "Offline caching & real-time API sync",
+      "Unified CI/CD build & release pipelines"
+    ],
+    "order": 11,
+    "isPublished": true
+  },
+  {
+    "id": 12,
+    "slug": "flutter-app-development",
+    "title": "Flutter App Development",
+    "subtitle": "Mobile",
+    "category": "Mobile",
+    "shortDescription": "High-performance cross-platform mobile apps for iOS and Android compiled natively from a single unified Dart codebase.",
+    "fullDescription": "{\"category\":\"Mobile\",\"name\":\"Flutter App Development\",\"banner\":\"https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1200&q=80\",\"feature\":\"https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1200&q=80\",\"metaTitle\":\"Flutter App Development Services - Aarnik Technology\",\"metaDescription\":\"Custom Flutter mobile app development for Android and iOS with 60fps performance by Aarnik Technology.\",\"metaKeywords\":\"flutter app development, dart, cross platform mobile, android ios flutter\",\"section1\":\"<p>Deliver silky-smooth 60fps mobile applications on both Google Play and Apple App Store with custom <strong>Flutter widgets</strong>, biometric security, and offline support.</p>\",\"section2\":\"<ul><li>BLoC &amp; Riverpod state management</li><li>Custom Material &amp; Cupertino UI components</li><li>Firebase notifications, auth &amp; analytics</li><li>Razorpay, Stripe &amp; UPI payment SDKs</li></ul>\",\"section3\":\"<p>UI prototyping, Dart clean architecture, device lab testing, and store submission support.</p>\",\"section4\":\"<p>Encrypted local storage, smooth animations, and responsive tablet/phone layouts.</p>\",\"section5\":\"<p>Flutter SDK upgrades, store compliance updates, and crash analytics.</p>\",\"faqs\":[{\"id\":1,\"question\":\"Does Flutter compile to native code?\",\"answer\":\"Yes, Flutter compiles Dart directly to native ARM machine code for smooth 60fps+ rendering.\",\"order\":1},{\"id\":2,\"question\":\"Do you handle Play Store and App Store deployment?\",\"answer\":\"Yes, we manage app signing, store assets, and submission reviews for both stores.\",\"order\":2}]}",
+    "icon": "Smartphone",
+    "featuredImage": "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1200&q=80",
+    "benefits": [
+      "Single codebase saving up to 50% on development costs",
+      "Native ARM machine code compilation for speed",
+      "Identical UI aesthetics across iOS and Android",
+      "Rapid feature iteration with Flutter hot-reload"
+    ],
+    "features": [
+      "BLoC and Riverpod reactive state management",
+      "Firebase push notifications & analytics",
+      "In-app purchases and payment gateway SDKs",
+      "Offline SQLite / Hive caching and sync"
+    ],
+    "order": 12,
+    "isPublished": true
+  },
+  {
+    "id": 13,
+    "slug": "android-app-development",
+    "title": "Android App Development",
+    "subtitle": "Mobile",
+    "category": "Mobile",
+    "shortDescription": "Native Android applications developed with Kotlin, Jetpack Compose, and Material Design 3 guidelines.",
+    "fullDescription": "{\"category\":\"Mobile\",\"name\":\"Android App Development\",\"banner\":\"https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?auto=format&fit=crop&w=1200&q=80\",\"feature\":\"https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?auto=format&fit=crop&w=1200&q=80\",\"metaTitle\":\"Android App Development Services - Aarnik Technology\",\"metaDescription\":\"Native Kotlin and Jetpack Compose Android application development by Aarnik Technology.\",\"metaKeywords\":\"android app development, kotlin, jetpack compose, google play app\",\"section1\":\"<p>Harness the full capabilities of Android with custom native <strong>Kotlin and Jetpack Compose</strong> applications engineered for phones, tablets, and enterprise devices.</p>\",\"section2\":\"<ul><li>Kotlin Coroutines &amp; Flow architecture</li><li>Jetpack Compose Material 3 interfaces</li><li>Room offline database &amp; Retrofit APIs</li><li>GPS, NFC, Bluetooth &amp; camera integrations</li></ul>\",\"section3\":\"<p>MVVM architecture, multi-device emulator &amp; physical testing, and Play Console release management.</p>\",\"section4\":\"<p>Optimized battery life, ProGuard obfuscation, and biometric security.</p>\",\"section5\":\"<p>Android OS target API updates and ongoing crash monitoring.</p>\",\"faqs\":[{\"id\":1,\"question\":\"Do you build Android apps in Kotlin or Java?\",\"answer\":\"We build modern native Android apps primarily in Kotlin with Jetpack Compose, and also support Java maintenance.\",\"order\":1},{\"id\":2,\"question\":\"Can you integrate Google Maps and live tracking?\",\"answer\":\"Yes, we implement background location services, geofencing, and real-time map tracking.\",\"order\":2}]}",
+    "icon": "Smartphone",
+    "featuredImage": "https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?auto=format&fit=crop&w=1200&q=80",
+    "benefits": [
+      "Full hardware integration (Sensors, Camera, NFC, GPS)",
+      "Adherence to Google Material 3 standards",
+      "Optimized battery consumption and background tasks",
+      "Direct Google Play Console publishing support"
+    ],
+    "features": [
+      "Kotlin Coroutines and Flow architecture",
+      "Jetpack Compose declarative modern UI",
+      "Retrofit HTTP networking and Room database",
+      "Google Pay & Biometric authentication"
+    ],
+    "order": 13,
+    "isPublished": true
+  },
+  {
+    "id": 14,
+    "slug": "ios-app-development",
+    "title": "iOS App Development",
+    "subtitle": "Mobile",
+    "category": "Mobile",
+    "shortDescription": "Premium native iOS applications crafted for iPhone and iPad using Swift, SwiftUI, and Apple Human Interface Guidelines.",
+    "fullDescription": "{\"category\":\"Mobile\",\"name\":\"iOS App Development\",\"banner\":\"https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80\",\"feature\":\"https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80\",\"metaTitle\":\"iOS App Development Services - Aarnik Technology\",\"metaDescription\":\"Native Swift & SwiftUI iPhone and iPad app development adhering to Apple guidelines by Aarnik Technology.\",\"metaKeywords\":\"ios app development, swift, swiftui, iphone app development, app store\",\"section1\":\"<p>Create extraordinary native Apple experiences with clean <strong>Swift and SwiftUI</strong> code, CoreData persistence, and seamless App Store compliance.</p>\",\"section2\":\"<ul><li>Swift &amp; SwiftUI declarative UI</li><li>FaceID, TouchID &amp; Keychain security</li><li>StoreKit 2 &amp; Apple Pay integrations</li><li>Push notifications, WidgetKit &amp; CoreLocation</li></ul>\",\"section3\":\"<p>Apple HIG design, Xcode Instruments profiling, TestFlight beta testing, and App Store Connect submission.</p>\",\"section4\":\"<p>Strict memory safety, smooth 60/120Hz ProMotion animations, and Apple privacy compliance.</p>\",\"section5\":\"<p>Annual iOS SDK updates, TestFlight builds, and crash diagnostics.</p>\",\"faqs\":[{\"id\":1,\"question\":\"Do you follow Apple App Store review guidelines?\",\"answer\":\"Yes, we design privacy manifests, permissions, and IAP flows strictly to Apple's review standards.\",\"order\":1},{\"id\":2,\"question\":\"Do you support both iPhone and iPad layouts?\",\"answer\":\"Yes, we craft adaptive SwiftUI layouts for all iPhone and iPad screen sizes.\",\"order\":2}]}",
+    "icon": "Smartphone",
+    "featuredImage": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80",
+    "benefits": [
+      "Uncompromising fluid performance and Apple HIG compliance",
+      "Strict biometric security via FaceID and TouchID",
+      "Seamless integration with iOS ecosystem features",
+      "Accelerated App Store review and approval"
+    ],
+    "features": [
+      "Swift & SwiftUI declarative interface development",
+      "Combine reactive programming & Swift Concurrency",
+      "In-App Purchases with StoreKit 2",
+      "CoreData & CloudKit synchronized storage"
+    ],
+    "order": 14,
+    "isPublished": true
+  },
+  {
+    "id": 15,
+    "slug": "seo-services",
+    "title": "SEO Services",
+    "subtitle": "Marketing",
+    "category": "Marketing",
+    "shortDescription": "Data-backed Search Engine Optimization delivering top Google rankings, organic inbound leads, and technical crawl health.",
+    "fullDescription": "{\"category\":\"Marketing\",\"name\":\"SEO Services\",\"banner\":\"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80\",\"feature\":\"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80\",\"metaTitle\":\"SEO Services - Aarnik Technology\",\"metaDescription\":\"White-hat technical SEO, on-page optimization, local SEO, and organic search growth by Aarnik Technology.\",\"metaKeywords\":\"seo services, search engine optimization, technical seo, local seo, google ranking\",\"section1\":\"<p>Dominate organic search results with white-hat <strong>SEO Services</strong> covering technical crawl optimization, keyword strategy, schema markup, and high-authority link building.</p>\",\"section2\":\"<ul><li>Technical SEO &amp; Core Web Vitals optimization</li><li>On-page metadata, headings &amp; schema markup</li><li>Local SEO &amp; Google Business Profile growth</li><li>Competitor keyword gap &amp; backlink audits</li></ul>\",\"section3\":\"<p>Site audit, keyword mapping, technical remediation, content optimization, and monthly Search Console reporting.</p>\",\"section4\":\"<p>100% Google-compliant white-hat practices focused on long-term domain authority.</p>\",\"section5\":\"<p>Monthly rank tracking, GA4 conversion tracking, and continuous content tuning.</p>\",\"faqs\":[{\"id\":1,\"question\":\"How long does SEO take to show measurable results?\",\"answer\":\"Technical fixes show crawl improvements within weeks, while competitive keyword rankings typically compound over 3 to 6 months.\",\"order\":1},{\"id\":2,\"question\":\"Do you provide monthly SEO performance reports?\",\"answer\":\"Yes, we provide transparent reports covering impressions, clicks, keyword rankings, and organic leads.\",\"order\":2}]}",
+    "icon": "TrendingUp",
+    "featuredImage": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+    "benefits": [
+      "Sustainable organic customer acquisition",
+      "Top keyword rankings across Google and local search",
+      "Higher conversion rates from high-intent traffic",
+      "Transparent monthly ranking and traffic reports"
+    ],
+    "features": [
+      "Technical SEO audits & schema markup",
+      "High-authority editorial link building",
+      "Competitor keyword gap analysis",
+      "Google Search Console & GA4 tracking"
+    ],
+    "order": 15,
+    "isPublished": true
+  },
+  {
+    "id": 16,
+    "slug": "social-media-marketing",
+    "title": "Social Media Marketing",
+    "subtitle": "Marketing",
+    "category": "Marketing",
+    "shortDescription": "Strategic social media brand positioning, creative campaigns, paid social ads, and audience engagement across Meta and LinkedIn.",
+    "fullDescription": "{\"category\":\"Marketing\",\"name\":\"Social Media Marketing\",\"banner\":\"https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=1200&q=80\",\"feature\":\"https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=1200&q=80\",\"metaTitle\":\"Social Media Marketing Services - Aarnik Technology\",\"metaDescription\":\"Social media management, Meta Ads, LinkedIn B2B campaigns, and creative brand storytelling by Aarnik Technology.\",\"metaKeywords\":\"social media marketing, smm, meta ads, instagram marketing, linkedin marketing\",\"section1\":\"<p>Grow an engaged digital community and drive qualified inquiries with precision-targeted <strong>Social Media Marketing</strong> across Instagram, Facebook, LinkedIn, and YouTube.</p>\",\"section2\":\"<ul><li>Monthly content calendars &amp; visual creatives</li><li>Meta Ads (Facebook &amp; Instagram) lead funnels</li><li>B2B LinkedIn brand &amp; lead generation</li><li>Audience retargeting &amp; A/B creative testing</li></ul>\",\"section3\":\"<p>Brand voice alignment, design &amp; copy production, campaign launch, and weekly ROAS optimization.</p>\",\"section4\":\"<p>Pixel &amp; Conversion API tracking for accurate attribution.</p>\",\"section5\":\"<p>Ongoing community management and monthly engagement analytics.</p>\",\"faqs\":[{\"id\":1,\"question\":\"Do you handle both organic posts and paid social ads?\",\"answer\":\"Yes, we manage monthly organic content calendars as well as targeted Meta and LinkedIn ad campaigns.\",\"order\":1},{\"id\":2,\"question\":\"Do you design the social media graphics and reels?\",\"answer\":\"Yes, our creative team produces custom graphics, carousels, and ad creatives tailored to your brand.\",\"order\":2}]}",
+    "icon": "TrendingUp",
+    "featuredImage": "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=1200&q=80",
+    "benefits": [
+      "Multi-channel brand awareness and authority",
+      "Laser-targeted demographics and retargeting funnels",
+      "Predictable cost-per-lead through paid campaigns",
+      "Continuous creative iteration and A/B testing"
+    ],
+    "features": [
+      "Meta Ads (Facebook & Instagram) management",
+      "B2B LinkedIn lead generation campaigns",
+      "Content calendars and graphic design assets",
+      "Conversion tracking & monthly insights"
+    ],
+    "order": 16,
+    "isPublished": true
+  },
+  {
+    "id": 17,
+    "slug": "digital-marketing-services",
+    "title": "Digital Marketing Services",
+    "subtitle": "Marketing",
+    "category": "Marketing",
+    "shortDescription": "Full-funnel digital marketing campaigns encompassing Google Ads (PPC), SEO, social media growth, and conversion optimization.",
+    "fullDescription": "{\"category\":\"Marketing\",\"name\":\"Digital Marketing Services\",\"banner\":\"https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=1200&q=80\",\"feature\":\"https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=1200&q=80\",\"metaTitle\":\"Digital Marketing Services - Aarnik Technology\",\"metaDescription\":\"ROI-focused Digital Marketing Services including PPC, Google Ads, SEO, and lead generation by Aarnik Technology.\",\"metaKeywords\":\"digital marketing services, google ads, ppc marketing, performance marketing, lead generation\",\"section1\":\"<p>Aarnik Technology creates multi-channel <strong>Digital Marketing Services</strong> that place your brand in front of high-intent buyers, maximizing qualified leads and return on ad spend (ROAS).</p>\",\"section2\":\"<ul><li>Google Search, Display &amp; Shopping PPC Ads</li><li>Integrated SEO &amp; content marketing funnels</li><li>Landing page conversion rate optimization (CRO)</li><li>Email automation &amp; retargeting campaigns</li></ul>\",\"section3\":\"<p>Market research, funnel design, multi-channel campaign setup, conversion tracking, and continuous bid optimization.</p>\",\"section4\":\"<p>GA4, Google Tag Manager, and transparent attribution dashboards.</p>\",\"section5\":\"<p>Weekly campaign tuning, budget pacing, and ROI reporting.</p>\",\"faqs\":[{\"id\":1,\"question\":\"Which advertising platforms do you manage?\",\"answer\":\"We manage Google Ads (Search, Display, YouTube), Meta Ads, and LinkedIn Campaign Manager.\",\"order\":1},{\"id\":2,\"question\":\"How do you measure digital marketing ROI?\",\"answer\":\"We track form leads, calls, CPL, and ROAS via GA4 and Google Tag Manager.\",\"order\":2}]}",
+    "icon": "TrendingUp",
+    "featuredImage": "https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=1200&q=80",
+    "benefits": [
+      "Targeted inbound lead generation",
+      "Maximized Return on Ad Spend (ROAS)",
+      "Multi-channel brand visibility across Google & social",
+      "Transparent weekly & monthly analytics reporting"
+    ],
+    "features": [
+      "PPC Advertising (Google Ads, Meta Ads, LinkedIn)",
+      "Technical, On-Page & Local SEO alignment",
+      "Conversion funnel analysis & landing page CRO",
+      "Retargeting & email marketing automation"
+    ],
+    "order": 17,
+    "isPublished": true
+  }
+]

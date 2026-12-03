@@ -85,98 +85,28 @@ async function main() {
     console.log('✔ Homepage Content seeded');
   }
 
-  // 5. Services
-  const services = [
-    {
-      slug: "website-development",
-      title: "Website Development",
-      subtitle: "High-Performance, Responsive & Scalable Web Solutions",
-      shortDescription: "Custom responsive websites built with modern frameworks to deliver lightning-fast loading speeds, superior SEO performance, and engaging user journeys.",
-      fullDescription: "At Aarnik Technology, we craft custom corporate websites, interactive landing pages, and enterprise web portals designed to captivate your audience and convert visitors into loyal clients. Leveraging Next.js, React, and Tailwind CSS, we deliver pixel-perfect responsiveness.",
-      icon: "Globe",
-      featuredImage: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
-      order: 1,
-    },
-    {
-      slug: "mobile-app-development",
-      title: "Mobile App Development",
-      subtitle: "Native & Cross-Platform iOS and Android Applications",
-      shortDescription: "Intuitive, high-performance mobile apps built with Flutter, React Native, iOS (Swift), and Android (Kotlin) that users love.",
-      fullDescription: "From early-stage MVPs to mission-critical enterprise mobile solutions, Aarnik Technology develops feature-rich iOS and Android applications.",
-      icon: "Smartphone",
-      featuredImage: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80",
-      order: 2,
-    },
-    {
-      slug: "custom-software-development",
-      title: "Custom Software Development",
-      subtitle: "Tailored Enterprise Systems Engineered for Your Exact Needs",
-      shortDescription: "Bespoke software systems, ERPs, CRMs, and automation workflows engineered to streamline operational bottlenecks and fuel company growth.",
-      fullDescription: "Off-the-shelf software rarely fits intricate business workflows. Aarnik Technology engineers tailor-made software architectures from scratch.",
-      icon: "Layers",
-      featuredImage: "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=80",
-      order: 3,
-    },
-    {
-      slug: "ui-ux-design",
-      title: "UI/UX Design",
-      subtitle: "Human-Centered Product Design & Interactive Prototyping",
-      shortDescription: "Research-backed user interfaces and delightful digital experiences that drive engagement, user retention, and conversion rates.",
-      fullDescription: "Great software begins with empathetic user understanding. Our UI/UX design team combines deep qualitative user research, wireframing, and Figma prototyping.",
-      icon: "Palette",
-      featuredImage: "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=1200&q=80",
-      order: 4,
-    },
-    {
-      slug: "ecommerce-solutions",
-      title: "E-Commerce Solutions",
-      subtitle: "Scalable Online Stores Engineered for High Conversions",
-      shortDescription: "Robust omnichannel e-commerce platforms featuring frictionless checkout, automated inventory tracking, and multi-currency payments.",
-      fullDescription: "Whether launching a D2C brand or an enterprise B2B marketplace, Aarnik Technology builds secure, high-conversion online shopping systems.",
-      icon: "ShoppingCart",
-      featuredImage: "https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=1200&q=80",
-      order: 5,
-    },
-    {
-      slug: "digital-marketing",
-      title: "Digital Marketing",
-      subtitle: "Data-Driven Growth Strategies & Performance Marketing",
-      shortDescription: "Result-driven digital marketing campaigns encompassing SEO, Google Ads, social media marketing, and targeted lead generation.",
-      fullDescription: "A great product needs the right audience. Aarnik Technology creates multi-channel digital marketing campaigns that position your brand in front of high-intent buyers.",
-      icon: "TrendingUp",
-      featuredImage: "https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=1200&q=80",
-      order: 6,
-    },
-    {
-      slug: "web-application-development",
-      title: "Web Application Development",
-      subtitle: "Cloud-Native SaaS Platforms & Complex Web Portals",
-      shortDescription: "Dynamic, scalable SaaS products and complex web applications built with modern microservices and real-time architectures.",
-      fullDescription: "We engineer cloud-native web applications engineered for heavy concurrent loads, rapid data processing, and seamless user experiences.",
-      icon: "Monitor",
-      featuredImage: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80",
-      order: 7,
-    },
-    {
-      slug: "website-maintenance",
-      title: "Website Maintenance & Support",
-      subtitle: "24/7 Monitoring, Security Hardening & Regular Updates",
-      shortDescription: "Proactive website maintenance, 24/7 uptime monitoring, security patching, and on-demand engineering support to keep your assets peak-performing.",
-      fullDescription: "Ensure your digital assets stay secure, up-to-date, and fast with our dedicated maintenance retainers.",
-      icon: "ShieldCheck",
-      featuredImage: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80",
-      order: 8,
-    },
-  ];
-
-  for (const s of services) {
+  // 5. Services (Reference Catalogue)
+  const referenceServices = require('../lib/reference-services.json');
+  for (const s of referenceServices) {
     await prisma.service.upsert({
       where: { slug: s.slug },
-      update: s,
-      create: s,
+      update: {},
+      create: {
+        slug: s.slug,
+        title: s.title,
+        subtitle: s.subtitle,
+        shortDescription: s.shortDescription,
+        fullDescription: s.fullDescription,
+        icon: s.icon,
+        featuredImage: s.featuredImage,
+        benefits: JSON.stringify(s.benefits || []),
+        features: JSON.stringify(s.features || []),
+        order: s.order,
+        isPublished: s.isPublished !== false,
+      },
     });
   }
-  console.log(`✔ ${services.length} Services seeded`);
+  console.log(`✔ ${referenceServices.length} Reference Services seeded (idempotent)`);
 
   // 6. Technologies
   const technologies = [

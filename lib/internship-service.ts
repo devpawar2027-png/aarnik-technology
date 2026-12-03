@@ -103,9 +103,14 @@ export const inMemoryStore: GlobalInternshipStore = new Proxy({} as any, {
   },
 });
 
-export function syncInternshipToStore(item: InternshipData) {
+export function syncInternshipToStore(item: InternshipData, previousSlug?: string) {
   const store = getGlobalStore();
-  const existingIdx = store.internships.findIndex((i) => Number(i.id) === Number(item.id) || i.slug === item.slug);
+  const existingIdx = store.internships.findIndex(
+    (i) =>
+      Number(i.id) === Number(item.id) ||
+      (previousSlug && i.slug === previousSlug) ||
+      i.slug === item.slug
+  );
   if (existingIdx !== -1) {
     store.internships[existingIdx] = { ...store.internships[existingIdx], ...item };
   } else {
@@ -925,7 +930,9 @@ export async function getAllInternshipsAdmin(): Promise<InternshipData[]> {
             slug: r.slug,
             companyName: r.companyName,
             companyLogo: r.companyLogo,
-            image: r.image,
+            image: r.image?.includes('photo-1599507593499-a3f7f7d97667')
+              ? 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80'
+              : r.image,
             categoryId: r.categoryId,
             category: {
               id: r.category?.id || r.categoryId,
@@ -1178,8 +1185,10 @@ export async function createInternshipFallback(data: any): Promise<InternshipDat
   return newRecord;
 }
 
-export async function updateInternshipFallback(id: number, data: any): Promise<InternshipData | null> {
-  const idx = inMemoryStore.internships.findIndex((i) => i.id === id);
+export async function updateInternshipFallback(id: number, data: any, previousSlug?: string): Promise<InternshipData | null> {
+  const idx = inMemoryStore.internships.findIndex(
+    (i) => Number(i.id) === Number(id) || (previousSlug && i.slug === previousSlug)
+  );
   let updated: InternshipData | null = null;
 
   if (idx !== -1) {
@@ -1218,8 +1227,10 @@ export async function updateInternshipFallback(id: number, data: any): Promise<I
 
       if (fields.length > 0) {
         fields.push('updatedAt = NOW()');
-        values.push(id);
-        await pool.query(`UPDATE internships SET ${fields.join(', ')} WHERE id = ?`, values);
+        const [res]: any = await pool.query(`UPDATE internships SET ${fields.join(', ')} WHERE id = ?`, [...values, id]);
+        if (res?.affectedRows === 0 && previousSlug) {
+          await pool.query(`UPDATE internships SET ${fields.join(', ')} WHERE slug = ?`, [...values, previousSlug]);
+        }
       }
     }
   } catch (err) {

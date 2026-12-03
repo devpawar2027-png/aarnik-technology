@@ -59,19 +59,19 @@ export default function ServicesSection({ services }: ServicesSectionProps) {
     const text = `${lowerTitle} ${lowerCategory} ${lowerSub}`;
 
     if (cat === 'web') {
-      return text.includes('web') || text.includes('react') || text.includes('node') || text.includes('angular') || text.includes('laravel') || text.includes('python');
+      return svc.assignedCategory === 'web' || text.includes('web') || text.includes('react') || text.includes('node') || text.includes('angular') || text.includes('laravel') || text.includes('python') || text.includes('mern') || text.includes('cross platform');
     }
     if (cat === 'mobile') {
-      return text.includes('mobile') || text.includes('flutter') || text.includes('android') || text.includes('ios') || text.includes('app');
+      return svc.assignedCategory === 'mobile' || text.includes('mobile') || text.includes('flutter') || text.includes('android') || text.includes('ios');
     }
     if (cat === 'software') {
       return text.includes('software') || text.includes('erp') || text.includes('crm') || text.includes('custom') || text.includes('maintenance') || text.includes('ecommerce');
     }
     if (cat === 'marketing') {
-      return text.includes('marketing') || text.includes('seo') || text.includes('digital') || text.includes('social');
+      return svc.assignedCategory === 'marketing' || text.includes('marketing') || text.includes('seo') || text.includes('digital') || text.includes('social');
     }
     if (cat === 'ai') {
-      return text.includes('ai') || text.includes('data') || text.includes('machine') || text.includes('analytics');
+      return text.includes('ai') || text.includes('ml') || text.includes('data') || text.includes('machine') || text.includes('analytics');
     }
     return true;
   };
@@ -117,6 +117,7 @@ export default function ServicesSection({ services }: ServicesSectionProps) {
         </div>
 
         {/* Dynamic Services Cards Grid */}
+        {filteredServices.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {filteredServices.map((service) => {
             const IconComponent = iconMap[service.icon] || Code;
@@ -177,6 +178,16 @@ export default function ServicesSection({ services }: ServicesSectionProps) {
             );
           })}
         </div>
+        ) : (
+          <div className="bg-white rounded-2xl border border-slate-200/80 p-10 text-center max-w-xl mx-auto">
+            <p className="text-sm font-semibold text-slate-700">
+              No services are currently published.
+            </p>
+            <p className="text-xs text-slate-500 mt-1">
+              Services added from the Admin Panel will appear here automatically.
+            </p>
+          </div>
+        )}
 
         {/* Bottom Banner */}
         <div className="mt-14 text-center">

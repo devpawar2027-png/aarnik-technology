@@ -333,3 +333,16 @@ model InternshipApplication {
   @@map("internship_applications")
 }
 
+model SlugRedirect {
+  id         Int      @id @default(autoincrement())
+  entityType String
+  entityId   Int
+  oldSlug    String
+  newSlug    String
+  createdAt  DateTime @default(now())
+
+  @@unique([entityType, oldSlug])
+  @@index([entityType, entityId])
+  @@map("slug_redirects")
+}
+

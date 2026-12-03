@@ -4,6 +4,8 @@ import { prisma, executePrismaWithRetry } from '@/lib/prisma';
 import { verifyAdminSession } from '@/lib/auth';
 import { getInternshipById, extractInternshipFields, updateInternshipFallback, deleteInternshipFallback, syncInternshipToStore } from '@/lib/internship-service';
 import { saveBase64File } from '@/lib/file-upload';
+import { validateSlug } from '@/lib/seo-slug';
+import { recordSlugRedirect, isHistoricalSlugConflict } from '@/lib/slug-history';
 
 interface RouteProps {
   params: Promise<{ id: string }>;
@@ -55,6 +57,7 @@ export async function PUT(request: Request, { params }: RouteProps) {
     if (!current) {
       return NextResponse.json({ error: 'Internship not found' }, { status: 404 });
     }
+    const oldSlug = current.slug;
     const currentExtra = extractInternshipFields(current);
 
     // Convert any base64 files to disk files
@@ -68,7 +71,33 @@ export async function PUT(request: Request, { params }: RouteProps) {
 
     const dataToUpdate: any = {};
     if (body.title !== undefined) dataToUpdate.title = body.title;
-    if (body.slug !== undefined) dataToUpdate.slug = body.slug.trim().toLowerCase().replace(/\s+/g, '-');
+    if (body.slug !== undefined) {
+      const slugCheck = validateSlug(body.slug, 'Internship SEO URL');
+      if (!slugCheck.valid) {
+        return NextResponse.json({ error: slugCheck.error }, { status: 400 });
+      }
+      const nextSlug = slugCheck.slug;
+      if (nextSlug !== oldSlug) {
+        const { getAllInternshipsAdmin } = await import('@/lib/internship-service');
+        const all = await getAllInternshipsAdmin();
+        const conflict = all.find(
+          (item) => item.slug?.toLowerCase() === nextSlug && Number(item.id) !== Number(numId)
+        );
+        if (conflict) {
+          return NextResponse.json(
+            { error: 'An internship with this SEO URL already exists.' },
+            { status: 409 }
+          );
+        }
+        if (await isHistoricalSlugConflict('internship', nextSlug, numId)) {
+          return NextResponse.json(
+            { error: 'This SEO URL is already reserved by another internship redirect.' },
+            { status: 409 }
+          );
+        }
+      }
+      dataToUpdate.slug = nextSlug;
+    }
     if (body.companyName !== undefined) dataToUpdate.companyName = body.companyName;
 
     const isStock = (url?: string | null) => !url || url.includes('photo-1522071820081-009f0129c71c');
@@ -184,29 +213,51 @@ export async function PUT(request: Request, { params }: RouteProps) {
     if (prisma) {
       const db = prisma;
       try {
-        updated = await executePrismaWithRetry(() =>
-          db.internship.update({
-            where: { id: numId },
-            data: dataToUpdate,
-          })
+        const existingById = await executePrismaWithRetry(() =>
+          db.internship.findUnique({ where: { id: numId } })
         );
+        const targetId = existingById
+          ? numId
+          : oldSlug
+          ? (await executePrismaWithRetry(() => db.internship.findUnique({ where: { slug: oldSlug } })))?.id
+          : undefined;
+
+        if (targetId !== undefined) {
+          updated = await executePrismaWithRetry(() =>
+            db.internship.update({
+              where: { id: targetId },
+              data: dataToUpdate,
+            })
+          );
+        }
       } catch (dbErr: any) {
         console.warn('[Internships API] Prisma update error, falling back to in-memory store:', dbErr?.message);
       }
     }
 
     if (!updated) {
-      updated = await updateInternshipFallback(numId, dataToUpdate);
+      updated = await updateInternshipFallback(numId, dataToUpdate, oldSlug);
     } else {
-      syncInternshipToStore(updated);
+      syncInternshipToStore(updated, oldSlug);
+    }
+
+    if (oldSlug && updated?.slug && oldSlug !== updated.slug) {
+      await recordSlugRedirect('internship', Number(updated.id || numId), oldSlug, updated.slug);
     }
 
     try {
+      revalidatePath('/', 'layout');
+      revalidatePath('/internship');
       revalidatePath('/internship-list');
       revalidatePath('/internships');
+      revalidatePath('/internship-in-ahmedabad');
       revalidatePath('/admin/internships');
+      revalidatePath('/sitemap.xml');
       if (updated?.slug) {
         revalidatePath(`/internship/${updated.slug}`);
+      }
+      if (oldSlug && oldSlug !== updated?.slug) {
+        revalidatePath(`/internship/${oldSlug}`);
       }
     } catch (e) {
       console.warn('Revalidation warning:', e);

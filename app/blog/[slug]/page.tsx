@@ -1,9 +1,14 @@
 import React from 'react';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Calendar, Clock, User, ArrowLeft, Share2, Sparkles, ArrowRight } from 'lucide-react';
 import { getBlogPostBySlug, getBlogPosts } from '@/lib/db';
+import { buildPublicUrl } from '@/lib/seo-slug';
+import { resolveSlugRedirect } from '@/lib/slug-history';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 interface BlogPostDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -13,13 +18,16 @@ export async function generateMetadata({ params }: BlogPostDetailPageProps) {
   const { slug } = await params;
   const post = await getBlogPostBySlug(slug);
 
-  if (!post) {
+  if (!post || !post.isPublished) {
     return { title: 'Post Not Found - Aarnik Technology Blog' };
   }
 
   return {
     title: `${post.title} - Aarnik Technology Blog`,
     description: post.excerpt,
+    alternates: {
+      canonical: buildPublicUrl(`/blog/${post.slug}`),
+    },
   };
 }
 
@@ -28,6 +36,17 @@ export default async function BlogPostDetailPage({ params }: BlogPostDetailPageP
   const post = await getBlogPostBySlug(slug);
 
   if (!post) {
+    const targetSlug = await resolveSlugRedirect('blog', slug);
+    if (targetSlug) {
+      const targetPost = await getBlogPostBySlug(targetSlug);
+      if (targetPost && targetPost.isPublished) {
+        permanentRedirect(`/blog/${targetPost.slug}`);
+      }
+    }
+    notFound();
+  }
+
+  if (!post.isPublished) {
     notFound();
   }
 

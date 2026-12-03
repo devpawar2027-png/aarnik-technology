@@ -20,8 +20,9 @@ import {
   Smartphone,
   TrendingUp,
 } from 'lucide-react';
+import type { ServiceData } from '@/lib/types';
 
-export default function Header({ settings }: { settings?: any } = {}) {
+export default function Header({ settings, services }: { settings?: any; services?: ServiceData[] } = {}) {
   const pathname = usePathname();
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -282,31 +283,26 @@ export default function Header({ settings }: { settings?: any } = {}) {
                           <span>Web Development</span>
                         </div>
                         <ul className="space-y-1 text-xs">
-                          <li>
-                            <Link href="/services/nodejs-development" className="block py-1 px-1.5 rounded hover:bg-blue-50 hover:text-[#0B3D91] font-medium text-slate-700">
-                              Node.js Development
-                            </Link>
-                          </li>
-                          <li>
-                            <Link href="/services/angular-development" className="block py-1 px-1.5 rounded hover:bg-blue-50 hover:text-[#0B3D91] font-medium text-slate-700">
-                              Angular Development
-                            </Link>
-                          </li>
-                          <li>
-                            <Link href="/services/reactjs-development" className="block py-1 px-1.5 rounded hover:bg-blue-50 hover:text-[#0B3D91] font-medium text-slate-700">
-                              React.js Development
-                            </Link>
-                          </li>
-                          <li>
-                            <Link href="/services/laravel-development" className="block py-1 px-1.5 rounded hover:bg-blue-50 hover:text-[#0B3D91] font-medium text-slate-700">
-                              Laravel Development
-                            </Link>
-                          </li>
-                          <li>
-                            <Link href="/services/python-development" className="block py-1 px-1.5 rounded hover:bg-blue-50 hover:text-[#0B3D91] font-medium text-slate-700">
-                              Python Development
-                            </Link>
-                          </li>
+                          {(services !== undefined
+                            ? services
+                                .filter((s) => s.assignedCategory === 'web')
+                                .filter((s, idx, arr) => arr.findIndex((x) => x.title.toLowerCase() === s.title.toLowerCase()) === idx)
+                                .slice(0, 6)
+                                .map((s) => ({ title: s.title, href: `/services/${s.slug}` }))
+                            : [
+                                { title: 'Node JS Development', href: '/services/node-js-development' },
+                                { title: 'Angular JS Development', href: '/services/angular-js-development' },
+                                { title: 'React JS Development', href: '/services/react-js-development' },
+                                { title: 'Laravel Development', href: '/services/laravel-development' },
+                                { title: 'Python Development', href: '/services/python-development' },
+                              ]
+                          ).map((item) => (
+                            <li key={item.href}>
+                              <Link href={item.href} className="block py-1 px-1.5 rounded hover:bg-blue-50 hover:text-[#0B3D91] font-medium text-slate-700">
+                                {item.title}
+                              </Link>
+                            </li>
+                          ))}
                         </ul>
                       </div>
 
@@ -317,26 +313,20 @@ export default function Header({ settings }: { settings?: any } = {}) {
                           <span>Mobile Apps</span>
                         </div>
                         <ul className="space-y-1 text-xs">
-                          <li>
-                            <Link href="/services/flutter-app-development" className="block py-1 px-1.5 rounded hover:bg-red-50 hover:text-[#EF4444] font-medium text-slate-700">
-                              Flutter App Development
-                            </Link>
-                          </li>
-                          <li>
-                            <Link href="/services/android-app-development" className="block py-1 px-1.5 rounded hover:bg-red-50 hover:text-[#EF4444] font-medium text-slate-700">
-                              Android App Development
-                            </Link>
-                          </li>
-                          <li>
-                            <Link href="/services/ios-app-development" className="block py-1 px-1.5 rounded hover:bg-red-50 hover:text-[#EF4444] font-medium text-slate-700">
-                              iOS App Development
-                            </Link>
-                          </li>
-                          <li>
-                            <Link href="/services/mobile-app-development" className="block py-1 px-1.5 rounded hover:bg-red-50 hover:text-[#EF4444] font-medium text-slate-700">
-                              Cross-Platform Mobile
-                            </Link>
-                          </li>
+                          {(services !== undefined
+                            ? services.filter((s) => s.assignedCategory === 'mobile').slice(0, 6).map((s) => ({ title: s.title, href: `/services/${s.slug}` }))
+                            : [
+                                { title: 'Flutter App Development', href: '/services/flutter-app-development' },
+                                { title: 'Android App Development', href: '/services/android-app-development' },
+                                { title: 'iOS App Development', href: '/services/ios-app-development' },
+                              ]
+                          ).map((item) => (
+                            <li key={item.href}>
+                              <Link href={item.href} className="block py-1 px-1.5 rounded hover:bg-red-50 hover:text-[#EF4444] font-medium text-slate-700">
+                                {item.title}
+                              </Link>
+                            </li>
+                          ))}
                         </ul>
                       </div>
 
@@ -347,26 +337,20 @@ export default function Header({ settings }: { settings?: any } = {}) {
                           <span>Marketing &amp; Cloud</span>
                         </div>
                         <ul className="space-y-1 text-xs">
-                          <li>
-                            <Link href="/services/seo-services" className="block py-1 px-1.5 rounded hover:bg-emerald-50 hover:text-emerald-700 font-medium text-slate-700">
-                              SEO Services
-                            </Link>
-                          </li>
-                          <li>
-                            <Link href="/services/social-media-marketing" className="block py-1 px-1.5 rounded hover:bg-emerald-50 hover:text-emerald-700 font-medium text-slate-700">
-                              Social Media Marketing
-                            </Link>
-                          </li>
-                          <li>
-                            <Link href="/services/custom-software-development" className="block py-1 px-1.5 rounded hover:bg-emerald-50 hover:text-emerald-700 font-medium text-slate-700">
-                              Custom ERP / CRM Systems
-                            </Link>
-                          </li>
-                          <li>
-                            <Link href="/services/website-maintenance" className="block py-1 px-1.5 rounded hover:bg-emerald-50 hover:text-emerald-700 font-medium text-slate-700">
-                              Website Maintenance &amp; SLA
-                            </Link>
-                          </li>
+                          {(services !== undefined
+                            ? services.filter((s) => s.assignedCategory === 'marketing').slice(0, 6).map((s) => ({ title: s.title, href: `/services/${s.slug}` }))
+                            : [
+                                { title: 'SEO Services', href: '/services/seo-services' },
+                                { title: 'Social Media Marketing', href: '/services/social-media-marketing' },
+                                { title: 'Digital Marketing Services', href: '/services/digital-marketing-services' },
+                              ]
+                          ).map((item) => (
+                            <li key={item.href}>
+                              <Link href={item.href} className="block py-1 px-1.5 rounded hover:bg-emerald-50 hover:text-emerald-700 font-medium text-slate-700">
+                                {item.title}
+                              </Link>
+                            </li>
+                          ))}
                         </ul>
                       </div>
                     </div>
@@ -581,12 +565,21 @@ export default function Header({ settings }: { settings?: any } = {}) {
               {mobileExpanded.services && (
                 <div className="pl-5 pr-2 py-1 space-y-1 text-xs text-slate-600 normal-case tracking-normal">
                   <Link href="/services" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 font-bold text-[#0B3D91]">All Services</Link>
-                  <Link href="/services/nodejs-development" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 hover:text-[#0B3D91]">Node.js Development</Link>
-                  <Link href="/services/reactjs-development" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 hover:text-[#0B3D91]">React.js Development</Link>
-                  <Link href="/services/laravel-development" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 hover:text-[#0B3D91]">Laravel Development</Link>
-                  <Link href="/services/python-development" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 hover:text-[#0B3D91]">Python Development</Link>
-                  <Link href="/services/flutter-app-development" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 hover:text-[#0B3D91]">Flutter App Development</Link>
-                  <Link href="/services/seo-services" onClick={() => setMobileMenuOpen(false)} className="block py-1.5 hover:text-[#0B3D91]">SEO Services</Link>
+                  {(services !== undefined
+                    ? services.slice(0, 6).map((s) => ({ title: s.title, href: `/services/${s.slug}` }))
+                    : [
+                        { title: 'Node.js Development', href: '/services/node-js-development' },
+                        { title: 'React.js Development', href: '/services/react-js-development' },
+                        { title: 'Laravel Development', href: '/services/laravel-development' },
+                        { title: 'Python Development', href: '/services/python-development' },
+                        { title: 'Flutter App Development', href: '/services/flutter-app-development' },
+                        { title: 'SEO Services', href: '/services/seo-services' },
+                      ]
+                  ).map((item) => (
+                    <Link key={item.href} href={item.href} onClick={() => setMobileMenuOpen(false)} className="block py-1.5 hover:text-[#0B3D91]">
+                      {item.title}
+                    </Link>
+                  ))}
                 </div>
               )}
             </div>

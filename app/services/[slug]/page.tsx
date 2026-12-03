@@ -1,7 +1,9 @@
 import React from 'react';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
+import { buildPublicUrl } from '@/lib/seo-slug';
+import { resolveSlugRedirect } from '@/lib/slug-history';
 import {
   Globe,
   Smartphone,
@@ -56,13 +58,28 @@ export async function generateMetadata({ params }: ServiceDetailPageProps) {
   const { slug } = await params;
   const service = await getServiceBySlug(slug);
 
-  if (!service) {
+  if (!service || !service.isPublished) {
     return { title: 'Service Not Found - Aarnik Technology' };
   }
 
+  const title = service.metaTitle || `${service.title} - Aarnik Technology`;
+  const description = service.metaDescription || service.shortDescription;
+  const canonicalUrl = buildPublicUrl(`/services/${service.slug}`);
+  const ogImage = service.banner || service.feature || service.featuredImage;
+
   return {
-    title: `${service.title} - Aarnik Technology`,
-    description: service.shortDescription,
+    title,
+    description,
+    keywords: service.metaKeywords ? service.metaKeywords.split(',').map((k) => k.trim()) : undefined,
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonicalUrl,
+      ...(ogImage ? { images: [{ url: ogImage, alt: service.title }] } : {}),
+    },
   };
 }
 
@@ -71,6 +88,17 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
   const service = await getServiceBySlug(slug);
 
   if (!service) {
+    const targetSlug = await resolveSlugRedirect('service', slug);
+    if (targetSlug) {
+      const targetService = await getServiceBySlug(targetSlug);
+      if (targetService && targetService.isPublished) {
+        permanentRedirect(`/services/${targetService.slug}`);
+      }
+    }
+    notFound();
+  }
+
+  if (!service.isPublished) {
     notFound();
   }
 
@@ -134,6 +162,23 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
             <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
               {service.shortDescription}
             </p>
+            {service.slug === 'internship-live-project-training' && (
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <Link
+                  href="/internship-list"
+                  className="inline-flex items-center px-5 py-2.5 rounded-xl bg-[#EF4444] hover:bg-[#DC2626] text-white font-bold text-sm shadow-sm transition-colors"
+                >
+                  <span>View Available Internships</span>
+                  <ArrowRight className="w-4 h-4 ml-1.5" />
+                </Link>
+                <Link
+                  href="/get-a-quote?service=Internship%20%26%20Live%20Project%20Training"
+                  className="inline-flex items-center px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-[#0B3D91] border border-slate-200 font-bold text-sm shadow-sm transition-colors"
+                >
+                  <span>Internship Inquiry</span>
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -303,18 +348,35 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
               {/* Direct Quote CTA Card */}
               <div className="bg-gradient-to-r from-[#0B3D91] to-[#082965] rounded-2xl p-8 text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
                 <div>
-                  <h4 className="text-xl font-bold">Have a project requiring {service.title}?</h4>
+                  <h4 className="text-xl font-bold">
+                    {service.slug === 'internship-live-project-training'
+                      ? 'Ready to join our Internship & Live Project Training?'
+                      : `Have a project requiring ${service.title}?`}
+                  </h4>
                   <p className="text-blue-100 text-sm mt-1">
-                    Receive a comprehensive proposal, tech stack breakdown, and estimate in 24 hours.
+                    {service.slug === 'internship-live-project-training'
+                      ? 'Browse open internship tracks or submit an inquiry to connect with our training mentors.'
+                      : 'Receive a comprehensive proposal, tech stack breakdown, and estimate in 24 hours.'}
                   </p>
                 </div>
-                <Link
-                  href={`/get-a-quote?service=${encodeURIComponent(service.title)}`}
-                  className="px-6 py-3 rounded-xl bg-[#EF4444] hover:bg-[#DC2626] font-bold text-sm text-white shrink-0 transition-all shadow-md inline-flex items-center"
-                >
-                  <span>Request Quote</span>
-                  <ArrowRight className="w-4 h-4 ml-1.5" />
-                </Link>
+                <div className="flex flex-wrap items-center gap-3 shrink-0">
+                  {service.slug === 'internship-live-project-training' && (
+                    <Link
+                      href="/internship-list"
+                      className="px-5 py-3 rounded-xl bg-white hover:bg-slate-100 font-bold text-sm text-[#0B3D91] shrink-0 transition-all shadow-md inline-flex items-center"
+                    >
+                      <span>View Available Internships</span>
+                      <ArrowRight className="w-4 h-4 ml-1.5" />
+                    </Link>
+                  )}
+                  <Link
+                    href={`/get-a-quote?service=${encodeURIComponent(service.title)}`}
+                    className="px-6 py-3 rounded-xl bg-[#EF4444] hover:bg-[#DC2626] font-bold text-sm text-white shrink-0 transition-all shadow-md inline-flex items-center"
+                  >
+                    <span>{service.slug === 'internship-live-project-training' ? 'Internship Inquiry' : 'Request Quote'}</span>
+                    <ArrowRight className="w-4 h-4 ml-1.5" />
+                  </Link>
+                </div>
               </div>
             </div>
 

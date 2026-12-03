@@ -1,7 +1,9 @@
 import React from 'react';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
+import { buildPublicUrl } from '@/lib/seo-slug';
+import { resolveSlugRedirect } from '@/lib/slug-history';
 import {
   Briefcase,
   MapPin,
@@ -27,13 +29,16 @@ export async function generateMetadata({ params }: CareerDetailPageProps) {
   const { slug } = await params;
   const job = await getJobOpeningBySlug(slug);
 
-  if (!job) {
+  if (!job || !job.isActive) {
     return { title: 'Position Not Found - Aarnik Technology' };
   }
 
   return {
     title: `${job.title} - Careers at Aarnik Technology`,
     description: job.description,
+    alternates: {
+      canonical: buildPublicUrl(`/careers/${job.slug}`),
+    },
   };
 }
 
@@ -42,6 +47,17 @@ export default async function CareerDetailPage({ params }: CareerDetailPageProps
   const job = await getJobOpeningBySlug(slug);
 
   if (!job) {
+    const targetSlug = await resolveSlugRedirect('career', slug);
+    if (targetSlug) {
+      const targetJob = await getJobOpeningBySlug(targetSlug);
+      if (targetJob && targetJob.isActive) {
+        permanentRedirect(`/careers/${targetJob.slug}`);
+      }
+    }
+    notFound();
+  }
+
+  if (!job.isActive) {
     notFound();
   }
 

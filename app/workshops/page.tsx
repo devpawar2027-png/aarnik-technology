@@ -46,7 +46,7 @@ export default async function WorkshopsPage() {
               <div>
                 <div className="relative aspect-16/9 w-full bg-slate-100 overflow-hidden">
                   <Image
-                    src={w.featuredImage || w.images?.[0]?.url || '/images/hero-bg.jpg'}
+                    src={w.featuredImage || w.images?.[0]?.url || 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80'}
                     alt={w.title}
                     fill
                     className="object-cover"

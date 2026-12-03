@@ -1,8 +1,10 @@
 import React from 'react';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { buildPublicUrl, getPublicBaseUrl } from '@/lib/seo-slug';
+import { resolveSlugRedirect } from '@/lib/slug-history';
 import {
   Briefcase,
   MapPin,
@@ -63,7 +65,7 @@ export async function generateMetadata({ params }: InternshipDetailPageProps): P
   const { slug } = await params;
   const internship = await getInternshipBySlug(slug);
 
-  if (!internship) {
+  if (!internship || !internship.isPublished) {
     return {
       title: 'Internship Not Found - Aarnik Technology',
     };
@@ -71,18 +73,19 @@ export async function generateMetadata({ params }: InternshipDetailPageProps): P
 
   const title = internship.metaTitle || `${internship.title} - Aarnik Technology Internship`;
   const description = internship.metaDescription || internship.shortDescription;
+  const canonicalUrl = buildPublicUrl(`/internship/${internship.slug}`);
 
   return {
     title,
     description,
     keywords: internship.metaKeywords ? internship.metaKeywords.split(',').map((k) => k.trim()) : undefined,
     alternates: {
-      canonical: `https://www.aarniktechnology.com/internship/${internship.slug}`,
+      canonical: canonicalUrl,
     },
     openGraph: {
       title,
       description,
-      url: `https://www.aarniktechnology.com/internship/${internship.slug}`,
+      url: canonicalUrl,
       images: [
         {
           url: internship.banner || internship.thumbnail || internship.image || 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80',
@@ -100,6 +103,17 @@ export default async function InternshipDetailPage({ params }: InternshipDetailP
   const internship = await getInternshipBySlug(slug);
 
   if (!internship) {
+    const targetSlug = await resolveSlugRedirect('internship', slug);
+    if (targetSlug) {
+      const targetInternship = await getInternshipBySlug(targetSlug);
+      if (targetInternship && targetInternship.isPublished) {
+        permanentRedirect(`/internship/${targetInternship.slug}`);
+      }
+    }
+    notFound();
+  }
+
+  if (!internship.isPublished) {
     notFound();
   }
 
@@ -117,7 +131,7 @@ export default async function InternshipDetailPage({ params }: InternshipDetailP
     hiringOrganization: {
       '@type': 'Organization',
       name: 'Aarnik Technology',
-      sameAs: 'https://www.aarniktechnology.com',
+      sameAs: getPublicBaseUrl(),
       logo: 'https://www.aarniktechnology.com/images/logo.png',
     },
     jobLocation: {

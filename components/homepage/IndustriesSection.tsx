@@ -36,7 +36,7 @@ export default function IndustriesSection() {
       title: 'E-Commerce & Marketplaces',
       description: 'High-converting omnichannel online stores, multi-vendor marketplace platforms, automated checkout, and Stripe integrations.',
       icon: ShoppingCart,
-      image: 'https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=600&q=80',
+      image: 'https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=600&q=80',
       color: 'text-emerald-600',
     },
     {

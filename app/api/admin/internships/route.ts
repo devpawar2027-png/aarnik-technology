@@ -4,8 +4,14 @@ import { prisma, executePrismaWithRetry } from '@/lib/prisma';
 import { getAllInternshipsAdmin, getInternshipCategoriesAdmin, createInternshipFallback, syncInternshipToStore } from '@/lib/internship-service';
 import { verifyAdminSession } from '@/lib/auth';
 import { saveBase64File } from '@/lib/file-upload';
+import { validateSlug } from '@/lib/seo-slug';
+import { isHistoricalSlugConflict } from '@/lib/slug-history';
 
 export async function GET() {
+  const isAuth = await verifyAdminSession();
+  if (!isAuth) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
   try {
     const internships = await getAllInternshipsAdmin();
     return NextResponse.json({ success: true, data: internships });
@@ -81,6 +87,27 @@ export async function POST(request: Request) {
       );
     }
 
+    const slugCheck = validateSlug(slug, 'Internship SEO URL');
+    if (!slugCheck.valid) {
+      return NextResponse.json({ error: slugCheck.error }, { status: 400 });
+    }
+    const cleanSlug = slugCheck.slug;
+
+    const existingAll = await getAllInternshipsAdmin();
+    if (existingAll.some((i) => i.slug?.toLowerCase() === cleanSlug)) {
+      return NextResponse.json(
+        { error: 'An internship with this SEO URL already exists.' },
+        { status: 409 }
+      );
+    }
+
+    if (await isHistoricalSlugConflict('internship', cleanSlug)) {
+      return NextResponse.json(
+        { error: 'This SEO URL is already reserved by an existing internship redirect.' },
+        { status: 409 }
+      );
+    }
+
     // Convert any base64 uploaded files into small static file URLs on disk
     // This prevents sending huge packets to MySQL and prevents "Server has closed the connection"
     const [savedBanner, savedThumbnail, savedImage, savedBrochure, savedYtImage] = await Promise.all([
@@ -127,16 +154,7 @@ export async function POST(request: Request) {
       section3Content: section3Content || '',
     });
 
-    let finalSlug = slug.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
-    if (!finalSlug) {
-      finalSlug = title.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
-    }
-    try {
-      const existing = await getAllInternshipsAdmin();
-      if (existing.some((i: any) => i.slug?.toLowerCase() === finalSlug.toLowerCase())) {
-        finalSlug = `${finalSlug}-${Date.now().toString().slice(-4)}`;
-      }
-    } catch (e) { }
+    const finalSlug = cleanSlug;
 
     let created: any = null;
 
@@ -208,9 +226,13 @@ export async function POST(request: Request) {
     }
 
     try {
+      revalidatePath('/', 'layout');
+      revalidatePath('/internship');
       revalidatePath('/internship-list');
       revalidatePath('/internships');
+      revalidatePath('/internship-in-ahmedabad');
       revalidatePath('/admin/internships');
+      revalidatePath('/sitemap.xml');
       if (created?.slug) {
         revalidatePath(`/internship/${created.slug}`);
       }

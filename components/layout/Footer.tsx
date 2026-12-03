@@ -18,13 +18,14 @@ import {
   CheckCircle2,
   Clock
 } from 'lucide-react';
-import type { SiteSettingsData } from '@/lib/types';
+import type { SiteSettingsData, ServiceData } from '@/lib/types';
 
 interface FooterProps {
   settings?: SiteSettingsData;
+  services?: ServiceData[];
 }
 
-export default function Footer({ settings }: FooterProps) {
+export default function Footer({ settings, services: propServices }: FooterProps) {
   const pathname = usePathname();
   const currentYear = new Date().getFullYear();
 
@@ -33,16 +34,19 @@ export default function Footer({ settings }: FooterProps) {
     return null;
   }
 
-  const services = [
-    { title: "Website Development", href: "/services/website-development" },
-    { title: "React.js & Next.js Development", href: "/services/reactjs-development" },
-    { title: "Node.js Backend Engineering", href: "/services/nodejs-development" },
-    { title: "Flutter Mobile Applications", href: "/services/flutter-app-development" },
-    { title: "Android & iOS Engineering", href: "/services/mobile-app-development" },
-    { title: "Custom ERP & CRM Software", href: "/services/custom-software-development" },
-    { title: "Search Engine Optimization (SEO)", href: "/services/seo-services" },
-    { title: "24/7 Website Maintenance", href: "/services/website-maintenance" },
-  ];
+  const services =
+    propServices !== undefined
+      ? propServices.slice(0, 8).map((s) => ({ title: s.title, href: `/services/${s.slug}` }))
+      : [
+          { title: "Node JS Development", href: "/services/node-js-development" },
+          { title: "React JS Development", href: "/services/react-js-development" },
+          { title: "Laravel Development", href: "/services/laravel-development" },
+          { title: "Flutter App Development", href: "/services/flutter-app-development" },
+          { title: "Android App Development", href: "/services/android-app-development" },
+          { title: "Custom Development", href: "/services/custom-development" },
+          { title: "SEO Services", href: "/services/seo-services" },
+          { title: "Website Maintenance Development", href: "/services/website-maintenance-development" },
+        ];
 
   const quickLinks = [
     { title: "About Our Company", href: "/about" },

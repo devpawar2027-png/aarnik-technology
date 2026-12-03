@@ -179,7 +179,11 @@ export default function AdminEditInternshipClient({
       return;
     }
 
-    const slugToUse = form.slug.trim() || form.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
+    const slugToUse = (form.slug.trim() || form.title)
+      .toLowerCase()
+      .replace(/[^a-z0-9-]+/g, '-')
+      .replace(/-+/g, '-')
+      .replace(/(^-|-$)+/g, '');
     const chosenMedia = form.thumbnail || form.image || form.banner || '';
 
     const payload = {

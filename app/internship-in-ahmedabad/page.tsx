@@ -31,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: 'Aarnik Technology',
       images: [
         {
-          url: '/images/hero-banner.jpg',
+          url: '/uploads/internships/banner-1796016821643-sf1uwq.jpg',
           width: 1200,
           height: 630,
           alt: 'Aarnik Technology Internship in Ahmedabad',

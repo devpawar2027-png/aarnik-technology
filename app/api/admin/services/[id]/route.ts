@@ -72,8 +72,10 @@ export async function PUT(request: Request, { params }: RouteProps) {
 
     try {
       revalidatePath('/services');
+      revalidatePath('/service-list');
       revalidatePath('/admin/services');
-      revalidatePath('/');
+      revalidatePath('/sitemap.xml');
+      revalidatePath('/', 'layout');
       if (updated?.slug) {
         revalidatePath(`/services/${updated.slug}`);
       }
@@ -87,7 +89,9 @@ export async function PUT(request: Request, { params }: RouteProps) {
     return NextResponse.json({ success: true, data: updated });
   } catch (error: any) {
     console.error('Update service error:', error);
-    return NextResponse.json({ error: error.message || 'Failed to update service' }, { status: 500 });
+    const msg = error?.message || 'Failed to update service';
+    const status = msg.includes('already exists') || msg.includes('reserved') || msg.includes('SEO URL') ? 409 : 500;
+    return NextResponse.json({ error: msg }, { status });
   }
 }
 
@@ -109,8 +113,10 @@ export async function DELETE(request: Request, { params }: RouteProps) {
 
     try {
       revalidatePath('/services');
+      revalidatePath('/service-list');
       revalidatePath('/admin/services');
-      revalidatePath('/');
+      revalidatePath('/sitemap.xml');
+      revalidatePath('/', 'layout');
       if (existing?.slug) {
         revalidatePath(`/services/${existing.slug}`);
       }

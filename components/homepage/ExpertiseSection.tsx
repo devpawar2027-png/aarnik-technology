@@ -13,64 +13,90 @@ import {
   ArrowRight,
   Sparkles
 } from 'lucide-react';
+import type { ServiceData } from '@/lib/types';
 
-export default function ExpertiseSection() {
-  const expertiseItems = [
+interface ExpertiseSectionProps {
+  services?: ServiceData[];
+}
+
+export default function ExpertiseSection({ services }: ExpertiseSectionProps) {
+  const defaultExpertiseItems = [
     {
-      title: 'Website Maintenance & SLA',
+      slug: 'website-maintenance-development',
+      title: 'Website Maintenance Development',
       description: 'Proactive 24/7 monitoring, security hardening, database optimization, and high-priority uptime SLA retainers.',
       icon: ShieldCheck,
-      href: '/services/website-maintenance',
+      href: '/services/website-maintenance-development',
       image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80',
       tag: '24/7 Support',
       tagColor: 'bg-emerald-50 text-emerald-700',
     },
     {
-      title: 'AI & Machine Learning Solutions',
+      slug: 'ai-ml-development',
+      title: 'AI ML Development',
       description: 'Custom predictive algorithms, computer vision pipelines, natural language processing, and automated enterprise agents.',
       icon: Cpu,
-      href: '/services',
-      image: 'https://images.unsplash.com/photo-1677442136019-21780efad99a?auto=format&fit=crop&w=800&q=80',
+      href: '/services/ai-ml-development',
+      image: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=800&q=80',
       tag: 'Next-Gen AI',
       tagColor: 'bg-purple-50 text-purple-700',
     },
     {
-      title: 'Modern Web Development',
-      description: 'Lightning-fast server components, interactive portals, and SaaS platforms built using Next.js 15, React, Node.js, and Laravel.',
+      slug: 'react-js-development',
+      title: 'React JS Development',
+      description: 'Lightning-fast server components, interactive portals, and SaaS platforms built using Next.js, React, Node.js, and Laravel.',
       icon: Globe,
-      href: '/services/website-development',
+      href: '/services/react-js-development',
       image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80',
       tag: 'Web Platforms',
       tagColor: 'bg-blue-50 text-[#0B3D91]',
     },
     {
-      title: 'Mobile App Engineering',
+      slug: 'flutter-app-development',
+      title: 'Flutter App Development',
       description: 'Native iOS (Swift), Android (Kotlin), and cross-platform Flutter mobile applications crafted for smooth 60fps performance.',
       icon: Smartphone,
-      href: '/services/mobile-app-development',
+      href: '/services/flutter-app-development',
       image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80',
       tag: 'iOS & Android',
       tagColor: 'bg-red-50 text-[#EF4444]',
     },
     {
-      title: 'Custom Software, ERP & CRM',
+      slug: 'custom-development',
+      title: 'Custom Development',
       description: 'Tailor-made enterprise software systems, automated supply chain portals, and internal workflows engineered to reduce costs.',
       icon: Layers,
-      href: '/services/custom-software-development',
+      href: '/services/custom-development',
       image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80',
       tag: 'Enterprise Systems',
       tagColor: 'bg-cyan-50 text-cyan-700',
     },
     {
-      title: 'Internship & Live Project Training',
-      description: 'Hands-on IT live project training in Python, MERN Stack, React, Flutter, and Django with verified certification and placement support.',
+      slug: 'mern-stack-development',
+      title: 'MERN Stack Development',
+      description: 'Full-stack JavaScript web applications engineered with MongoDB, Express.js, React.js, and Node.js for rapid scalability.',
       icon: GraduationCap,
-      href: '/internship-list',
+      href: '/services/mern-stack-development',
       image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80',
-      tag: 'Career Training',
+      tag: 'Full Stack',
       tagColor: 'bg-amber-50 text-amber-800',
     },
   ];
+
+  const expertiseItems = services !== undefined
+    ? defaultExpertiseItems
+        .filter((item) => services.some((s) => s.slug === item.slug))
+        .map((item) => {
+          const dbService = services.find((s) => s.slug === item.slug)!;
+          return {
+            ...item,
+            title: dbService.title || item.title,
+            description: dbService.shortDescription || item.description,
+            image: dbService.feature || dbService.featuredImage || item.image,
+            href: `/services/${dbService.slug}`,
+          };
+        })
+    : defaultExpertiseItems;
 
   return (
     <section className="py-20 bg-white" id="expertise">
@@ -90,6 +116,7 @@ export default function ExpertiseSection() {
         </div>
 
         {/* 6 Cards Grid */}
+        {expertiseItems.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {expertiseItems.map((item, idx) => {
             const Icon = item.icon;
@@ -98,7 +125,7 @@ export default function ExpertiseSection() {
                 key={idx}
                 className="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-xl hover:border-blue-300 transition-all duration-300 flex flex-col justify-between"
               >
-                <div>
+                <Link href={item.href} className="block">
                   {/* Visual Image */}
                   <div className="relative h-48 w-full bg-slate-100 overflow-hidden">
                     <Image
@@ -128,7 +155,7 @@ export default function ExpertiseSection() {
                       {item.description}
                     </p>
                   </div>
-                </div>
+                </Link>
 
                 {/* Footer Action */}
                 <div className="px-6 pb-6 pt-2">
@@ -146,6 +173,13 @@ export default function ExpertiseSection() {
             );
           })}
         </div>
+        ) : (
+          <div className="bg-slate-50 rounded-2xl border border-slate-200/80 p-10 text-center max-w-xl mx-auto">
+            <p className="text-sm font-semibold text-slate-700">
+              No expertise services are currently published.
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );

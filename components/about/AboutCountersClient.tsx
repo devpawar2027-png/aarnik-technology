@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import {
   Award,
   CheckCircle,
@@ -48,12 +48,15 @@ export default function AboutCountersClient({ counters }: AboutCountersClientPro
   const containerRef = useRef<HTMLDivElement>(null);
   const [hasAnimated, setHasAnimated] = useState(false);
 
-  const displayCounters =
-    counters && counters.length >= 4
-      ? counters.slice(0, 4)
-      : counters && counters.length > 0
-      ? counters
-      : DEFAULT_COUNTERS;
+  const displayCounters = useMemo(
+    () =>
+      counters && counters.length >= 4
+        ? counters.slice(0, 4)
+        : counters && counters.length > 0
+        ? counters
+        : DEFAULT_COUNTERS,
+    [counters]
+  );
 
   const [currentValues, setCurrentValues] = useState<number[]>(
     displayCounters.map(() => 0)
@@ -80,29 +83,33 @@ export default function AboutCountersClient({ counters }: AboutCountersClientPro
     if (!hasAnimated) return;
 
     const duration = 1600; // ms
-    const startTime = performance.now();
+    let startTime: number | null = null;
+    let animId = 0;
 
     const animate = (time: number) => {
-      const elapsed = time - startTime;
-      const progress = Math.min(elapsed / duration, 1);
+      if (startTime === null) {
+        startTime = time;
+      }
+      const elapsed = Math.max(0, time - startTime);
+      const progress = Math.max(0, Math.min(elapsed / duration, 1));
       // Ease out cubic
       const easedProgress = 1 - Math.pow(1 - progress, 3);
 
       const nextValues = displayCounters.map((item) =>
-        Math.floor(item.number * easedProgress)
+        Math.floor(Math.max(0, Number(item.number) || 0) * easedProgress)
       );
 
       setCurrentValues(nextValues);
 
       if (progress < 1) {
-        requestAnimationFrame(animate);
+        animId = requestAnimationFrame(animate);
       } else {
         // Ensure final exact values
-        setCurrentValues(displayCounters.map((item) => item.number));
+        setCurrentValues(displayCounters.map((item) => Math.max(0, Number(item.number) || 0)));
       }
     };
 
-    const animId = requestAnimationFrame(animate);
+    animId = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(animId);
   }, [hasAnimated, displayCounters]);
 

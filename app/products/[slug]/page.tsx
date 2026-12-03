@@ -1,7 +1,9 @@
 import React from 'react';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
+import { buildPublicUrl } from '@/lib/seo-slug';
+import { resolveSlugRedirect } from '@/lib/slug-history';
 import {
   ArrowLeft,
   CheckCircle2,
@@ -19,6 +21,9 @@ import {
 import { getProductBySlug, getProducts } from '@/lib/db';
 import QuoteForm from '@/components/forms/QuoteForm';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
 }
@@ -27,13 +32,16 @@ export async function generateMetadata({ params }: ProductPageProps) {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
 
-  if (!product) {
+  if (!product || !product.isPublished) {
     return { title: 'Product Not Found - Aarnik Technology' };
   }
 
   return {
     title: `${product.name} - ${product.tagline} | Aarnik Technology`,
     description: product.shortDescription,
+    alternates: {
+      canonical: buildPublicUrl(`/products/${product.slug}`),
+    },
   };
 }
 
@@ -42,6 +50,17 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   const product = await getProductBySlug(slug);
 
   if (!product) {
+    const targetSlug = await resolveSlugRedirect('product', slug);
+    if (targetSlug) {
+      const targetProduct = await getProductBySlug(targetSlug);
+      if (targetProduct && targetProduct.isPublished) {
+        permanentRedirect(`/products/${targetProduct.slug}`);
+      }
+    }
+    notFound();
+  }
+
+  if (!product.isPublished) {
     notFound();
   }
 

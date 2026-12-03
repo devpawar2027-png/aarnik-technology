@@ -2,7 +2,6 @@ import {
   siteSettingsInitial,
   companyInfoInitial,
   homepageContentInitial,
-  servicesInitial,
   technologiesInitial,
   projectsInitial,
   testimonialsInitial,
@@ -27,6 +26,8 @@ import {
   ProductData,
 } from './types';
 import { prisma, executePrismaWithRetry } from './prisma';
+import { validateSlug } from './seo-slug';
+import { recordSlugRedirect, isHistoricalSlugConflict } from './slug-history';
 
 let mysql: any = null;
 try {
@@ -68,7 +69,7 @@ const inMemoryStore = {
   settings: { ...siteSettingsInitial },
   companyInfo: { ...companyInfoInitial },
   homepage: { ...homepageContentInitial },
-  services: [...servicesInitial],
+  services: [] as ServiceData[],
   technologies: [...technologiesInitial],
   projects: [...projectsInitial],
   testimonials: [...testimonialsInitial],
@@ -592,8 +593,19 @@ export function extractServiceFields(r: any) {
     ];
   }
 
-  const effectiveFeature = feature || banner || r.featuredImage || '';
-  const effectiveBanner = banner || effectiveFeature;
+  const sanitizeImageUrl = (url?: string | null) => {
+    if (!url) return '';
+    if (url.includes('photo-1556742049-0a67c5574f73')) {
+      return 'https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1200&q=80';
+    }
+    if (url.includes('photo-1677442136019-21780efad99a')) {
+      return 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1200&q=80';
+    }
+    return url;
+  };
+
+  const effectiveFeature = sanitizeImageUrl(feature || banner || r.featuredImage || '');
+  const effectiveBanner = sanitizeImageUrl(banner || effectiveFeature);
 
   return {
     category,
@@ -619,6 +631,17 @@ export function extractServiceFields(r: any) {
 }
 
 export function categorizeService(svc: { category?: string | null; subtitle?: string | null; title?: string | null }): 'web' | 'mobile' | 'marketing' {
+  const explicitCat = (svc.category || svc.subtitle || '').trim().toLowerCase();
+  if (explicitCat === 'web' || explicitCat === 'web development') {
+    return 'web';
+  }
+  if (explicitCat === 'mobile' || explicitCat === 'mobile development') {
+    return 'mobile';
+  }
+  if (explicitCat === 'marketing' || explicitCat === 'digital marketing') {
+    return 'marketing';
+  }
+
   const combined = `${svc.category || ''} ${svc.subtitle || ''} ${svc.title || ''}`.toLowerCase();
   if (
     combined.includes('mobile') ||
@@ -626,8 +649,7 @@ export function categorizeService(svc: { category?: string | null; subtitle?: st
     combined.includes('android') ||
     combined.includes('ios') ||
     combined.includes('react native') ||
-    combined.includes('ionic') ||
-    combined.includes('app development')
+    combined.includes('ionic')
   ) {
     return 'mobile';
   }
@@ -645,48 +667,21 @@ export function categorizeService(svc: { category?: string | null; subtitle?: st
 }
 
 async function ensureServicesSeeded() {
-  if (prisma) {
-    const db = prisma;
-    try {
-      const count = await executePrismaWithRetry(() => db.service.count());
-      if (count === 0 && servicesInitial.length > 0) {
-        for (const item of servicesInitial) {
-          await executePrismaWithRetry(() =>
-            db.service.create({
-              data: {
-                slug: item.slug,
-                title: item.title,
-                subtitle: item.subtitle,
-                shortDescription: item.shortDescription,
-                fullDescription: item.fullDescription,
-                icon: item.icon,
-                featuredImage: item.featuredImage,
-                benefits: JSON.stringify(item.benefits || []),
-                features: JSON.stringify(item.features || []),
-                order: item.order,
-                isPublished: item.isPublished,
-              },
-            })
-          );
-        }
-      }
-    } catch (e) {}
-  }
+  // Disabled automatic service re-seeding so deleted services stay deleted.
+  return;
 }
 
 export async function getServices(): Promise<ServiceData[]> {
-  await ensureServicesSeeded();
-
   if (prisma) {
     const db = prisma;
     try {
       const records = await executePrismaWithRetry(() =>
         db.service.findMany({
           where: { isPublished: true },
-          orderBy: { order: 'asc' },
+          orderBy: [{ order: 'asc' }, { id: 'asc' }],
         })
       );
-      if (records && records.length > 0) {
+      if (records) {
         return records.map((r: any) => {
           const extra = extractServiceFields(r);
           return {
@@ -708,8 +703,8 @@ export async function getServices(): Promise<ServiceData[]> {
   const p = getDbPool();
   if (p) {
     try {
-      const [rows]: any = await p.query('SELECT * FROM services WHERE isPublished = 1 ORDER BY `order` ASC');
-      if (rows && rows.length > 0) {
+      const [rows]: any = await p.query('SELECT * FROM services WHERE isPublished = 1 ORDER BY `order` ASC, id ASC');
+      if (rows) {
         return rows.map((r: any) => {
           const extra = extractServiceFields(r);
           return {
@@ -725,7 +720,9 @@ export async function getServices(): Promise<ServiceData[]> {
       }
     } catch (err) {}
   }
-  return inMemoryStore.services.filter((s) => s.isPublished !== false);
+  return inMemoryStore.services
+    .filter((s) => s.isPublished !== false)
+    .sort((a, b) => (a.order - b.order) || (a.id - b.id));
 }
 
 export async function getServicesPaginated(filters: {
@@ -804,17 +801,15 @@ export async function getServicesPaginated(filters: {
 }
 
 export async function getAllServicesAdmin(): Promise<ServiceData[]> {
-  await ensureServicesSeeded();
-
   if (prisma) {
     const db = prisma;
     try {
       const records = await executePrismaWithRetry(() =>
         db.service.findMany({
-          orderBy: [{ order: 'asc' }, { id: 'desc' }],
+          orderBy: [{ order: 'asc' }, { id: 'asc' }],
         })
       );
-      if (records && records.length > 0) {
+      if (records) {
         return records.map((r: any) => {
           const extra = extractServiceFields(r);
           return {
@@ -834,8 +829,8 @@ export async function getAllServicesAdmin(): Promise<ServiceData[]> {
   const p = getDbPool();
   if (p) {
     try {
-      const [rows]: any = await p.query('SELECT * FROM services ORDER BY `order` ASC, id DESC');
-      if (rows && rows.length > 0) {
+      const [rows]: any = await p.query('SELECT * FROM services ORDER BY `order` ASC, id ASC');
+      if (rows) {
         return rows.map((r: any) => {
           const extra = extractServiceFields(r);
           return {
@@ -851,8 +846,22 @@ export async function getAllServicesAdmin(): Promise<ServiceData[]> {
       }
     } catch (err) {}
   }
-  return inMemoryStore.services;
+  return [...inMemoryStore.services].sort((a, b) => (a.order - b.order) || (a.id - b.id));
 }
+
+const SERVICE_SLUG_ALIASES: Record<string, string> = {
+  'nodejs-development': 'node-js-development',
+  'angular-development': 'angular-js-development',
+  'reactjs-development': 'react-js-development',
+  'custom-software-development': 'custom-development',
+  'website-development': 'custom-development',
+  'website-maintenance': 'website-maintenance-development',
+  'ecommerce-solutions': 'ecommerce-development',
+  'ai-machine-learning': 'ai-ml-development',
+  'web-application-development': 'mern-stack-development',
+  'mobile-app-development': 'cross-platform-app-development',
+  'digital-marketing': 'digital-marketing-services',
+};
 
 export async function getServiceBySlug(slug: string): Promise<ServiceData | null> {
   if (prisma) {
@@ -898,7 +907,13 @@ export async function getServiceBySlug(slug: string): Promise<ServiceData | null
     } catch (err) {}
   }
   const found = inMemoryStore.services.find((s) => s.slug === slug);
-  if (!found) return null;
+  if (!found) {
+    const aliasSlug = SERVICE_SLUG_ALIASES[slug];
+    if (aliasSlug) {
+      return getServiceBySlug(aliasSlug);
+    }
+    return null;
+  }
   const extra = extractServiceFields(found);
   return {
     ...found,
@@ -959,8 +974,49 @@ export async function getServiceById(id: number): Promise<ServiceData | null> {
 }
 
 export async function createService(data: any): Promise<ServiceData> {
-  const normalizedTitle = data.name || data.title || 'New Service';
-  const normalizedSlug = (data.slug || normalizedTitle).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
+  const normalizedTitle = (data.name || data.title || 'New Service').trim();
+  const slugValidation = validateSlug(data.slug || normalizedTitle, 'Service SEO URL');
+  if (!slugValidation.valid) {
+    throw new Error(slugValidation.error || 'Invalid Service SEO URL.');
+  }
+  const normalizedSlug = slugValidation.slug;
+
+  // Duplicate prevention: check Prisma, MySQL pool, historical redirects, and in-memory store
+  if (prisma) {
+    const db = prisma;
+    try {
+      const existing = await executePrismaWithRetry(() =>
+        db.service.findUnique({ where: { slug: normalizedSlug } })
+      );
+      if (existing) {
+        throw new Error('A service with this SEO URL already exists.');
+      }
+    } catch (err: any) {
+      if (err?.message === 'A service with this SEO URL already exists.') throw err;
+    }
+  }
+
+  const pCheck = getDbPool();
+  if (pCheck) {
+    try {
+      const [rows]: any = await pCheck.query('SELECT id FROM services WHERE slug = ? LIMIT 1', [normalizedSlug]);
+      if (rows && rows.length > 0) {
+        throw new Error('A service with this SEO URL already exists.');
+      }
+    } catch (err: any) {
+      if (err?.message === 'A service with this SEO URL already exists.') throw err;
+    }
+  }
+
+  if (await isHistoricalSlugConflict('service', normalizedSlug)) {
+    throw new Error('This SEO URL is already reserved by an existing service redirect.');
+  }
+
+  const memConflict = inMemoryStore.services.find((s) => s.slug === normalizedSlug);
+  if (memConflict && !prisma && !pCheck) {
+    throw new Error('A service with this SEO URL already exists.');
+  }
+
   const benefitsStr = typeof data.benefits === 'string' ? data.benefits : JSON.stringify(data.benefits || []);
   const featuresStr = typeof data.features === 'string' ? data.features : JSON.stringify(data.features || []);
 
@@ -1065,16 +1121,47 @@ export async function createService(data: any): Promise<ServiceData> {
     ...extra,
   };
 
-  inMemoryStore.services.push(finalRecord);
+  const existingMemIdx = inMemoryStore.services.findIndex(
+    (s) => s.id === finalRecord.id || s.slug === finalRecord.slug
+  );
+  if (existingMemIdx !== -1) {
+    inMemoryStore.services[existingMemIdx] = finalRecord;
+  } else {
+    inMemoryStore.services.push(finalRecord);
+  }
   return finalRecord;
 }
 
 export async function updateService(id: number, data: any): Promise<ServiceData | null> {
   const current = await getServiceById(id);
-  const currentExtra = current ? extractServiceFields(current) : ({} as any);
+  if (!current) return null;
+  const currentExtra = extractServiceFields(current);
 
-  const normalizedTitle = data.name || data.title || current?.title || 'Service';
-  const normalizedSlug = (data.slug || current?.slug || normalizedTitle).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
+  const normalizedTitle = (data.name || data.title || current.title || 'Service').trim();
+  const slugValidation = validateSlug(data.slug || current.slug || normalizedTitle, 'Service SEO URL');
+  if (!slugValidation.valid) {
+    throw new Error(slugValidation.error || 'Invalid Service SEO URL.');
+  }
+  const normalizedSlug = slugValidation.slug;
+
+  if (normalizedSlug !== current.slug) {
+    if (prisma) {
+      const db = prisma;
+      try {
+        const conflict = await executePrismaWithRetry(() =>
+          db.service.findUnique({ where: { slug: normalizedSlug } })
+        );
+        if (conflict && conflict.id !== id) {
+          throw new Error('A service with this SEO URL already exists.');
+        }
+      } catch (err: any) {
+        if (err?.message === 'A service with this SEO URL already exists.') throw err;
+      }
+    }
+    if (await isHistoricalSlugConflict('service', normalizedSlug, id)) {
+      throw new Error('This SEO URL is already reserved by another service redirect.');
+    }
+  }
 
   const structuredDescription = JSON.stringify({
     category: data.category !== undefined ? data.category : (currentExtra.category || current?.subtitle || ''),
@@ -1152,19 +1239,32 @@ export async function updateService(id: number, data: any): Promise<ServiceData 
     } catch (e) {}
   }
 
-  const memIdx = inMemoryStore.services.findIndex((s) => s.id === id);
-  if (memIdx !== -1) {
-    inMemoryStore.services[memIdx] = {
-      ...inMemoryStore.services[memIdx],
-      ...updateData,
-    };
-    return inMemoryStore.services[memIdx];
+  if (current.slug && current.slug !== normalizedSlug) {
+    await recordSlugRedirect('service', id, current.slug, normalizedSlug);
   }
 
-  return updatedRecord;
+  const memIdx = inMemoryStore.services.findIndex((s) => s.id === id || s.slug === current.slug);
+  const mergedMem = {
+    ...(memIdx !== -1 ? inMemoryStore.services[memIdx] : current),
+    ...updateData,
+    id,
+  };
+  const updatedWithExtra: ServiceData = {
+    ...mergedMem,
+    ...extractServiceFields(mergedMem),
+  };
+
+  if (memIdx !== -1) {
+    inMemoryStore.services[memIdx] = updatedWithExtra;
+  } else {
+    inMemoryStore.services.push(updatedWithExtra);
+  }
+  return updatedWithExtra;
 }
 
 export async function deleteService(id: number): Promise<boolean> {
+  let deleted = false;
+
   if (prisma) {
     const db = prisma;
     try {
@@ -1173,25 +1273,25 @@ export async function deleteService(id: number): Promise<boolean> {
           where: { id },
         })
       );
-      return true;
+      deleted = true;
     } catch (e) {}
   }
 
   const p = getDbPool();
-  if (p) {
+  if (p && !deleted) {
     try {
       await p.query('DELETE FROM services WHERE id = ?', [id]);
-      return true;
+      deleted = true;
     } catch (e) {}
   }
 
   const memIdx = inMemoryStore.services.findIndex((s) => s.id === id);
   if (memIdx !== -1) {
     inMemoryStore.services.splice(memIdx, 1);
-    return true;
+    deleted = true;
   }
 
-  return false;
+  return deleted;
 }
 
 export interface ServiceCategoryRecord {
@@ -1441,7 +1541,7 @@ export async function getProjects(): Promise<ProjectData[]> {
           duration: p.duration || null,
           liveUrl: p.liveUrl || null,
           githubUrl: p.githubUrl || null,
-          thumbnail: p.thumbnail || '/images/portfolio/portfolio-1.jpg',
+          thumbnail: p.thumbnail || 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
           technologies: Array.isArray(p.technologies) ? p.technologies : [],
           isFeatured: p.isFeatured !== false,
           order: p.sequence || 0,
@@ -1497,7 +1597,7 @@ export async function getProjectBySlug(slug: string): Promise<ProjectData | null
         duration: found.duration || null,
         liveUrl: found.liveUrl || null,
         githubUrl: found.githubUrl || null,
-        thumbnail: found.thumbnail || '/images/portfolio/portfolio-1.jpg',
+        thumbnail: found.thumbnail || 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
         technologies: Array.isArray(found.technologies) ? found.technologies : [],
         isFeatured: found.isFeatured !== false,
         order: found.sequence || 0,
@@ -1536,7 +1636,7 @@ export async function getProducts(): Promise<ProductData[]> {
           category: p.category || 'Enterprise Software',
           shortDescription: p.shortDescription || '',
           fullDescription: p.fullDescription || '',
-          image: p.image || '/images/products/product-erp.jpg',
+          image: p.image || 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
           features: p.features || [],
           technologies: p.technologies || [],
           demoUrl: p.demoUrl || null,
@@ -1578,7 +1678,7 @@ export async function getProductBySlug(slug: string): Promise<ProductData | null
         category: found.category || 'Enterprise Software',
         shortDescription: found.shortDescription || '',
         fullDescription: found.fullDescription || '',
-        image: found.image || '/images/products/product-erp.jpg',
+        image: found.image || 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
         features: found.features || [],
         technologies: found.technologies || [],
         demoUrl: found.demoUrl || null,
@@ -1665,7 +1765,7 @@ export async function getBlogPosts(): Promise<BlogPostData[]> {
           authorAvatar: p.authorAvatar || null,
           excerpt: p.excerpt || '',
           content: p.content || '',
-          featuredImage: p.featuredImage || '/images/blog/blog-1.jpg',
+          featuredImage: p.featuredImage || 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80',
           readTime: p.readTime || '5 min read',
           isPublished: true,
           publishedAt: p.publishedAt ? p.publishedAt.substring(0, 10) : new Date().toISOString().substring(0, 10),
@@ -1719,7 +1819,7 @@ export async function getBlogPostBySlug(slug: string): Promise<BlogPostData | nu
         authorAvatar: found.authorAvatar || null,
         excerpt: found.excerpt || '',
         content: found.content || '',
-        featuredImage: found.featuredImage || '/images/blog/blog-1.jpg',
+        featuredImage: found.featuredImage || 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80',
         readTime: found.readTime || '5 min read',
         isPublished: true,
         publishedAt: found.publishedAt ? found.publishedAt.substring(0, 10) : new Date().toISOString().substring(0, 10),

@@ -58,6 +58,12 @@ export default function ServiceListingClient({
   const [services, setServices] = useState<ServiceData[]>(initialServices);
   const [totalRecords, setTotalRecords] = useState<number>(totalCount);
   const [totalPages, setTotalPages] = useState<number>(initialTotalPages);
+
+  useEffect(() => {
+    setServices(initialServices);
+    setTotalRecords(totalCount);
+    setTotalPages(initialTotalPages);
+  }, [initialServices, totalCount, initialTotalPages]);
   const [currentPage, setCurrentPage] = useState<number>(initialPage);
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory || 'all');
   const [searchTerm, setSearchTerm] = useState<string>(initialSearch || '');

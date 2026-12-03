@@ -66,7 +66,7 @@ export default async function HomePage() {
       <ServicesSection services={services} />
 
       {/* 5. Our Core Expertise (Part 7) */}
-      <ExpertiseSection />
+      <ExpertiseSection services={services} />
 
       {/* 6. Industries We Serve (Part 8) */}
       <IndustriesSection />

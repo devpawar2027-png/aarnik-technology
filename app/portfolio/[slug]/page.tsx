@@ -1,7 +1,9 @@
 import React from 'react';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
+import { buildPublicUrl } from '@/lib/seo-slug';
+import { resolveSlugRedirect } from '@/lib/slug-history';
 import {
   ExternalLink,
   Calendar,
@@ -12,6 +14,9 @@ import {
   Sparkles
 } from 'lucide-react';
 import { getProjectBySlug, getProjects } from '@/lib/db';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 interface ProjectDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -28,6 +33,9 @@ export async function generateMetadata({ params }: ProjectDetailPageProps) {
   return {
     title: `${project.title} - Aarnik Technology Portfolio`,
     description: project.shortDescription,
+    alternates: {
+      canonical: buildPublicUrl(`/portfolio/${project.slug}`),
+    },
   };
 }
 
@@ -36,6 +44,13 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
   const project = await getProjectBySlug(slug);
 
   if (!project) {
+    const targetSlug = await resolveSlugRedirect('portfolio', slug);
+    if (targetSlug) {
+      const targetProject = await getProjectBySlug(targetSlug);
+      if (targetProject) {
+        permanentRedirect(`/portfolio/${targetProject.slug}`);
+      }
+    }
     notFound();
   }
 

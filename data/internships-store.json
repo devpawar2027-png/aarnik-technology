@@ -230,13 +230,13 @@
     {
       "id": 18,
       "title": "dddd",
-      "slug": "dddd",
+      "slug": "dddd-ahmr",
       "companyName": "Aarnik Technology",
       "companyLogo": "/images/logo.png",
       "image": "/uploads/internships/thumbnail-1796016821643-fttssm.jpg",
       "categoryId": 2,
       "shortDescription": "gbgbcb",
-      "description": "{\"overview\":\"bvcxvbcvb\",\"metaTitle\":\"d in Ahmedabad | Aarnik Technology\",\"metaDescription\":\"gbgbcb\",\"metaKeywords\":\"\",\"banner\":\"/uploads/internships/banner-1796016821643-sf1uwq.jpg\",\"thumbnail\":\"/uploads/internships/thumbnail-1796016821643-fttssm.jpg\",\"brochure\":\"\",\"youtubeImage\":\"\",\"youtubeLink\":\"\",\"section1Title\":\"Includes\",\"section1Content\":\"\",\"section2Title\":\"Prerequisites\",\"section2Content\":\"\",\"section3Title\":\"Offers (Sidebar)\",\"section3Content\":\"\"}",
+      "description": "{\"overview\":\"bvcxvbcvb\",\"metaAuthor\":\"Aarnik Technology\",\"metaTitle\":\"d in Ahmedabad | Aarnik Technology\",\"metaDescription\":\"gbgbcb\",\"metaKeywords\":\"ddd-ahm-\",\"sequence\":0,\"faqs\":[{\"id\":1,\"question\":\"What is the eligibility criteria for dddd?\",\"answer\":\"Students pursuing BE, B.Tech, MCA, MSc IT, BCA, or Diploma seeking mandatory final-semester live industrial project training or practical corporate engineering experience are eligible.\",\"order\":1,\"status\":\"Active\"},{\"id\":2,\"question\":\"Will I work on live production projects during dddd?\",\"answer\":\"Yes, 100% of our training involves contributing to real client-grade codebases, REST APIs, and modern architecture under senior 1-on-1 mentorship.\",\"order\":2,\"status\":\"Active\"},{\"id\":3,\"question\":\"Is a monthly stipend provided for dddd?\",\"answer\":\"Yes, we provide performance-based stipends ranging from ₹8,000 to ₹15,000/month evaluated on practical milestone deliverables.\",\"order\":3,\"status\":\"Active\"},{\"id\":4,\"question\":\"Do you provide verified University Project Reports and Certificates?\",\"answer\":\"Yes, we provide official joining letters, weekly log reviews, verified university capstone documentation (SRS, DFD, UML), and completion certificates.\",\"order\":4,\"status\":\"Active\"},{\"id\":5,\"question\":\"What are the working hours and training mode (Online/Offline/Hybrid)?\",\"answer\":\"We provide flexible Hybrid and In-Office training options at our Navrangpura, Ahmedabad development facility with 5-day working weeks and lab workstations.\",\"order\":5,\"status\":\"Active\"}],\"banner\":\"/uploads/internships/banner-1796016821643-sf1uwq.jpg\",\"thumbnail\":\"/uploads/internships/thumbnail-1796016821643-fttssm.jpg\",\"brochure\":\"\",\"youtubeImage\":\"\",\"youtubeLink\":\"\",\"section1Title\":\"Includes\",\"section1Content\":\"\",\"section2Title\":\"Prerequisites\",\"section2Content\":\"\",\"section3Title\":\"Offers (Sidebar)\",\"section3Content\":\"\"}",
       "responsibilities": "[]",
       "requirements": "[]",
       "eligibility": "[]",
@@ -253,7 +253,7 @@
       "status": "Active",
       "isPublished": true,
       "createdAt": "2026-11-30T05:33:41.657Z",
-      "updatedAt": "2026-11-30T05:33:41.657Z"
+      "updatedAt": "2026-12-02T10:57:58.438Z"
     },
     {
       "id": 101,
@@ -720,7 +720,7 @@
     {
       "id": 8,
       "title": "Node.js & Cloud Microservices Backend Internship",
-      "slug": "nodejs-cloud-microservices-backend-internship",
+      "slug": "nodejs-ahm",
       "companyName": "Aarnik Technology",
       "companyLogo": "/images/logo.png",
       "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
@@ -734,43 +734,24 @@
         "isActive": true
       },
       "shortDescription": "Architect event-driven Node.js backend services, Redis caching layers, and high-throughput microservices for modern cloud applications.",
-      "description": "\n### Internship Overview\nFocus on high-concurrency backend engineering. You will learn how to design asynchronous architectures in Node.js, implement Redis in-memory caching, manage relational transactions in MySQL, and build fault-tolerant microservices.\n    ",
-      "responsibilities": [
-        "Develop performant backend microservices using Node.js and TypeScript",
-        "Implement Redis caching to optimize database response times",
-        "Write automated integration tests and API documentation with Swagger/Postman",
-        "Participate in architecture reviews and database indexing workshops"
-      ],
-      "requirements": [
-        "Solid knowledge of JavaScript/TypeScript, event loop, and asynchronous programming",
-        "Hands-on experience with Express.js or NestJS",
-        "Understanding of relational databases (MySQL/PostgreSQL) and ORMs like Prisma"
-      ],
-      "eligibility": [
-        "Engineering or computer application students in final year / recent graduates",
-        "Available for 3 or 6 months"
-      ],
+      "description": "{\"overview\":\"### Internship Overview\\nFocus on high-concurrency backend engineering. You will learn how to design asynchronous architectures in Node.js, implement Redis in-memory caching, and build fault-tolerant microservices.\",\"metaAuthor\":\"Aarnik Technology\",\"metaTitle\":\"Node.js & Cloud Microservices Backend Internship\",\"metaDescription\":\"Architect event-driven Node.js backend services, Redis caching layers, and high-throughput microservices for modern cloud applications.\",\"metaKeywords\":\"\",\"sequence\":0,\"faqs\":[{\"id\":1,\"question\":\"What is the eligibility criteria for Node.js & Cloud Microservices Backend Internship?\",\"answer\":\"Students pursuing BE, B.Tech, MCA, MSc IT, BCA, or Diploma seeking mandatory final-semester live industrial project training or practical corporate engineering experience are eligible.\",\"order\":1,\"status\":\"Active\"},{\"id\":2,\"question\":\"Will I work on live production projects during Node.js & Cloud Microservices Backend Internship?\",\"answer\":\"Yes, 100% of our training involves contributing to real client-grade codebases, REST APIs, and modern architecture under senior 1-on-1 mentorship.\",\"order\":2,\"status\":\"Active\"},{\"id\":3,\"question\":\"Is a monthly stipend provided for Node.js & Cloud Microservices Backend Internship?\",\"answer\":\"Yes, we provide performance-based stipends ranging from ₹8,000 to ₹15,000/month evaluated on practical milestone deliverables.\",\"order\":3,\"status\":\"Active\"},{\"id\":4,\"question\":\"Do you provide verified University Project Reports and Certificates?\",\"answer\":\"Yes, we provide official joining letters, weekly log reviews, verified university capstone documentation (SRS, DFD, UML), and completion certificates.\",\"order\":4,\"status\":\"Active\"},{\"id\":5,\"question\":\"What are the working hours and training mode (Online/Offline/Hybrid)?\",\"answer\":\"We provide flexible Hybrid and In-Office training options at our Navrangpura, Ahmedabad development facility with 5-day working weeks and lab workstations.\",\"order\":5,\"status\":\"Active\"}],\"banner\":\"https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80\",\"thumbnail\":\"https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80\",\"brochure\":\"\",\"youtubeImage\":\"\",\"youtubeLink\":\"\",\"section1Title\":\"Course Curriculum & Syllabus\",\"section1Content\":\"\",\"section2Title\":\"Live Industry Projects\",\"section2Content\":\"\",\"section3Title\":\"Certification & Career Support\",\"section3Content\":\"\"}",
+      "responsibilities": "[\"Develop performant backend microservices using Node.js and TypeScript\",\"Implement Redis caching to optimize database response times\",\"Write automated integration tests and API documentation\",\"Participate in architecture reviews and database indexing workshops\"]",
+      "requirements": "[\"Solid knowledge of JavaScript/TypeScript and asynchronous programming\",\"Hands-on experience with Express.js or NestJS\",\"Understanding of relational databases and ORMs\"]",
+      "eligibility": "[\"Engineering or computer application students in final year / recent graduates\",\"Available for 3 or 6 months\"]",
       "duration": "3 Months",
       "mode": "Hybrid",
       "location": "Ahmedabad, Gujarat",
       "internshipType": "Paid",
       "stipend": "₹9,000 - ₹13,000 / month",
       "availablePositions": 4,
-      "applicationDeadline": "2026-12-28",
-      "selectionProcess": [
-        "Technical Resume Screening",
-        "Node.js API Coding Task",
-        "Technical Interview"
-      ],
-      "benefits": [
-        "Exposure to cloud microservices and distributed database environments",
-        "Direct code mentorship from senior backend architects",
-        "Official Verified Internship Experience Certificate"
-      ],
+      "applicationDeadline": "2026-12-28T00:00:00.000Z",
+      "selectionProcess": "[\"Technical Resume Screening\",\"Node.js API Coding Task\",\"Technical Interview\"]",
+      "benefits": "[\"Exposure to cloud microservices and distributed database environments\",\"Direct code mentorship from senior backend architects\",\"Official Verified Internship Experience Certificate\"]",
       "certificateDetails": "Cloud Backend Systems Engineering Credential by Aarnik Technology.",
       "status": "Active",
       "isPublished": true,
-      "createdAt": "2026-10-29T12:00:00Z"
+      "createdAt": "2026-12-02T05:40:39.283Z",
+      "updatedAt": "2026-12-02T10:14:13.723Z"
     }
   ],
   "applications": [
