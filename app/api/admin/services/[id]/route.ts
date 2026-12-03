@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { verifyAdminSession } from '@/lib/auth';
 import { getServiceById, updateService, deleteService, extractServiceFields } from '@/lib/db';
+import { isDatabaseUnavailableError } from '@/lib/service-snapshot';
 import { saveBase64File } from '@/lib/file-upload';
 
 interface RouteProps {
@@ -46,7 +47,7 @@ export async function PUT(request: Request, { params }: RouteProps) {
 
   try {
     const body = await request.json();
-    const existing = await getServiceById(numId);
+    const existing = await getServiceById(numId, { requireDb: true });
     if (!existing) {
       return NextResponse.json({ error: 'Service not found' }, { status: 404 });
     }
@@ -90,8 +91,15 @@ export async function PUT(request: Request, { params }: RouteProps) {
   } catch (error: any) {
     console.error('Update service error:', error);
     const msg = error?.message || 'Failed to update service';
-    const status = msg.includes('already exists') || msg.includes('reserved') || msg.includes('SEO URL') ? 409 : 500;
-    return NextResponse.json({ error: msg }, { status });
+    const status = isDatabaseUnavailableError(error)
+      ? 503
+      : msg.includes('already exists') || msg.includes('reserved') || msg.includes('SEO URL')
+      ? 409
+      : 500;
+    return NextResponse.json(
+      { error: msg, code: isDatabaseUnavailableError(error) ? 'DB_UNAVAILABLE' : undefined },
+      { status }
+    );
   }
 }
 
@@ -105,7 +113,10 @@ export async function DELETE(request: Request, { params }: RouteProps) {
   const numId = Number(id);
 
   try {
-    const existing = await getServiceById(numId);
+    const existing = await getServiceById(numId, { requireDb: true });
+    if (!existing) {
+      return NextResponse.json({ error: 'Service not found or could not be deleted' }, { status: 404 });
+    }
     const success = await deleteService(numId);
     if (!success) {
       return NextResponse.json({ error: 'Service not found or could not be deleted' }, { status: 404 });
@@ -125,6 +136,13 @@ export async function DELETE(request: Request, { params }: RouteProps) {
     return NextResponse.json({ success: true, message: 'Service deleted successfully' });
   } catch (error: any) {
     console.error('Delete service error:', error);
-    return NextResponse.json({ error: error.message || 'Failed to delete service' }, { status: 500 });
+    const status = isDatabaseUnavailableError(error) ? 503 : 500;
+    return NextResponse.json(
+      {
+        error: error.message || 'Failed to delete service',
+        code: isDatabaseUnavailableError(error) ? 'DB_UNAVAILABLE' : undefined,
+      },
+      { status }
+    );
   }
 }

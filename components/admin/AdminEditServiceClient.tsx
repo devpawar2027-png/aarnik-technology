@@ -20,6 +20,7 @@ import { ServiceData, ServiceCategoryData } from '@/lib/types';
 interface AdminEditServiceClientProps {
   initialService: ServiceData;
   initialCategories?: ServiceCategoryData[];
+  dbAvailable?: boolean;
 }
 
 const DEFAULT_SERVICE_CATEGORIES = [
@@ -41,6 +42,7 @@ const DEFAULT_SERVICE_CATEGORIES = [
 export default function AdminEditServiceClient({
   initialService,
   initialCategories = [],
+  dbAvailable = true,
 }: AdminEditServiceClientProps) {
   const router = useRouter();
 
@@ -219,6 +221,15 @@ export default function AdminEditServiceClient({
           <span>View Data</span>
         </Link>
       </div>
+
+      {!dbAvailable && (
+        <div className="p-3.5 rounded-md bg-amber-50 border border-amber-300 text-amber-900 text-sm flex items-center">
+          <AlertCircle className="w-5 h-5 mr-2 shrink-0 text-amber-600" />
+          <span>
+            Database connection unavailable. Start MySQL server before saving changes to this service.
+          </span>
+        </div>
+      )}
 
       {error && (
         <div className="p-3.5 rounded-md bg-red-50 border border-red-200 text-red-700 text-sm flex items-center animate-in fade-in">

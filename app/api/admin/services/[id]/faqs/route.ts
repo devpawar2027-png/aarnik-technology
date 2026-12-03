@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { verifyAdminSession } from '@/lib/auth';
 import { getServiceById, updateService, extractServiceFields } from '@/lib/db';
+import { isDatabaseUnavailableError } from '@/lib/service-snapshot';
 
 interface RouteProps {
   params: Promise<{ id: string }>;
@@ -60,6 +61,13 @@ export async function PUT(request: Request, { params }: RouteProps) {
     return NextResponse.json({ success: true, data: extra.faqs || [] });
   } catch (error: any) {
     console.error('Update service FAQs error:', error);
-    return NextResponse.json({ error: error.message || 'Failed to update FAQs' }, { status: 500 });
+    const status = isDatabaseUnavailableError(error) ? 503 : 500;
+    return NextResponse.json(
+      {
+        error: error.message || 'Failed to update FAQs',
+        code: isDatabaseUnavailableError(error) ? 'DB_UNAVAILABLE' : undefined,
+      },
+      { status }
+    );
   }
 }

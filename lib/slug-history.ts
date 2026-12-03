@@ -1,5 +1,6 @@
 import { getDbPool } from './db';
 import { normalizeSlug } from './seo-slug';
+import { findSnapshotRedirect, upsertSnapshotRedirect } from './service-snapshot';
 
 export type RedirectEntityType =
   | 'service'
@@ -72,6 +73,10 @@ export async function recordSlugRedirect(
   mem.delete(memKey(entityType, newSlug));
   mem.set(memKey(entityType, oldSlug), { entityId, newSlug });
 
+  if (entityType === 'service') {
+    upsertSnapshotRedirect(entityId, oldSlug, newSlug);
+  }
+
   await ensureSlugRedirectsTable();
   const pool = getDbPool();
   if (pool) {
@@ -104,6 +109,7 @@ export async function resolveSlugRedirect(
   const slug = normalizeSlug(slugRaw);
   if (!slug) return null;
 
+  let dbChecked = false;
   const pool = getDbPool();
   if (pool) {
     try {
@@ -112,18 +118,51 @@ export async function resolveSlugRedirect(
         'SELECT newSlug FROM slug_redirects WHERE entityType = ? AND oldSlug = ? LIMIT 1',
         [entityType, slug]
       );
+      dbChecked = true;
       if (rows && rows.length > 0 && rows[0].newSlug && rows[0].newSlug !== slug) {
         return rows[0].newSlug;
       }
     } catch {}
   }
 
-  const memMatch = getMemoryRedirectMap().get(memKey(entityType, slug));
-  if (memMatch && memMatch.newSlug !== slug) {
-    return memMatch.newSlug;
+  if (!dbChecked) {
+    const memMatch = getMemoryRedirectMap().get(memKey(entityType, slug));
+    if (memMatch && memMatch.newSlug !== slug) {
+      return memMatch.newSlug;
+    }
+
+    if (entityType === 'service') {
+      const snapMatch = findSnapshotRedirect(slug);
+      if (snapMatch && snapMatch !== slug) {
+        return snapMatch;
+      }
+    }
   }
 
   return null;
+}
+
+export async function clearEntitySlugRedirects(
+  entityType: RedirectEntityType,
+  entityId: number
+): Promise<void> {
+  const mem = getMemoryRedirectMap();
+  for (const [k, v] of Array.from(mem.entries())) {
+    if (k.startsWith(`${entityType}:`) && Number(v.entityId) === Number(entityId)) {
+      mem.delete(k);
+    }
+  }
+
+  const pool = getDbPool();
+  if (pool) {
+    try {
+      await ensureSlugRedirectsTable();
+      await pool.query('DELETE FROM slug_redirects WHERE entityType = ? AND entityId = ?', [
+        entityType,
+        entityId,
+      ]);
+    } catch {}
+  }
 }
 
 /**

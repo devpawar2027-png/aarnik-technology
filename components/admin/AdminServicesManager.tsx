@@ -24,10 +24,15 @@ import type { ServiceData, ServiceFAQItem } from '@/lib/types';
 
 interface AdminServicesManagerProps {
   initialServices: ServiceData[];
+  dbAvailable?: boolean;
 }
 
-export default function AdminServicesManager({ initialServices }: AdminServicesManagerProps) {
+export default function AdminServicesManager({
+  initialServices,
+  dbAvailable = true,
+}: AdminServicesManagerProps) {
   const [services, setServices] = useState<ServiceData[]>(initialServices || []);
+  const [actionError, setActionError] = useState<string | null>(null);
   const [recordsPerPage, setRecordsPerPage] = useState<number>(20);
   const [sortBy, setSortBy] = useState<string>('sequence');
   const [sortOrder, setSortOrder] = useState<'ASC' | 'DESC'>('ASC');
@@ -146,6 +151,7 @@ export default function AdminServicesManager({ initialServices }: AdminServicesM
     if (newSeq === currentSeq) return;
 
     setSavingSequenceId(svc.id);
+    setActionError(null);
     try {
       const res = await fetch(`/api/admin/services/${svc.id}`, {
         method: 'PUT',
@@ -158,10 +164,14 @@ export default function AdminServicesManager({ initialServices }: AdminServicesM
         );
       } else {
         const err = await res.json();
-        alert(err.error || 'Failed to update service sequence');
+        const msg = err.error || 'Failed to update service sequence';
+        setActionError(msg);
+        alert(msg);
       }
     } catch (e) {
-      alert('Error updating sequence');
+      const msg = 'Database or network error while updating service sequence.';
+      setActionError(msg);
+      alert(msg);
     } finally {
       setSavingSequenceId(null);
     }
@@ -170,6 +180,7 @@ export default function AdminServicesManager({ initialServices }: AdminServicesM
   // Toggle Publish Status
   const handleTogglePublish = async (svc: ServiceData) => {
     const nextPublished = !svc.isPublished;
+    setActionError(null);
     try {
       const res = await fetch(`/api/admin/services/${svc.id}`, {
         method: 'PUT',
@@ -182,10 +193,14 @@ export default function AdminServicesManager({ initialServices }: AdminServicesM
         );
       } else {
         const err = await res.json();
-        alert(err.error || 'Failed to update status');
+        const msg = err.error || 'Failed to update status';
+        setActionError(msg);
+        alert(msg);
       }
     } catch (e) {
-      alert('Error updating service status');
+      const msg = 'Database or network error while updating service status.';
+      setActionError(msg);
+      alert(msg);
     }
   };
 
@@ -193,6 +208,7 @@ export default function AdminServicesManager({ initialServices }: AdminServicesM
   const handleDeleteService = async () => {
     if (!deleteTarget) return;
     setIsDeleting(true);
+    setActionError(null);
     try {
       const res = await fetch(`/api/admin/services/${deleteTarget.id}`, {
         method: 'DELETE',
@@ -202,10 +218,16 @@ export default function AdminServicesManager({ initialServices }: AdminServicesM
         setDeleteTarget(null);
       } else {
         const err = await res.json();
-        alert(err.error || 'Failed to delete service.');
+        const msg = err.error || 'Failed to delete service.';
+        setActionError(msg);
+        setDeleteTarget(null);
+        alert(msg);
       }
     } catch (e) {
-      alert('An error occurred while deleting.');
+      const msg = 'Database or network error while deleting service.';
+      setActionError(msg);
+      setDeleteTarget(null);
+      alert(msg);
     } finally {
       setIsDeleting(false);
     }
@@ -402,6 +424,33 @@ export default function AdminServicesManager({ initialServices }: AdminServicesM
           </Link>
         </div>
       </div>
+
+      {!dbAvailable && (
+        <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs sm:text-sm flex items-start space-x-2.5 shadow-sm">
+          <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 text-amber-600" />
+          <div>
+            <span className="font-bold">Database connection unavailable (Read-Only Fallback Mode):</span>{' '}
+            MySQL server is currently stopped or unreachable. Displaying the last-known-good service catalogue; adding, editing, or deleting services requires MySQL to be running.
+          </div>
+        </div>
+      )}
+
+      {actionError && (
+        <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm flex items-center justify-between shadow-sm">
+          <div className="flex items-center space-x-2">
+            <AlertTriangle className="w-4 h-4 shrink-0 text-red-500" />
+            <span>{actionError}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setActionError(null)}
+            className="text-red-500 hover:text-red-700 p-1 cursor-pointer"
+            aria-label="Dismiss error"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
 
       {/* Filter Toolbar matching Screenshot 2 */}
       <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">

@@ -1,6 +1,6 @@
 import React from 'react';
 import AdminServicesManager from '@/components/admin/AdminServicesManager';
-import { getAllServicesAdmin } from '@/lib/db';
+import { getAllServicesAdmin, isServicesDatabaseAvailable } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -10,7 +10,10 @@ export const metadata = {
 };
 
 export default async function AdminServicesPage() {
-  const services = await getAllServicesAdmin();
+  const [services, dbAvailable] = await Promise.all([
+    getAllServicesAdmin(),
+    isServicesDatabaseAvailable(),
+  ]);
 
-  return <AdminServicesManager initialServices={services} />;
+  return <AdminServicesManager initialServices={services} dbAvailable={dbAvailable} />;
 }

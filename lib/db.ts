@@ -27,7 +27,19 @@ import {
 } from './types';
 import { prisma, executePrismaWithRetry } from './prisma';
 import { validateSlug } from './seo-slug';
-import { recordSlugRedirect, isHistoricalSlugConflict } from './slug-history';
+import {
+  recordSlugRedirect,
+  isHistoricalSlugConflict,
+  clearEntitySlugRedirects,
+} from './slug-history';
+import {
+  DatabaseUnavailableError,
+  isDatabaseUnavailableError,
+  isUniqueConstraintError,
+  readServiceSnapshot,
+  writeServiceSnapshot,
+  ServiceRedirectSnapshot,
+} from './service-snapshot';
 
 let mysql: any = null;
 try {
@@ -53,6 +65,7 @@ export function getDbPool(): any {
         waitForConnections: true,
         connectionLimit: 3,
         queueLimit: 0,
+        connectTimeout: 2500,
         enableKeepAlive: true,
         keepAliveInitialDelay: 10000,
       });
@@ -69,7 +82,6 @@ const inMemoryStore = {
   settings: { ...siteSettingsInitial },
   companyInfo: { ...companyInfoInitial },
   homepage: { ...homepageContentInitial },
-  services: [] as ServiceData[],
   technologies: [...technologiesInitial],
   projects: [...projectsInitial],
   testimonials: [...testimonialsInitial],
@@ -671,58 +683,198 @@ async function ensureServicesSeeded() {
   return;
 }
 
-export async function getServices(): Promise<ServiceData[]> {
+function parseServiceListField(val: unknown): string[] {
+  if (Array.isArray(val)) {
+    return val.map((item) => String(item)).filter(Boolean);
+  }
+  if (typeof val === 'string') {
+    const trimmed = val.trim();
+    if (!trimmed) return [];
+    if (trimmed.startsWith('[')) {
+      try {
+        const parsed = JSON.parse(trimmed);
+        if (Array.isArray(parsed)) {
+          return parsed.map((item) => String(item)).filter(Boolean);
+        }
+      } catch {
+        // Fallback to newline split
+      }
+    }
+    return trimmed
+      .split('\n')
+      .map((line) => line.trim())
+      .filter(Boolean);
+  }
+  return [];
+}
+
+function formatServiceRecord(r: any): ServiceData {
+  const extra = extractServiceFields(r);
+  return {
+    ...r,
+    ...extra,
+    id: Number(r.id) || 0,
+    title: extra.name || r.title,
+    name: extra.name || r.title,
+    subtitle: extra.category || r.subtitle,
+    category: extra.category || r.subtitle || 'Web',
+    featuredImage: extra.feature || r.featuredImage,
+    benefits: parseServiceListField(r.benefits),
+    features: parseServiceListField(r.features),
+    order: Number(r.order ?? r.sequence ?? 0) || 0,
+    sequence: Number(r.sequence ?? r.order ?? 0) || 0,
+    isPublished: r.isPublished !== undefined ? Boolean(r.isPublished) : true,
+  };
+}
+
+function dedupeAndSortServices(items: ServiceData[]): ServiceData[] {
+  const seenIds = new Set<number>();
+  const seenSlugs = new Set<string>();
+  const unique: ServiceData[] = [];
+
+  for (const item of items) {
+    const slugKey = String(item.slug || '').trim().toLowerCase();
+    if (!slugKey) continue;
+    if (item.id > 0 && seenIds.has(item.id)) continue;
+    if (seenSlugs.has(slugKey)) continue;
+    if (item.id > 0) seenIds.add(item.id);
+    seenSlugs.add(slugKey);
+    unique.push(item);
+  }
+
+  return unique.sort((a, b) => (a.order - b.order) || (a.id - b.id));
+}
+
+async function fetchServiceRedirectsFromDb(): Promise<ServiceRedirectSnapshot[] | undefined> {
+  const p = getDbPool();
+  if (!p) return undefined;
+  try {
+    const [rows]: any = await p.query(
+      'SELECT entityId, oldSlug, newSlug FROM slug_redirects WHERE entityType = ? ORDER BY oldSlug ASC',
+      ['service']
+    );
+    if (!Array.isArray(rows)) return undefined;
+    return rows.map((r: any) => ({
+      entityId: Number(r.entityId) || 0,
+      oldSlug: String(r.oldSlug || '').trim().toLowerCase(),
+      newSlug: String(r.newSlug || '').trim().toLowerCase(),
+    }));
+  } catch {
+    return undefined;
+  }
+}
+
+export async function syncServiceSnapshotFromDb(prefetchedRawRecords?: any[]): Promise<ServiceData[]> {
+  let rawRecords = prefetchedRawRecords;
+
+  if (!rawRecords) {
+    if (prisma) {
+      const db = prisma;
+      try {
+        rawRecords = await executePrismaWithRetry(() =>
+          db.service.findMany({
+            orderBy: [{ order: 'asc' }, { id: 'asc' }],
+          })
+        );
+      } catch (err) {
+        if (!isDatabaseUnavailableError(err)) {
+          console.warn('[Services] Prisma snapshot sync fallback:', err);
+        }
+      }
+    }
+
+    if (!rawRecords) {
+      const p = getDbPool();
+      if (p) {
+        try {
+          const [rows]: any = await p.query('SELECT * FROM services ORDER BY `order` ASC, id ASC');
+          if (Array.isArray(rows)) {
+            rawRecords = rows;
+          }
+        } catch {}
+      }
+    }
+  }
+
+  if (!rawRecords) {
+    return readServiceSnapshot().services;
+  }
+
+  const formatted = dedupeAndSortServices(rawRecords.map(formatServiceRecord));
+  const redirects = await fetchServiceRedirectsFromDb();
+  writeServiceSnapshot(formatted, redirects, 'database');
+  return formatted;
+}
+
+export async function isServicesDatabaseAvailable(): Promise<boolean> {
   if (prisma) {
     const db = prisma;
     try {
-      const records = await executePrismaWithRetry(() =>
-        db.service.findMany({
-          where: { isPublished: true },
-          orderBy: [{ order: 'asc' }, { id: 'asc' }],
-        })
-      );
-      if (records) {
-        return records.map((r: any) => {
-          const extra = extractServiceFields(r);
-          return {
-            ...r,
-            title: extra.name || r.title,
-            subtitle: extra.category || r.subtitle,
-            featuredImage: extra.feature || r.featuredImage,
-            benefits: typeof r.benefits === 'string' ? (r.benefits.startsWith('[') ? JSON.parse(r.benefits) : r.benefits.split('\n').filter(Boolean)) : r.benefits,
-            features: typeof r.features === 'string' ? (r.features.startsWith('[') ? JSON.parse(r.features) : r.features.split('\n').filter(Boolean)) : r.features,
-            ...extra,
-          };
-        });
-      }
-    } catch (err) {
-      console.warn('Prisma getServices fallback:', err);
-    }
+      await executePrismaWithRetry(() => db.$queryRaw`SELECT 1`, 0);
+      return true;
+    } catch {}
   }
 
   const p = getDbPool();
   if (p) {
     try {
-      const [rows]: any = await p.query('SELECT * FROM services WHERE isPublished = 1 ORDER BY `order` ASC, id ASC');
-      if (rows) {
-        return rows.map((r: any) => {
-          const extra = extractServiceFields(r);
-          return {
-            ...r,
-            title: extra.name || r.title,
-            subtitle: extra.category || r.subtitle,
-            featuredImage: extra.feature || r.featuredImage,
-            benefits: typeof r.benefits === 'string' ? (r.benefits.startsWith('[') ? JSON.parse(r.benefits) : r.benefits.split('\n').filter(Boolean)) : r.benefits,
-            features: typeof r.features === 'string' ? (r.features.startsWith('[') ? JSON.parse(r.features) : r.features.split('\n').filter(Boolean)) : r.features,
-            ...extra,
-          };
-        });
-      }
-    } catch (err) {}
+      await p.query('SELECT 1');
+      return true;
+    } catch {}
   }
-  return inMemoryStore.services
-    .filter((s) => s.isPublished !== false)
-    .sort((a, b) => (a.order - b.order) || (a.id - b.id));
+
+  return false;
+}
+
+export async function getServices(): Promise<ServiceData[]> {
+  let rawRecords: any[] | null = null;
+
+  if (prisma) {
+    const db = prisma;
+    try {
+      const records = await executePrismaWithRetry(() =>
+        db.service.findMany({
+          orderBy: [{ order: 'asc' }, { id: 'asc' }],
+        })
+      );
+      if (Array.isArray(records)) {
+        rawRecords = records;
+      }
+    } catch (err: any) {
+      console.warn('[Services] Prisma getServices fallback:', err?.message || err);
+    }
+  }
+
+  if (!rawRecords) {
+    const p = getDbPool();
+    if (p) {
+      try {
+        const [rows]: any = await p.query('SELECT * FROM services ORDER BY `order` ASC, id ASC');
+        if (Array.isArray(rows)) {
+          rawRecords = rows;
+        }
+      } catch (err: any) {
+        console.warn('[Services] Pool getServices fallback:', err?.message || err);
+      }
+    }
+  }
+
+  if (rawRecords) {
+    const formatted = dedupeAndSortServices(rawRecords.map(formatServiceRecord));
+    try {
+      const redirects = await fetchServiceRedirectsFromDb();
+      writeServiceSnapshot(formatted, redirects, 'database');
+    } catch (snapErr) {
+      console.warn('[Services] Snapshot refresh warning:', snapErr);
+    }
+    return formatted.filter((s) => s.isPublished !== false);
+  }
+
+  // Persistent last-known-good service catalogue when database is temporarily unavailable
+  const snapshot = readServiceSnapshot();
+  return dedupeAndSortServices(snapshot.services.map(formatServiceRecord)).filter(
+    (s) => s.isPublished !== false
+  );
 }
 
 export async function getServicesPaginated(filters: {
@@ -801,6 +953,8 @@ export async function getServicesPaginated(filters: {
 }
 
 export async function getAllServicesAdmin(): Promise<ServiceData[]> {
+  let rawRecords: any[] | null = null;
+
   if (prisma) {
     const db = prisma;
     try {
@@ -809,44 +963,42 @@ export async function getAllServicesAdmin(): Promise<ServiceData[]> {
           orderBy: [{ order: 'asc' }, { id: 'asc' }],
         })
       );
-      if (records) {
-        return records.map((r: any) => {
-          const extra = extractServiceFields(r);
-          return {
-            ...r,
-            title: extra.name || r.title,
-            subtitle: extra.category || r.subtitle,
-            featuredImage: extra.feature || r.featuredImage,
-            benefits: typeof r.benefits === 'string' ? (r.benefits.startsWith('[') ? JSON.parse(r.benefits) : r.benefits.split('\n').filter(Boolean)) : r.benefits,
-            features: typeof r.features === 'string' ? (r.features.startsWith('[') ? JSON.parse(r.features) : r.features.split('\n').filter(Boolean)) : r.features,
-            ...extra,
-          };
-        });
+      if (Array.isArray(records)) {
+        rawRecords = records;
       }
-    } catch (e) {}
+    } catch (e: any) {
+      console.warn('[Services] Prisma getAllServicesAdmin fallback:', e?.message || e);
+    }
   }
 
-  const p = getDbPool();
-  if (p) {
-    try {
-      const [rows]: any = await p.query('SELECT * FROM services ORDER BY `order` ASC, id ASC');
-      if (rows) {
-        return rows.map((r: any) => {
-          const extra = extractServiceFields(r);
-          return {
-            ...r,
-            title: extra.name || r.title,
-            subtitle: extra.category || r.subtitle,
-            featuredImage: extra.feature || r.featuredImage,
-            benefits: typeof r.benefits === 'string' ? (r.benefits.startsWith('[') ? JSON.parse(r.benefits) : r.benefits.split('\n').filter(Boolean)) : r.benefits,
-            features: typeof r.features === 'string' ? (r.features.startsWith('[') ? JSON.parse(r.features) : r.features.split('\n').filter(Boolean)) : r.features,
-            ...extra,
-          };
-        });
+  if (!rawRecords) {
+    const p = getDbPool();
+    if (p) {
+      try {
+        const [rows]: any = await p.query('SELECT * FROM services ORDER BY `order` ASC, id ASC');
+        if (Array.isArray(rows)) {
+          rawRecords = rows;
+        }
+      } catch (err: any) {
+        console.warn('[Services] Pool getAllServicesAdmin fallback:', err?.message || err);
       }
-    } catch (err) {}
+    }
   }
-  return [...inMemoryStore.services].sort((a, b) => (a.order - b.order) || (a.id - b.id));
+
+  if (rawRecords) {
+    const formatted = dedupeAndSortServices(rawRecords.map(formatServiceRecord));
+    try {
+      const redirects = await fetchServiceRedirectsFromDb();
+      writeServiceSnapshot(formatted, redirects, 'database');
+    } catch (snapErr) {
+      console.warn('[Services] Admin snapshot refresh warning:', snapErr);
+    }
+    return formatted;
+  }
+
+  // Read-only last-known-good snapshot when DB is temporarily unreachable
+  const snapshot = readServiceSnapshot();
+  return dedupeAndSortServices(snapshot.services.map(formatServiceRecord));
 }
 
 const SERVICE_SLUG_ALIASES: Record<string, string> = {
@@ -864,113 +1016,111 @@ const SERVICE_SLUG_ALIASES: Record<string, string> = {
 };
 
 export async function getServiceBySlug(slug: string): Promise<ServiceData | null> {
+  const normalizedSlug = String(slug || '').trim().toLowerCase();
+  if (!normalizedSlug) return null;
+  const aliasTarget = SERVICE_SLUG_ALIASES[normalizedSlug];
+  let dbQueriedSuccessfully = false;
+
   if (prisma) {
     const db = prisma;
     try {
       const r = await executePrismaWithRetry(() =>
-        db.service.findUnique({
-          where: { slug },
-        })
+        db.service.findUnique({ where: { slug: normalizedSlug } })
       );
-      if (r) {
-        const extra = extractServiceFields(r);
-        return {
-          ...r,
-          title: extra.name || r.title,
-          subtitle: extra.category || r.subtitle,
-          featuredImage: extra.feature || r.featuredImage,
-          benefits: typeof r.benefits === 'string' ? (r.benefits.startsWith('[') ? JSON.parse(r.benefits) : r.benefits.split('\n').filter(Boolean)) : r.benefits,
-          features: typeof r.features === 'string' ? (r.features.startsWith('[') ? JSON.parse(r.features) : r.features.split('\n').filter(Boolean)) : r.features,
-          ...extra,
-        };
+      if (r) return formatServiceRecord(r);
+      if (aliasTarget) {
+        const aliasRecord = await executePrismaWithRetry(() =>
+          db.service.findUnique({ where: { slug: aliasTarget } })
+        );
+        if (aliasRecord) return formatServiceRecord(aliasRecord);
       }
-    } catch (e) {}
+      dbQueriedSuccessfully = true;
+    } catch (err: any) {
+      console.warn('[Services] Prisma getServiceBySlug fallback:', err?.message || err);
+    }
   }
 
-  const p = getDbPool();
-  if (p) {
-    try {
-      const [rows]: any = await p.query('SELECT * FROM services WHERE slug = ? LIMIT 1', [slug]);
-      if (rows && rows.length > 0) {
-        const r = rows[0];
-        const extra = extractServiceFields(r);
-        return {
-          ...r,
-          title: extra.name || r.title,
-          subtitle: extra.category || r.subtitle,
-          featuredImage: extra.feature || r.featuredImage,
-          benefits: typeof r.benefits === 'string' ? (r.benefits.startsWith('[') ? JSON.parse(r.benefits) : r.benefits.split('\n').filter(Boolean)) : r.benefits,
-          features: typeof r.features === 'string' ? (r.features.startsWith('[') ? JSON.parse(r.features) : r.features.split('\n').filter(Boolean)) : r.features,
-          ...extra,
-        };
+  if (!dbQueriedSuccessfully) {
+    const p = getDbPool();
+    if (p) {
+      try {
+        const [rows]: any = await p.query('SELECT * FROM services WHERE slug = ? LIMIT 1', [normalizedSlug]);
+        if (rows && rows.length > 0) {
+          return formatServiceRecord(rows[0]);
+        }
+        if (aliasTarget) {
+          const [aliasRows]: any = await p.query('SELECT * FROM services WHERE slug = ? LIMIT 1', [aliasTarget]);
+          if (aliasRows && aliasRows.length > 0) {
+            return formatServiceRecord(aliasRows[0]);
+          }
+        }
+        dbQueriedSuccessfully = true;
+      } catch (err: any) {
+        console.warn('[Services] Pool getServiceBySlug fallback:', err?.message || err);
       }
-    } catch (err) {}
-  }
-  const found = inMemoryStore.services.find((s) => s.slug === slug);
-  if (!found) {
-    const aliasSlug = SERVICE_SLUG_ALIASES[slug];
-    if (aliasSlug) {
-      return getServiceBySlug(aliasSlug);
     }
+  }
+
+  // If MySQL succeeded and genuinely did not find this service, do not resurrect deleted records
+  if (dbQueriedSuccessfully) {
     return null;
   }
-  const extra = extractServiceFields(found);
-  return {
-    ...found,
-    ...extra,
-  };
+
+  const snapshot = readServiceSnapshot();
+  const found =
+    snapshot.services.find((s) => s.slug === normalizedSlug) ||
+    (aliasTarget ? snapshot.services.find((s) => s.slug === aliasTarget) : undefined);
+  return found ? formatServiceRecord(found) : null;
 }
 
-export async function getServiceById(id: number): Promise<ServiceData | null> {
+export async function getServiceById(
+  id: number,
+  options: { requireDb?: boolean } = {}
+): Promise<ServiceData | null> {
+  const numId = Number(id);
+  if (!Number.isFinite(numId) || numId <= 0) return null;
+
+  let dbQueriedSuccessfully = false;
+
   if (prisma) {
     const db = prisma;
     try {
       const r = await executePrismaWithRetry(() =>
-        db.service.findUnique({
-          where: { id },
-        })
+        db.service.findUnique({ where: { id: numId } })
       );
-      if (r) {
-        const extra = extractServiceFields(r);
-        return {
-          ...r,
-          title: extra.name || r.title,
-          subtitle: extra.category || r.subtitle,
-          featuredImage: extra.feature || r.featuredImage,
-          benefits: typeof r.benefits === 'string' ? (r.benefits.startsWith('[') ? JSON.parse(r.benefits) : r.benefits.split('\n').filter(Boolean)) : r.benefits,
-          features: typeof r.features === 'string' ? (r.features.startsWith('[') ? JSON.parse(r.features) : r.features.split('\n').filter(Boolean)) : r.features,
-          ...extra,
-        };
-      }
-    } catch (e) {}
+      if (r) return formatServiceRecord(r);
+      dbQueriedSuccessfully = true;
+    } catch (err: any) {
+      console.warn('[Services] Prisma getServiceById fallback:', err?.message || err);
+    }
   }
 
-  const p = getDbPool();
-  if (p) {
-    try {
-      const [rows]: any = await p.query('SELECT * FROM services WHERE id = ? LIMIT 1', [id]);
-      if (rows && rows.length > 0) {
-        const r = rows[0];
-        const extra = extractServiceFields(r);
-        return {
-          ...r,
-          title: extra.name || r.title,
-          subtitle: extra.category || r.subtitle,
-          featuredImage: extra.feature || r.featuredImage,
-          benefits: typeof r.benefits === 'string' ? (r.benefits.startsWith('[') ? JSON.parse(r.benefits) : r.benefits.split('\n').filter(Boolean)) : r.benefits,
-          features: typeof r.features === 'string' ? (r.features.startsWith('[') ? JSON.parse(r.features) : r.features.split('\n').filter(Boolean)) : r.features,
-          ...extra,
-        };
+  if (!dbQueriedSuccessfully) {
+    const p = getDbPool();
+    if (p) {
+      try {
+        const [rows]: any = await p.query('SELECT * FROM services WHERE id = ? LIMIT 1', [numId]);
+        if (rows && rows.length > 0) {
+          return formatServiceRecord(rows[0]);
+        }
+        dbQueriedSuccessfully = true;
+      } catch (err: any) {
+        console.warn('[Services] Pool getServiceById fallback:', err?.message || err);
       }
-    } catch (err) {}
+    }
   }
-  const found = inMemoryStore.services.find((s) => s.id === id);
-  if (!found) return null;
-  const extra = extractServiceFields(found);
-  return {
-    ...found,
-    ...extra,
-  };
+
+  if (dbQueriedSuccessfully) {
+    return null;
+  }
+
+  if (options.requireDb) {
+    throw new DatabaseUnavailableError();
+  }
+
+  const snapshot = readServiceSnapshot();
+  const found = snapshot.services.find((s) => Number(s.id) === numId);
+  return found ? formatServiceRecord(found) : null;
 }
 
 export async function createService(data: any): Promise<ServiceData> {
@@ -981,40 +1131,50 @@ export async function createService(data: any): Promise<ServiceData> {
   }
   const normalizedSlug = slugValidation.slug;
 
-  // Duplicate prevention: check Prisma, MySQL pool, historical redirects, and in-memory store
+  const dbOnline = await isServicesDatabaseAvailable();
+  if (!dbOnline) {
+    throw new DatabaseUnavailableError(
+      'Database connection unavailable. Service cannot be created while MySQL server is offline.'
+    );
+  }
+
+  // Duplicate prevention against live MySQL database
+  let slugCheckedInDb = false;
   if (prisma) {
     const db = prisma;
     try {
       const existing = await executePrismaWithRetry(() =>
         db.service.findUnique({ where: { slug: normalizedSlug } })
       );
+      slugCheckedInDb = true;
       if (existing) {
         throw new Error('A service with this SEO URL already exists.');
       }
     } catch (err: any) {
-      if (err?.message === 'A service with this SEO URL already exists.') throw err;
+      if (!isDatabaseUnavailableError(err)) throw err;
     }
   }
 
-  const pCheck = getDbPool();
-  if (pCheck) {
+  if (!slugCheckedInDb) {
+    const pCheck = getDbPool();
+    if (!pCheck) {
+      throw new DatabaseUnavailableError();
+    }
     try {
       const [rows]: any = await pCheck.query('SELECT id FROM services WHERE slug = ? LIMIT 1', [normalizedSlug]);
       if (rows && rows.length > 0) {
         throw new Error('A service with this SEO URL already exists.');
       }
     } catch (err: any) {
-      if (err?.message === 'A service with this SEO URL already exists.') throw err;
+      if (isDatabaseUnavailableError(err)) {
+        throw new DatabaseUnavailableError();
+      }
+      throw err;
     }
   }
 
   if (await isHistoricalSlugConflict('service', normalizedSlug)) {
     throw new Error('This SEO URL is already reserved by an existing service redirect.');
-  }
-
-  const memConflict = inMemoryStore.services.find((s) => s.slug === normalizedSlug);
-  if (memConflict && !prisma && !pCheck) {
-    throw new Error('A service with this SEO URL already exists.');
   }
 
   const benefitsStr = typeof data.benefits === 'string' ? data.benefits : JSON.stringify(data.benefits || []);
@@ -1061,27 +1221,35 @@ export async function createService(data: any): Promise<ServiceData> {
     isPublished: data.isPublished !== undefined ? Boolean(data.isPublished) : true,
   };
 
-  let createdId = Date.now();
+  let createdRecord: any = null;
 
   if (prisma) {
     const db = prisma;
     try {
-      const created = await executePrismaWithRetry(() =>
+      createdRecord = await executePrismaWithRetry(() =>
         db.service.create({
           data: servicePayload,
         })
       );
-      createdId = created.id;
     } catch (err: any) {
-      console.warn('Prisma createService error, trying db pool:', err);
+      if (isUniqueConstraintError(err)) {
+        throw new Error('A service with this SEO URL already exists.');
+      }
+      if (!isDatabaseUnavailableError(err)) {
+        throw err;
+      }
+      console.warn('[Services] Prisma createService connection error, trying MySQL pool:', err?.message || err);
     }
   }
 
-  const p = getDbPool();
-  if (p) {
+  if (!createdRecord) {
+    const p = getDbPool();
+    if (!p) {
+      throw new DatabaseUnavailableError();
+    }
     try {
       const [res]: any = await p.query(
-        'INSERT INTO services (slug, title, subtitle, shortDescription, fullDescription, icon, featuredImage, benefits, features, `order`, isPublished) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE title=VALUES(title), shortDescription=VALUES(shortDescription), fullDescription=VALUES(fullDescription)',
+        'INSERT INTO services (slug, title, subtitle, shortDescription, fullDescription, icon, featuredImage, benefits, features, `order`, isPublished) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
         [
           servicePayload.slug,
           servicePayload.title,
@@ -1096,44 +1264,30 @@ export async function createService(data: any): Promise<ServiceData> {
           servicePayload.isPublished ? 1 : 0,
         ]
       );
-      if (res?.insertId) createdId = res.insertId;
-    } catch (err) {}
+      if (!res?.insertId) {
+        throw new DatabaseUnavailableError();
+      }
+      createdRecord = {
+        id: res.insertId,
+        ...servicePayload,
+      };
+    } catch (err: any) {
+      if (isUniqueConstraintError(err)) {
+        throw new Error('A service with this SEO URL already exists.');
+      }
+      if (isDatabaseUnavailableError(err)) {
+        throw new DatabaseUnavailableError();
+      }
+      throw err;
+    }
   }
 
-  const extra = extractServiceFields({
-    ...servicePayload,
-    id: createdId,
-  });
-
-  const finalRecord: ServiceData = {
-    id: createdId,
-    slug: servicePayload.slug,
-    title: servicePayload.title,
-    subtitle: servicePayload.subtitle,
-    shortDescription: servicePayload.shortDescription,
-    fullDescription: servicePayload.fullDescription,
-    icon: servicePayload.icon,
-    featuredImage: servicePayload.featuredImage,
-    benefits: typeof data.benefits === 'object' && Array.isArray(data.benefits) ? data.benefits : JSON.parse(benefitsStr),
-    features: typeof data.features === 'object' && Array.isArray(data.features) ? data.features : JSON.parse(featuresStr),
-    order: servicePayload.order,
-    isPublished: servicePayload.isPublished,
-    ...extra,
-  };
-
-  const existingMemIdx = inMemoryStore.services.findIndex(
-    (s) => s.id === finalRecord.id || s.slug === finalRecord.slug
-  );
-  if (existingMemIdx !== -1) {
-    inMemoryStore.services[existingMemIdx] = finalRecord;
-  } else {
-    inMemoryStore.services.push(finalRecord);
-  }
-  return finalRecord;
+  await syncServiceSnapshotFromDb();
+  return formatServiceRecord(createdRecord);
 }
 
 export async function updateService(id: number, data: any): Promise<ServiceData | null> {
-  const current = await getServiceById(id);
+  const current = await getServiceById(id, { requireDb: true });
   if (!current) return null;
   const currentExtra = extractServiceFields(current);
 
@@ -1145,19 +1299,40 @@ export async function updateService(id: number, data: any): Promise<ServiceData 
   const normalizedSlug = slugValidation.slug;
 
   if (normalizedSlug !== current.slug) {
+    let conflictChecked = false;
     if (prisma) {
       const db = prisma;
       try {
         const conflict = await executePrismaWithRetry(() =>
           db.service.findUnique({ where: { slug: normalizedSlug } })
         );
+        conflictChecked = true;
         if (conflict && conflict.id !== id) {
           throw new Error('A service with this SEO URL already exists.');
         }
       } catch (err: any) {
-        if (err?.message === 'A service with this SEO URL already exists.') throw err;
+        if (!isDatabaseUnavailableError(err)) throw err;
       }
     }
+
+    if (!conflictChecked) {
+      const pCheck = getDbPool();
+      if (!pCheck) {
+        throw new DatabaseUnavailableError();
+      }
+      try {
+        const [rows]: any = await pCheck.query('SELECT id FROM services WHERE slug = ? LIMIT 1', [normalizedSlug]);
+        if (rows && rows.length > 0 && Number(rows[0].id) !== id) {
+          throw new Error('A service with this SEO URL already exists.');
+        }
+      } catch (err: any) {
+        if (isDatabaseUnavailableError(err)) {
+          throw new DatabaseUnavailableError();
+        }
+        throw err;
+      }
+    }
+
     if (await isHistoricalSlugConflict('service', normalizedSlug, id)) {
       throw new Error('This SEO URL is already reserved by another service redirect.');
     }
@@ -1215,11 +1390,22 @@ export async function updateService(id: number, data: any): Promise<ServiceData 
           data: updateData,
         })
       );
-    } catch (err) {}
+    } catch (err: any) {
+      if (isUniqueConstraintError(err)) {
+        throw new Error('A service with this SEO URL already exists.');
+      }
+      if (!isDatabaseUnavailableError(err)) {
+        throw err;
+      }
+      console.warn('[Services] Prisma updateService connection error, trying MySQL pool:', err?.message || err);
+    }
   }
 
-  const p = getDbPool();
-  if (p && !updatedRecord) {
+  if (!updatedRecord) {
+    const p = getDbPool();
+    if (!p) {
+      throw new DatabaseUnavailableError();
+    }
     try {
       await p.query(
         'UPDATE services SET title = COALESCE(?, title), slug = COALESCE(?, slug), subtitle = COALESCE(?, subtitle), shortDescription = COALESCE(?, shortDescription), fullDescription = COALESCE(?, fullDescription), icon = COALESCE(?, icon), featuredImage = COALESCE(?, featuredImage), `order` = COALESCE(?, `order`), isPublished = COALESCE(?, isPublished) WHERE id = ?',
@@ -1236,33 +1422,34 @@ export async function updateService(id: number, data: any): Promise<ServiceData 
           id,
         ]
       );
-    } catch (e) {}
+      updatedRecord = {
+        ...current,
+        ...updateData,
+        id,
+      };
+    } catch (err: any) {
+      if (isUniqueConstraintError(err)) {
+        throw new Error('A service with this SEO URL already exists.');
+      }
+      if (isDatabaseUnavailableError(err)) {
+        throw new DatabaseUnavailableError();
+      }
+      throw err;
+    }
   }
 
   if (current.slug && current.slug !== normalizedSlug) {
     await recordSlugRedirect('service', id, current.slug, normalizedSlug);
   }
 
-  const memIdx = inMemoryStore.services.findIndex((s) => s.id === id || s.slug === current.slug);
-  const mergedMem = {
-    ...(memIdx !== -1 ? inMemoryStore.services[memIdx] : current),
-    ...updateData,
-    id,
-  };
-  const updatedWithExtra: ServiceData = {
-    ...mergedMem,
-    ...extractServiceFields(mergedMem),
-  };
-
-  if (memIdx !== -1) {
-    inMemoryStore.services[memIdx] = updatedWithExtra;
-  } else {
-    inMemoryStore.services.push(updatedWithExtra);
-  }
-  return updatedWithExtra;
+  await syncServiceSnapshotFromDb();
+  return formatServiceRecord(updatedRecord);
 }
 
 export async function deleteService(id: number): Promise<boolean> {
+  const existing = await getServiceById(id, { requireDb: true });
+  if (!existing) return false;
+
   let deleted = false;
 
   if (prisma) {
@@ -1274,23 +1461,36 @@ export async function deleteService(id: number): Promise<boolean> {
         })
       );
       deleted = true;
-    } catch (e) {}
+    } catch (err: any) {
+      if (!isDatabaseUnavailableError(err)) {
+        if (err?.code === 'P2025') return false;
+        throw err;
+      }
+      console.warn('[Services] Prisma deleteService connection error, trying MySQL pool:', err?.message || err);
+    }
   }
 
-  const p = getDbPool();
-  if (p && !deleted) {
+  if (!deleted) {
+    const p = getDbPool();
+    if (!p) {
+      throw new DatabaseUnavailableError();
+    }
     try {
-      await p.query('DELETE FROM services WHERE id = ?', [id]);
+      const [res]: any = await p.query('DELETE FROM services WHERE id = ?', [id]);
+      if (!res || res.affectedRows === 0) {
+        return false;
+      }
       deleted = true;
-    } catch (e) {}
+    } catch (err: any) {
+      if (isDatabaseUnavailableError(err)) {
+        throw new DatabaseUnavailableError();
+      }
+      throw err;
+    }
   }
 
-  const memIdx = inMemoryStore.services.findIndex((s) => s.id === id);
-  if (memIdx !== -1) {
-    inMemoryStore.services.splice(memIdx, 1);
-    deleted = true;
-  }
-
+  await clearEntitySlugRedirects('service', id);
+  await syncServiceSnapshotFromDb();
   return deleted;
 }
 
@@ -2040,7 +2240,7 @@ export async function getDashboardStats() {
     totalEnquiries: inMemoryStore.contactEnquiries.length + 14,
     totalQuotes: inMemoryStore.quoteRequests.length + 9,
     totalProjects: inMemoryStore.projects.length,
-    totalServices: inMemoryStore.services.length,
+    totalServices: readServiceSnapshot().services.length,
     totalBlogPosts: inMemoryStore.blogPosts.length,
     totalTestimonials: inMemoryStore.testimonials.length,
     totalJobApplications: inMemoryStore.jobApplications.length + 6,

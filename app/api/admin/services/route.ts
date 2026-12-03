@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { verifyAdminSession } from '@/lib/auth';
-import { getAllServicesAdmin, createService } from '@/lib/db';
+import { getAllServicesAdmin, createService, isServicesDatabaseAvailable } from '@/lib/db';
+import { isDatabaseUnavailableError } from '@/lib/service-snapshot';
 import { saveBase64File } from '@/lib/file-upload';
 
 export const dynamic = 'force-dynamic';
@@ -13,10 +14,14 @@ export async function GET() {
   }
 
   try {
-    const services = await getAllServicesAdmin();
-    return NextResponse.json({ success: true, data: services });
+    const [services, dbAvailable] = await Promise.all([
+      getAllServicesAdmin(),
+      isServicesDatabaseAvailable(),
+    ]);
+    return NextResponse.json({ success: true, data: services, dbAvailable });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message || 'Server error' }, { status: 500 });
+    const status = isDatabaseUnavailableError(error) ? 503 : 500;
+    return NextResponse.json({ error: error.message || 'Server error' }, { status });
   }
 }
 
@@ -88,7 +93,14 @@ export async function POST(request: Request) {
   } catch (error: any) {
     console.error('Create service error:', error);
     const msg = error?.message || 'Failed to create service';
-    const status = msg.includes('already exists') || msg.includes('reserved') || msg.includes('SEO URL') ? 409 : 500;
-    return NextResponse.json({ error: msg }, { status });
+    const status = isDatabaseUnavailableError(error)
+      ? 503
+      : msg.includes('already exists') || msg.includes('reserved') || msg.includes('SEO URL')
+      ? 409
+      : 500;
+    return NextResponse.json(
+      { error: msg, code: isDatabaseUnavailableError(error) ? 'DB_UNAVAILABLE' : undefined },
+      { status }
+    );
   }
 }

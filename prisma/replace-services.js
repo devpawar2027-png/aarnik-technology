@@ -82,6 +82,49 @@ async function main() {
     // slug_redirects table may not exist yet
   }
 
+  // Refresh persistent last-known-good snapshot from database
+  const latestDbRows = await prisma.service.findMany({
+    orderBy: [{ order: 'asc' }, { id: 'asc' }],
+  });
+  const snapshotDir = path.join(__dirname, '..', 'data');
+  if (!fs.existsSync(snapshotDir)) {
+    fs.mkdirSync(snapshotDir, { recursive: true });
+  }
+  const snapshotPath = path.join(snapshotDir, 'services-snapshot.json');
+  const snapshotPayload = {
+    version: 1,
+    source: 'database',
+    updatedAt: new Date().toISOString(),
+    services: latestDbRows.map((row) => {
+      let parsed = {};
+      try {
+        parsed = JSON.parse(row.fullDescription || '{}');
+      } catch {}
+      return {
+        ...row,
+        name: parsed.name || row.title,
+        category: parsed.category || row.subtitle || 'Web',
+        banner: parsed.banner || row.featuredImage || '',
+        feature: parsed.feature || row.featuredImage || '',
+        image1: parsed.image1 || '',
+        image2: parsed.image2 || '',
+        metaTitle: parsed.metaTitle || row.title,
+        metaDescription: parsed.metaDescription || row.shortDescription,
+        metaKeywords: parsed.metaKeywords || '',
+        section1: parsed.section1 || '',
+        section2: parsed.section2 || '',
+        section3: parsed.section3 || '',
+        section4: parsed.section4 || '',
+        section5: parsed.section5 || '',
+        faqs: Array.isArray(parsed.faqs) ? parsed.faqs : [],
+        sequence: row.order,
+      };
+    }),
+    redirects: [],
+  };
+  fs.writeFileSync(snapshotPath, JSON.stringify(snapshotPayload, null, 2), 'utf8');
+  console.log(`Persistent snapshot refreshed: ${snapshotPath}`);
+
   console.log(`Removed non-reference services: ${result.deletedCount}`);
   console.log(`Total services after replacement: ${result.afterCount}`);
 }

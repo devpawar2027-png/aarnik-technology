@@ -1,0 +1,1272 @@
+{
+  "version": 1,
+  "source": "database",
+  "updatedAt": "2026-12-03T07:14:13.612Z",
+  "services": [
+    {
+      "id": 14,
+      "slug": "flutter-ah",
+      "title": "Flutter App Development",
+      "name": "Flutter App Development",
+      "subtitle": "Mobile",
+      "category": "Mobile",
+      "shortDescription": "High-performance cross-platform mobile apps for iOS and Android compiled natively from a single unified Dart codebase.",
+      "fullDescription": "{\"category\":\"Mobile\",\"name\":\"Flutter App Development\",\"banner\":\"https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1200&q=80\",\"feature\":\"https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1200&q=80\",\"image1\":\"\",\"image2\":\"\",\"metaTitle\":\"Flutter App Development\",\"metaDescription\":\"High-performance cross-platform mobile apps for iOS and Android compiled natively from a single unified Dart codebase.\",\"metaKeywords\":\"\",\"section1\":\"Deliver silky-smooth 60fps mobile applications on both Apple App Store and Google Play Store with custom Flutter widgets, biometric security, and offline support.\",\"section2\":\"\",\"section3\":\"\",\"section4\":\"\",\"section5\":\"\",\"faqs\":[{\"id\":1,\"question\":\"What modern frameworks and tech stacks are used for Flutter App Development?\",\"answer\":\"We implement modern, production-grade frameworks, microservices architectures, and cloud services (AWS, Google Cloud) tailored specifically for Flutter App Development.\",\"order\":1},{\"id\":2,\"question\":\"What is the estimated delivery timeframe for a Flutter App Development project?\",\"answer\":\"Timelines generally span 4 to 12 weeks depending on feature complexity, with two-week agile sprint demos ensuring complete visibility.\",\"order\":2},{\"id\":3,\"question\":\"Do you offer dedicated post-launch support and SLAs for Flutter App Development?\",\"answer\":\"Yes, we provide 24/7 proactive monitoring, security updates, bug fixes, and SLA-guaranteed support packages.\",\"order\":3},{\"id\":4,\"question\":\"Who owns the source code and IP for Flutter App Development?\",\"answer\":\"You hold 100% intellectual property rights, repository ownership, design assets, and credentials upon project completion.\",\"order\":4},{\"id\":5,\"question\":\"Can Flutter App Development be integrated with our existing CRM, ERP, or legacy systems?\",\"answer\":\"Yes, we specialize in seamless enterprise API integrations, webhooks, and secure database synchronization with legacy workflows.\",\"order\":5}]}",
+      "icon": "Smartphone",
+      "featuredImage": "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1200&q=80",
+      "banner": "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1200&q=80",
+      "feature": "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1200&q=80",
+      "image1": "",
+      "image2": "",
+      "metaTitle": "Flutter App Development",
+      "metaDescription": "High-performance cross-platform mobile apps for iOS and Android compiled natively from a single unified Dart codebase.",
+      "metaKeywords": "",
+      "section1": "Deliver silky-smooth 60fps mobile applications on both Apple App Store and Google Play Store with custom Flutter widgets, biometric security, and offline support.",
+      "section2": "",
+      "section3": "",
+      "section4": "",
+      "section5": "",
+      "fullDescriptionText": "Deliver silky-smooth 60fps mobile applications on both Apple App Store and Google Play Store with custom Flutter widgets, biometric security, and offline support.",
+      "faqs": [
+        {
+          "id": 1,
+          "question": "What modern frameworks and tech stacks are used for Flutter App Development?",
+          "answer": "We implement modern, production-grade frameworks, microservices architectures, and cloud services (AWS, Google Cloud) tailored specifically for Flutter App Development.",
+          "order": 1
+        },
+        {
+          "id": 2,
+          "question": "What is the estimated delivery timeframe for a Flutter App Development project?",
+          "answer": "Timelines generally span 4 to 12 weeks depending on feature complexity, with two-week agile sprint demos ensuring complete visibility.",
+          "order": 2
+        },
+        {
+          "id": 3,
+          "question": "Do you offer dedicated post-launch support and SLAs for Flutter App Development?",
+          "answer": "Yes, we provide 24/7 proactive monitoring, security updates, bug fixes, and SLA-guaranteed support packages.",
+          "order": 3
+        },
+        {
+          "id": 4,
+          "question": "Who owns the source code and IP for Flutter App Development?",
+          "answer": "You hold 100% intellectual property rights, repository ownership, design assets, and credentials upon project completion.",
+          "order": 4
+        },
+        {
+          "id": 5,
+          "question": "Can Flutter App Development be integrated with our existing CRM, ERP, or legacy systems?",
+          "answer": "Yes, we specialize in seamless enterprise API integrations, webhooks, and secure database synchronization with legacy workflows.",
+          "order": 5
+        }
+      ],
+      "faqCount": 5,
+      "benefits": [
+        "Single codebase saving up to 50% on development costs",
+        "Native ARM machine code compilation for speed",
+        "Identical UI aesthetics across iOS and Android",
+        "Rapid feature delivery with Flutter hot-reload"
+      ],
+      "features": [
+        "BLoC and Riverpod reactive state management",
+        "Firebase push notifications & analytics integration",
+        "In-app purchases and payment gateway SDKs",
+        "Offline SQLite / Hive caching and synchronization"
+      ],
+      "order": 0,
+      "sequence": 0,
+      "isPublished": true,
+      "assignedCategory": "mobile"
+    },
+    {
+      "id": 16,
+      "slug": "android-app-development",
+      "title": "Android App Development",
+      "name": "Android App Development",
+      "subtitle": "Mobile",
+      "category": "Mobile",
+      "shortDescription": "Native Android applications developed with Kotlin, Jetpack Compose, and Material Design 3 guidelines.",
+      "fullDescription": "Harness the complete capabilities of the Android operating system with custom native Kotlin applications tailored for smartphones, tablets, and wearable devices.",
+      "icon": "Smartphone",
+      "featuredImage": "https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?auto=format&fit=crop&w=1200&q=80",
+      "banner": "https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?auto=format&fit=crop&w=1200&q=80",
+      "feature": "https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?auto=format&fit=crop&w=1200&q=80",
+      "image1": "",
+      "image2": "",
+      "metaTitle": "Android App Development",
+      "metaDescription": "Native Android applications developed with Kotlin, Jetpack Compose, and Material Design 3 guidelines.",
+      "metaKeywords": "",
+      "section1": "Harness the complete capabilities of the Android operating system with custom native Kotlin applications tailored for smartphones, tablets, and wearable devices.",
+      "section2": "",
+      "section3": "",
+      "section4": "",
+      "section5": "",
+      "fullDescriptionText": "Harness the complete capabilities of the Android operating system with custom native Kotlin applications tailored for smartphones, tablets, and wearable devices.",
+      "faqs": [
+        {
+          "id": 1,
+          "question": "What modern frameworks and tech stacks are used for Android App Development?",
+          "answer": "We implement modern, production-grade frameworks, microservices architectures, and cloud services (AWS, Google Cloud) tailored specifically for Android App Development.",
+          "order": 1
+        },
+        {
+          "id": 2,
+          "question": "What is the estimated delivery timeframe for a Android App Development project?",
+          "answer": "Timelines generally span 4 to 12 weeks depending on feature complexity, with two-week agile sprint demos ensuring complete visibility.",
+          "order": 2
+        },
+        {
+          "id": 3,
+          "question": "Do you offer dedicated post-launch support and SLAs for Android App Development?",
+          "answer": "Yes, we provide 24/7 proactive monitoring, security updates, bug fixes, and SLA-guaranteed support packages.",
+          "order": 3
+        },
+        {
+          "id": 4,
+          "question": "Who owns the source code and IP for Android App Development?",
+          "answer": "You hold 100% intellectual property rights, repository ownership, design assets, and credentials upon project completion.",
+          "order": 4
+        },
+        {
+          "id": 5,
+          "question": "Can Android App Development be integrated with our existing CRM, ERP, or legacy systems?",
+          "answer": "Yes, we specialize in seamless enterprise API integrations, webhooks, and secure database synchronization with legacy workflows.",
+          "order": 5
+        }
+      ],
+      "faqCount": 5,
+      "benefits": [
+        "Full hardware integration (Sensors, Camera, NFC, GPS)",
+        "Adherence to Google Material 3 standards",
+        "Optimized battery consumption and background services",
+        "Direct Google Play Console publishing support"
+      ],
+      "features": [
+        "Kotlin Coroutines and Flow asynchronous architecture",
+        "Jetpack Compose declarative modern UI",
+        "Retrofit HTTP networking and Room database",
+        "Google Pay & Biometric authentication"
+      ],
+      "order": 0,
+      "sequence": 0,
+      "isPublished": true,
+      "assignedCategory": "mobile"
+    },
+    {
+      "id": 17,
+      "slug": "seo-services",
+      "title": "SEO Services",
+      "name": "SEO Services",
+      "subtitle": "Marketing",
+      "category": "Marketing",
+      "shortDescription": "Data-backed Search Engine Optimization delivering top Google rankings, organic inbound leads, and technical crawl health.",
+      "fullDescription": "Dominate search results with white-hat SEO strategies covering comprehensive keyword analysis, on-page optimization, backlink acquisition, and Core Web Vitals remediation.",
+      "icon": "TrendingUp",
+      "featuredImage": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+      "banner": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+      "feature": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+      "image1": "",
+      "image2": "",
+      "metaTitle": "SEO Services",
+      "metaDescription": "Data-backed Search Engine Optimization delivering top Google rankings, organic inbound leads, and technical crawl health.",
+      "metaKeywords": "",
+      "section1": "Dominate search results with white-hat SEO strategies covering comprehensive keyword analysis, on-page optimization, backlink acquisition, and Core Web Vitals remediation.",
+      "section2": "",
+      "section3": "",
+      "section4": "",
+      "section5": "",
+      "fullDescriptionText": "Dominate search results with white-hat SEO strategies covering comprehensive keyword analysis, on-page optimization, backlink acquisition, and Core Web Vitals remediation.",
+      "faqs": [
+        {
+          "id": 1,
+          "question": "What modern frameworks and tech stacks are used for SEO Services?",
+          "answer": "We implement modern, production-grade frameworks, microservices architectures, and cloud services (AWS, Google Cloud) tailored specifically for SEO Services.",
+          "order": 1
+        },
+        {
+          "id": 2,
+          "question": "What is the estimated delivery timeframe for a SEO Services project?",
+          "answer": "Timelines generally span 4 to 12 weeks depending on feature complexity, with two-week agile sprint demos ensuring complete visibility.",
+          "order": 2
+        },
+        {
+          "id": 3,
+          "question": "Do you offer dedicated post-launch support and SLAs for SEO Services?",
+          "answer": "Yes, we provide 24/7 proactive monitoring, security updates, bug fixes, and SLA-guaranteed support packages.",
+          "order": 3
+        },
+        {
+          "id": 4,
+          "question": "Who owns the source code and IP for SEO Services?",
+          "answer": "You hold 100% intellectual property rights, repository ownership, design assets, and credentials upon project completion.",
+          "order": 4
+        },
+        {
+          "id": 5,
+          "question": "Can SEO Services be integrated with our existing CRM, ERP, or legacy systems?",
+          "answer": "Yes, we specialize in seamless enterprise API integrations, webhooks, and secure database synchronization with legacy workflows.",
+          "order": 5
+        }
+      ],
+      "faqCount": 5,
+      "benefits": [
+        "Sustainable organic customer acquisition without ad costs",
+        "Top keyword rankings across Google, Bing, and local search",
+        "Higher conversion rates from high-intent search traffic",
+        "Comprehensive monthly ranking and traffic reports"
+      ],
+      "features": [
+        "Technical SEO audits & schema markup implementation",
+        "High-authority editorial link building",
+        "Competitor keyword gap analysis",
+        "Google Search Console & GA4 tracking"
+      ],
+      "order": 0,
+      "sequence": 0,
+      "isPublished": true,
+      "assignedCategory": "marketing"
+    },
+    {
+      "id": 18,
+      "slug": "social-media-marketing",
+      "title": "Social Media Marketing",
+      "name": "Social Media Marketing",
+      "subtitle": "Marketing",
+      "category": "Marketing",
+      "shortDescription": "Strategic social media brand positioning, viral creative campaigns, paid social advertising, and audience engagement across Meta, LinkedIn, and Instagram.",
+      "fullDescription": "Grow an engaged digital community and drive verified client inquiries with precision-targeted social media marketing strategies.",
+      "icon": "TrendingUp",
+      "featuredImage": "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=1200&q=80",
+      "banner": "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=1200&q=80",
+      "feature": "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=1200&q=80",
+      "image1": "",
+      "image2": "",
+      "metaTitle": "Social Media Marketing",
+      "metaDescription": "Strategic social media brand positioning, viral creative campaigns, paid social advertising, and audience engagement across Meta, LinkedIn, and Instagram.",
+      "metaKeywords": "",
+      "section1": "Grow an engaged digital community and drive verified client inquiries with precision-targeted social media marketing strategies.",
+      "section2": "",
+      "section3": "",
+      "section4": "",
+      "section5": "",
+      "fullDescriptionText": "Grow an engaged digital community and drive verified client inquiries with precision-targeted social media marketing strategies.",
+      "faqs": [
+        {
+          "id": 1,
+          "question": "What modern frameworks and tech stacks are used for Social Media Marketing?",
+          "answer": "We implement modern, production-grade frameworks, microservices architectures, and cloud services (AWS, Google Cloud) tailored specifically for Social Media Marketing.",
+          "order": 1
+        },
+        {
+          "id": 2,
+          "question": "What is the estimated delivery timeframe for a Social Media Marketing project?",
+          "answer": "Timelines generally span 4 to 12 weeks depending on feature complexity, with two-week agile sprint demos ensuring complete visibility.",
+          "order": 2
+        },
+        {
+          "id": 3,
+          "question": "Do you offer dedicated post-launch support and SLAs for Social Media Marketing?",
+          "answer": "Yes, we provide 24/7 proactive monitoring, security updates, bug fixes, and SLA-guaranteed support packages.",
+          "order": 3
+        },
+        {
+          "id": 4,
+          "question": "Who owns the source code and IP for Social Media Marketing?",
+          "answer": "You hold 100% intellectual property rights, repository ownership, design assets, and credentials upon project completion.",
+          "order": 4
+        },
+        {
+          "id": 5,
+          "question": "Can Social Media Marketing be integrated with our existing CRM, ERP, or legacy systems?",
+          "answer": "Yes, we specialize in seamless enterprise API integrations, webhooks, and secure database synchronization with legacy workflows.",
+          "order": 5
+        }
+      ],
+      "faqCount": 5,
+      "benefits": [
+        "Multi-channel brand awareness and thought leadership",
+        "Laser-targeted demographics and retargeting funnels",
+        "Predictable cost-per-lead (CPL) through paid campaigns",
+        "Continuous creative iteration and A/B testing"
+      ],
+      "features": [
+        "Meta Ads (Facebook & Instagram) management",
+        "B2B LinkedIn lead generation campaigns",
+        "Content calendars and graphic design assets",
+        "Influencer collaboration and outreach"
+      ],
+      "order": 0,
+      "sequence": 0,
+      "isPublished": true,
+      "assignedCategory": "marketing"
+    },
+    {
+      "id": 20,
+      "slug": "python-development-ahmedabad",
+      "title": "Python Development",
+      "name": "Python Development",
+      "subtitle": "Web",
+      "category": "Web",
+      "shortDescription": "Robust Python backends, machine learning pipelines, FastAPI microservices, and automated web scrapers.",
+      "fullDescription": "{\"category\":\"Web\",\"name\":\"Python Development\",\"banner\":\"https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80\",\"feature\":\"https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80\",\"image1\":\"\",\"image2\":\"\",\"metaTitle\":\"Python Development\",\"metaDescription\":\"Robust Python backends, machine learning pipelines, FastAPI microservices, and automated web scrapers.\",\"metaKeywords\":\"\",\"section1\":\"Leverage Python's unmatched versatility for enterprise backends with Django and FastAPI, as well as AI/ML integrations and data processing workflows.\",\"section2\":\"\",\"section3\":\"\",\"section4\":\"\",\"section5\":\"\",\"faqs\":[{\"id\":1,\"question\":\"What modern frameworks and tech stacks are used for Python Development?\",\"answer\":\"We implement modern, production-grade frameworks, microservices architectures, and cloud services (AWS, Google Cloud) tailored specifically for Python Development.\",\"order\":1},{\"id\":2,\"question\":\"What is the estimated delivery timeframe for a Python Development project?\",\"answer\":\"Timelines generally span 4 to 12 weeks depending on feature complexity, with two-week agile sprint demos ensuring complete visibility.\",\"order\":2},{\"id\":3,\"question\":\"Do you offer dedicated post-launch support and SLAs for Python Development?\",\"answer\":\"Yes, we provide 24/7 proactive monitoring, security updates, bug fixes, and SLA-guaranteed support packages.\",\"order\":3},{\"id\":4,\"question\":\"Who owns the source code and IP for Python Development?\",\"answer\":\"You hold 100% intellectual property rights, repository ownership, design assets, and credentials upon project completion.\",\"order\":4},{\"id\":5,\"question\":\"Can Python Development be integrated with our existing CRM, ERP, or legacy systems?\",\"answer\":\"Yes, we specialize in seamless enterprise API integrations, webhooks, and secure database synchronization with legacy workflows.\",\"order\":5}]}",
+      "icon": "Code",
+      "featuredImage": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80",
+      "banner": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80",
+      "feature": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80",
+      "image1": "",
+      "image2": "",
+      "metaTitle": "Python Development",
+      "metaDescription": "Robust Python backends, machine learning pipelines, FastAPI microservices, and automated web scrapers.",
+      "metaKeywords": "",
+      "section1": "Leverage Python's unmatched versatility for enterprise backends with Django and FastAPI, as well as AI/ML integrations and data processing workflows.",
+      "section2": "",
+      "section3": "",
+      "section4": "",
+      "section5": "",
+      "fullDescriptionText": "Leverage Python's unmatched versatility for enterprise backends with Django and FastAPI, as well as AI/ML integrations and data processing workflows.",
+      "faqs": [
+        {
+          "id": 1,
+          "question": "What modern frameworks and tech stacks are used for Python Development?",
+          "answer": "We implement modern, production-grade frameworks, microservices architectures, and cloud services (AWS, Google Cloud) tailored specifically for Python Development.",
+          "order": 1
+        },
+        {
+          "id": 2,
+          "question": "What is the estimated delivery timeframe for a Python Development project?",
+          "answer": "Timelines generally span 4 to 12 weeks depending on feature complexity, with two-week agile sprint demos ensuring complete visibility.",
+          "order": 2
+        },
+        {
+          "id": 3,
+          "question": "Do you offer dedicated post-launch support and SLAs for Python Development?",
+          "answer": "Yes, we provide 24/7 proactive monitoring, security updates, bug fixes, and SLA-guaranteed support packages.",
+          "order": 3
+        },
+        {
+          "id": 4,
+          "question": "Who owns the source code and IP for Python Development?",
+          "answer": "You hold 100% intellectual property rights, repository ownership, design assets, and credentials upon project completion.",
+          "order": 4
+        },
+        {
+          "id": 5,
+          "question": "Can Python Development be integrated with our existing CRM, ERP, or legacy systems?",
+          "answer": "Yes, we specialize in seamless enterprise API integrations, webhooks, and secure database synchronization with legacy workflows.",
+          "order": 5
+        }
+      ],
+      "faqCount": 5,
+      "benefits": [
+        "High developer productivity and clean codebase",
+        "Native compatibility with state-of-the-art AI/ML models",
+        "Ultra-fast asynchronous endpoints with FastAPI",
+        "Extensive ecosystem of data engineering libraries"
+      ],
+      "features": [
+        "FastAPI & Django REST Framework development",
+        "Automated web data scrapers and ETL pipelines",
+        "Pandas & NumPy data manipulation engines",
+        "OpenAI & HuggingFace model integrations"
+      ],
+      "order": 0,
+      "sequence": 0,
+      "isPublished": true,
+      "assignedCategory": "web"
+    },
+    {
+      "id": 21,
+      "slug": "ios-app-afh",
+      "title": "iOS App Development",
+      "name": "iOS App Development",
+      "subtitle": "Mobile",
+      "category": "Mobile",
+      "shortDescription": "Premium native iOS applications crafted for iPhone and iPad using Swift, SwiftUI, and Apple Human Interface Guidelines.",
+      "fullDescription": "{\"category\":\"Mobile\",\"name\":\"iOS App Development\",\"banner\":\"https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80\",\"feature\":\"https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80\",\"image1\":\"\",\"image2\":\"\",\"metaTitle\":\"iOS App Development\",\"metaDescription\":\"Premium native iOS applications crafted for iPhone and iPad using Swift, SwiftUI, and Apple Human Interface Guidelines.\",\"metaKeywords\":\"\",\"section1\":\"Create extraordinary native Apple experiences with clean SwiftUI code, Combine reactive pipelines, CoreData persistence, and Apple Pay integrations.\",\"section2\":\"\",\"section3\":\"\",\"section4\":\"\",\"section5\":\"\",\"faqs\":[{\"id\":1,\"question\":\"What modern frameworks and tech stacks are used for iOS App Development?\",\"answer\":\"We implement modern, production-grade frameworks, microservices architectures, and cloud services (AWS, Google Cloud) tailored specifically for iOS App Development.\",\"order\":1},{\"id\":2,\"question\":\"What is the estimated delivery timeframe for a iOS App Development project?\",\"answer\":\"Timelines generally span 4 to 12 weeks depending on feature complexity, with two-week agile sprint demos ensuring complete visibility.\",\"order\":2},{\"id\":3,\"question\":\"Do you offer dedicated post-launch support and SLAs for iOS App Development?\",\"answer\":\"Yes, we provide 24/7 proactive monitoring, security updates, bug fixes, and SLA-guaranteed support packages.\",\"order\":3},{\"id\":4,\"question\":\"Who owns the source code and IP for iOS App Development?\",\"answer\":\"You hold 100% intellectual property rights, repository ownership, design assets, and credentials upon project completion.\",\"order\":4},{\"id\":5,\"question\":\"Can iOS App Development be integrated with our existing CRM, ERP, or legacy systems?\",\"answer\":\"Yes, we specialize in seamless enterprise API integrations, webhooks, and secure database synchronization with legacy workflows.\",\"order\":5}]}",
+      "icon": "Smartphone",
+      "featuredImage": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80",
+      "banner": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80",
+      "feature": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80",
+      "image1": "",
+      "image2": "",
+      "metaTitle": "iOS App Development",
+      "metaDescription": "Premium native iOS applications crafted for iPhone and iPad using Swift, SwiftUI, and Apple Human Interface Guidelines.",
+      "metaKeywords": "",
+      "section1": "Create extraordinary native Apple experiences with clean SwiftUI code, Combine reactive pipelines, CoreData persistence, and Apple Pay integrations.",
+      "section2": "",
+      "section3": "",
+      "section4": "",
+      "section5": "",
+      "fullDescriptionText": "Create extraordinary native Apple experiences with clean SwiftUI code, Combine reactive pipelines, CoreData persistence, and Apple Pay integrations.",
+      "faqs": [
+        {
+          "id": 1,
+          "question": "What modern frameworks and tech stacks are used for iOS App Development?",
+          "answer": "We implement modern, production-grade frameworks, microservices architectures, and cloud services (AWS, Google Cloud) tailored specifically for iOS App Development.",
+          "order": 1
+        },
+        {
+          "id": 2,
+          "question": "What is the estimated delivery timeframe for a iOS App Development project?",
+          "answer": "Timelines generally span 4 to 12 weeks depending on feature complexity, with two-week agile sprint demos ensuring complete visibility.",
+          "order": 2
+        },
+        {
+          "id": 3,
+          "question": "Do you offer dedicated post-launch support and SLAs for iOS App Development?",
+          "answer": "Yes, we provide 24/7 proactive monitoring, security updates, bug fixes, and SLA-guaranteed support packages.",
+          "order": 3
+        },
+        {
+          "id": 4,
+          "question": "Who owns the source code and IP for iOS App Development?",
+          "answer": "You hold 100% intellectual property rights, repository ownership, design assets, and credentials upon project completion.",
+          "order": 4
+        },
+        {
+          "id": 5,
+          "question": "Can iOS App Development be integrated with our existing CRM, ERP, or legacy systems?",
+          "answer": "Yes, we specialize in seamless enterprise API integrations, webhooks, and secure database synchronization with legacy workflows.",
+          "order": 5
+        }
+      ],
+      "faqCount": 5,
+      "benefits": [
+        "Uncompromising fluid performance and Apple HIG compliance",
+        "Strict biometric security via FaceID and TouchID",
+        "Seamless integration with iOS ecosystem (WidgetKit, Push)",
+        "Accelerated App Store review and approval"
+      ],
+      "features": [
+        "Swift 5.10 & SwiftUI declarative interface development",
+        "Combine reactive programming & Swift Concurrency",
+        "In-App Purchases with StoreKit 2",
+        "CoreData & CloudKit synchronized storage"
+      ],
+      "order": 0,
+      "sequence": 0,
+      "isPublished": true,
+      "assignedCategory": "mobile"
+    },
+    {
+      "id": 22,
+      "slug": "custom-development",
+      "title": "Custom Development",
+      "name": "Custom Development",
+      "subtitle": "Web",
+      "category": "Web",
+      "shortDescription": "Tailor-made software engineering, proprietary business logic engines, and custom platform architectures for complex business workflows.",
+      "fullDescription": "When standard software doesn't fit, Aarnik Technology develops completely bespoke digital solutions from the ground up to match your operational specifications.",
+      "icon": "Layers",
+      "featuredImage": "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=80",
+      "banner": "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=80",
+      "feature": "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=80",
+      "image1": "",
+      "image2": "",
+      "metaTitle": "Custom Development",
+      "metaDescription": "Tailor-made software engineering, proprietary business logic engines, and custom platform architectures for complex business workflows.",
+      "metaKeywords": "",
+      "section1": "When standard software doesn't fit, Aarnik Technology develops completely bespoke digital solutions from the ground up to match your operational specifications.",
+      "section2": "",
+      "section3": "",
+      "section4": "",
+      "section5": "",
+      "fullDescriptionText": "When standard software doesn't fit, Aarnik Technology develops completely bespoke digital solutions from the ground up to match your operational specifications.",
+      "faqs": [
+        {
+          "id": 1,
+          "question": "What modern frameworks and tech stacks are used for Custom Development?",
+          "answer": "We implement modern, production-grade frameworks, microservices architectures, and cloud services (AWS, Google Cloud) tailored specifically for Custom Development.",
+          "order": 1
+        },
+        {
+          "id": 2,
+          "question": "What is the estimated delivery timeframe for a Custom Development project?",
+          "answer": "Timelines generally span 4 to 12 weeks depending on feature complexity, with two-week agile sprint demos ensuring complete visibility.",
+          "order": 2
+        },
+        {
+          "id": 3,
+          "question": "Do you offer dedicated post-launch support and SLAs for Custom Development?",
+          "answer": "Yes, we provide 24/7 proactive monitoring, security updates, bug fixes, and SLA-guaranteed support packages.",
+          "order": 3
+        },
+        {
+          "id": 4,
+          "question": "Who owns the source code and IP for Custom Development?",
+          "answer": "You hold 100% intellectual property rights, repository ownership, design assets, and credentials upon project completion.",
+          "order": 4
+        },
+        {
+          "id": 5,
+          "question": "Can Custom Development be integrated with our existing CRM, ERP, or legacy systems?",
+          "answer": "Yes, we specialize in seamless enterprise API integrations, webhooks, and secure database synchronization with legacy workflows.",
+          "order": 5
+        }
+      ],
+      "faqCount": 5,
+      "benefits": [
+        "100% custom-fit to unique operational processes",
+        "Full intellectual property ownership without licensing fees",
+        "Limitless scalability designed for your roadmap",
+        "Dedicated technical support team"
+      ],
+      "features": [
+        "Enterprise ERP and CRM solutions",
+        "Custom billing and automated invoicing engines",
+        "Supply chain and inventory tracking portals",
+        "Legacy platform migration and modern refactoring"
+      ],
+      "order": 0,
+      "sequence": 0,
+      "isPublished": true,
+      "assignedCategory": "web"
+    },
+    {
+      "id": 24,
+      "slug": "node-js-development-ahm",
+      "title": "Node JS Development",
+      "name": "Node JS Development",
+      "subtitle": "Web",
+      "category": "Web",
+      "shortDescription": "High-performance, event-driven backend architectures, real-time WebSocket applications, and scalable microservices powered by Node.js.",
+      "fullDescription": "{\"category\":\"Web\",\"name\":\"Node JS Development\",\"banner\":\"https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80\",\"feature\":\"https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80\",\"image1\":\"\",\"image2\":\"\",\"metaTitle\":\"Node JS Development\",\"metaDescription\":\"High-performance, event-driven backend architectures, real-time WebSocket applications, and scalable microservices powered by Node.js.\",\"metaKeywords\":\"\",\"section1\":\"Aarnik Technology builds robust, non-blocking enterprise backends and real-time APIs with Node.js and Express/NestJS, ensuring extreme concurrency and rapid response times.\",\"section2\":\"\",\"section3\":\"\",\"section4\":\"\",\"section5\":\"\",\"faqs\":[{\"id\":1,\"question\":\"What modern frameworks and tech stacks are used for Node JS Development?\",\"answer\":\"We implement modern, production-grade frameworks, microservices architectures, and cloud services (AWS, Google Cloud) tailored specifically for Node JS Development.\",\"order\":1},{\"id\":2,\"question\":\"What is the estimated delivery timeframe for a Node JS Development project?\",\"answer\":\"Timelines generally span 4 to 12 weeks depending on feature complexity, with two-week agile sprint demos ensuring complete visibility.\",\"order\":2},{\"id\":3,\"question\":\"Do you offer dedicated post-launch support and SLAs for Node JS Development?\",\"answer\":\"Yes, we provide 24/7 proactive monitoring, security updates, bug fixes, and SLA-guaranteed support packages.\",\"order\":3},{\"id\":4,\"question\":\"Who owns the source code and IP for Node JS Development?\",\"answer\":\"You hold 100% intellectual property rights, repository ownership, design assets, and credentials upon project completion.\",\"order\":4},{\"id\":5,\"question\":\"Can Node JS Development be integrated with our existing CRM, ERP, or legacy systems?\",\"answer\":\"Yes, we specialize in seamless enterprise API integrations, webhooks, and secure database synchronization with legacy workflows.\",\"order\":5}]}",
+      "icon": "Server",
+      "featuredImage": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
+      "banner": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
+      "feature": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
+      "image1": "",
+      "image2": "",
+      "metaTitle": "Node JS Development",
+      "metaDescription": "High-performance, event-driven backend architectures, real-time WebSocket applications, and scalable microservices powered by Node.js.",
+      "metaKeywords": "",
+      "section1": "Aarnik Technology builds robust, non-blocking enterprise backends and real-time APIs with Node.js and Express/NestJS, ensuring extreme concurrency and rapid response times.",
+      "section2": "",
+      "section3": "",
+      "section4": "",
+      "section5": "",
+      "fullDescriptionText": "Aarnik Technology builds robust, non-blocking enterprise backends and real-time APIs with Node.js and Express/NestJS, ensuring extreme concurrency and rapid response times.",
+      "faqs": [
+        {
+          "id": 1,
+          "question": "What modern frameworks and tech stacks are used for Node JS Development?",
+          "answer": "We implement modern, production-grade frameworks, microservices architectures, and cloud services (AWS, Google Cloud) tailored specifically for Node JS Development.",
+          "order": 1
+        },
+        {
+          "id": 2,
+          "question": "What is the estimated delivery timeframe for a Node JS Development project?",
+          "answer": "Timelines generally span 4 to 12 weeks depending on feature complexity, with two-week agile sprint demos ensuring complete visibility.",
+          "order": 2
+        },
+        {
+          "id": 3,
+          "question": "Do you offer dedicated post-launch support and SLAs for Node JS Development?",
+          "answer": "Yes, we provide 24/7 proactive monitoring, security updates, bug fixes, and SLA-guaranteed support packages.",
+          "order": 3
+        },
+        {
+          "id": 4,
+          "question": "Who owns the source code and IP for Node JS Development?",
+          "answer": "You hold 100% intellectual property rights, repository ownership, design assets, and credentials upon project completion.",
+          "order": 4
+        },
+        {
+          "id": 5,
+          "question": "Can Node JS Development be integrated with our existing CRM, ERP, or legacy systems?",
+          "answer": "Yes, we specialize in seamless enterprise API integrations, webhooks, and secure database synchronization with legacy workflows.",
+          "order": 5
+        }
+      ],
+      "faqCount": 5,
+      "benefits": [
+        "Ultra-fast asynchronous I/O and low-latency throughput",
+        "Seamless real-time duplex streaming with WebSockets",
+        "Enterprise microservices ready for Kubernetes deployment",
+        "Unified JavaScript/TypeScript stack across frontend and backend"
+      ],
+      "features": [
+        "RESTful and GraphQL API development",
+        "NestJS modular architecture & TypeScript safety",
+        "Redis caching & BullMQ background job queues",
+        "Microservices orchestration with Docker and AWS"
+      ],
+      "order": 0,
+      "sequence": 0,
+      "isPublished": true,
+      "assignedCategory": "web"
+    },
+    {
+      "id": 25,
+      "slug": "laravel-development-ahm",
+      "title": "Laravel Development",
+      "name": "Laravel Development",
+      "subtitle": "Web",
+      "category": "Web",
+      "shortDescription": "Enterprise web solutions, CRM portals, and scalable backends built with modern Laravel 11, PHP 8, and MySQL.",
+      "fullDescription": "{\"category\":\"Web\",\"name\":\"Laravel Development\",\"banner\":\"https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80\",\"feature\":\"https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80\",\"image1\":\"\",\"image2\":\"\",\"metaTitle\":\"Laravel Development\",\"metaDescription\":\"Enterprise web solutions, CRM portals, and scalable backends built with modern Laravel 11, PHP 8, and MySQL.\",\"metaKeywords\":\"\",\"section1\":\"Aarnik Technology builds secure, maintainable web applications and API backends with Laravel's expressive syntax, Eloquent ORM, and queue workers.\",\"section2\":\"\",\"section3\":\"\",\"section4\":\"\",\"section5\":\"\",\"faqs\":[{\"id\":1,\"question\":\"What modern frameworks and tech stacks are used for Laravel Development?\",\"answer\":\"We implement modern, production-grade frameworks, microservices architectures, and cloud services (AWS, Google Cloud) tailored specifically for Laravel Development.\",\"order\":1},{\"id\":2,\"question\":\"What is the estimated delivery timeframe for a Laravel Development project?\",\"answer\":\"Timelines generally span 4 to 12 weeks depending on feature complexity, with two-week agile sprint demos ensuring complete visibility.\",\"order\":2},{\"id\":3,\"question\":\"Do you offer dedicated post-launch support and SLAs for Laravel Development?\",\"answer\":\"Yes, we provide 24/7 proactive monitoring, security updates, bug fixes, and SLA-guaranteed support packages.\",\"order\":3},{\"id\":4,\"question\":\"Who owns the source code and IP for Laravel Development?\",\"answer\":\"You hold 100% intellectual property rights, repository ownership, design assets, and credentials upon project completion.\",\"order\":4},{\"id\":5,\"question\":\"Can Laravel Development be integrated with our existing CRM, ERP, or legacy systems?\",\"answer\":\"Yes, we specialize in seamless enterprise API integrations, webhooks, and secure database synchronization with legacy workflows.\",\"order\":5}]}",
+      "icon": "Layers",
+      "featuredImage": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80",
+      "banner": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80",
+      "feature": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80",
+      "image1": "",
+      "image2": "",
+      "metaTitle": "Laravel Development",
+      "metaDescription": "Enterprise web solutions, CRM portals, and scalable backends built with modern Laravel 11, PHP 8, and MySQL.",
+      "metaKeywords": "",
+      "section1": "Aarnik Technology builds secure, maintainable web applications and API backends with Laravel's expressive syntax, Eloquent ORM, and queue workers.",
+      "section2": "",
+      "section3": "",
+      "section4": "",
+      "section5": "",
+      "fullDescriptionText": "Aarnik Technology builds secure, maintainable web applications and API backends with Laravel's expressive syntax, Eloquent ORM, and queue workers.",
+      "faqs": [
+        {
+          "id": 1,
+          "question": "What modern frameworks and tech stacks are used for Laravel Development?",
+          "answer": "We implement modern, production-grade frameworks, microservices architectures, and cloud services (AWS, Google Cloud) tailored specifically for Laravel Development.",
+          "order": 1
+        },
+        {
+          "id": 2,
+          "question": "What is the estimated delivery timeframe for a Laravel Development project?",
+          "answer": "Timelines generally span 4 to 12 weeks depending on feature complexity, with two-week agile sprint demos ensuring complete visibility.",
+          "order": 2
+        },
+        {
+          "id": 3,
+          "question": "Do you offer dedicated post-launch support and SLAs for Laravel Development?",
+          "answer": "Yes, we provide 24/7 proactive monitoring, security updates, bug fixes, and SLA-guaranteed support packages.",
+          "order": 3
+        },
+        {
+          "id": 4,
+          "question": "Who owns the source code and IP for Laravel Development?",
+          "answer": "You hold 100% intellectual property rights, repository ownership, design assets, and credentials upon project completion.",
+          "order": 4
+        },
+        {
+          "id": 5,
+          "question": "Can Laravel Development be integrated with our existing CRM, ERP, or legacy systems?",
+          "answer": "Yes, we specialize in seamless enterprise API integrations, webhooks, and secure database synchronization with legacy workflows.",
+          "order": 5
+        }
+      ],
+      "faqCount": 5,
+      "benefits": [
+        "Rapid time-to-market with Laravel ecosystem",
+        "Robust security against SQL injection, XSS, and CSRF",
+        "Effortless database migrations and schema management",
+        "Seamless integration with payment gateways and webhooks"
+      ],
+      "features": [
+        "Laravel Livewire and Inertia.js full-stack systems",
+        "RESTful API architectures with Laravel Sanctum",
+        "Asynchronous queue processing with Horizon",
+        "Multi-tenant SaaS architectures"
+      ],
+      "order": 0,
+      "sequence": 0,
+      "isPublished": true,
+      "assignedCategory": "web"
+    },
+    {
+      "id": 32,
+      "slug": "node-js-development",
+      "title": "Node JS Development",
+      "name": "Node JS Development",
+      "subtitle": "Web",
+      "category": "Web",
+      "shortDescription": "High-performance, event-driven backend architectures, real-time WebSocket applications, and scalable microservices powered by Node.js.",
+      "fullDescription": "Aarnik Technology builds robust, non-blocking enterprise backends and real-time APIs with Node.js and Express/NestJS, ensuring extreme concurrency and rapid response times.",
+      "icon": "Server",
+      "featuredImage": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
+      "banner": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
+      "feature": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
+      "image1": "",
+      "image2": "",
+      "metaTitle": "Node JS Development",
+      "metaDescription": "High-performance, event-driven backend architectures, real-time WebSocket applications, and scalable microservices powered by Node.js.",
+      "metaKeywords": "",
+      "section1": "Aarnik Technology builds robust, non-blocking enterprise backends and real-time APIs with Node.js and Express/NestJS, ensuring extreme concurrency and rapid response times.",
+      "section2": "",
+      "section3": "",
+      "section4": "",
+      "section5": "",
+      "fullDescriptionText": "Aarnik Technology builds robust, non-blocking enterprise backends and real-time APIs with Node.js and Express/NestJS, ensuring extreme concurrency and rapid response times.",
+      "faqs": [
+        {
+          "id": 1,
+          "question": "What modern frameworks and tech stacks are used for Node JS Development?",
+          "answer": "We implement modern, production-grade frameworks, microservices architectures, and cloud services (AWS, Google Cloud) tailored specifically for Node JS Development.",
+          "order": 1
+        },
+        {
+          "id": 2,
+          "question": "What is the estimated delivery timeframe for a Node JS Development project?",
+          "answer": "Timelines generally span 4 to 12 weeks depending on feature complexity, with two-week agile sprint demos ensuring complete visibility.",
+          "order": 2
+        },
+        {
+          "id": 3,
+          "question": "Do you offer dedicated post-launch support and SLAs for Node JS Development?",
+          "answer": "Yes, we provide 24/7 proactive monitoring, security updates, bug fixes, and SLA-guaranteed support packages.",
+          "order": 3
+        },
+        {
+          "id": 4,
+          "question": "Who owns the source code and IP for Node JS Development?",
+          "answer": "You hold 100% intellectual property rights, repository ownership, design assets, and credentials upon project completion.",
+          "order": 4
+        },
+        {
+          "id": 5,
+          "question": "Can Node JS Development be integrated with our existing CRM, ERP, or legacy systems?",
+          "answer": "Yes, we specialize in seamless enterprise API integrations, webhooks, and secure database synchronization with legacy workflows.",
+          "order": 5
+        }
+      ],
+      "faqCount": 5,
+      "benefits": [
+        "Ultra-fast asynchronous I/O and low-latency throughput",
+        "Seamless real-time duplex streaming with WebSockets",
+        "Enterprise microservices ready for Kubernetes deployment",
+        "Unified JavaScript/TypeScript stack across frontend and backend"
+      ],
+      "features": [
+        "RESTful and GraphQL API development",
+        "NestJS modular architecture & TypeScript safety",
+        "Redis caching & BullMQ background job queues",
+        "Microservices orchestration with Docker and AWS"
+      ],
+      "order": 0,
+      "sequence": 0,
+      "isPublished": true,
+      "assignedCategory": "web"
+    },
+    {
+      "id": 33,
+      "slug": "react-js-development",
+      "title": "React JS Development",
+      "name": "React JS Development",
+      "subtitle": "Web",
+      "category": "Web",
+      "shortDescription": "Interactive, component-driven user interfaces and web applications built with modern React 19, Next.js, and Tailwind CSS.",
+      "fullDescription": "We engineer pixel-perfect, highly responsive user experiences with modern React patterns, Server Components, and optimized rendering pipelines.",
+      "icon": "Monitor",
+      "featuredImage": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=1200&q=80",
+      "banner": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=1200&q=80",
+      "feature": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=1200&q=80",
+      "image1": "",
+      "image2": "",
+      "metaTitle": "React JS Development",
+      "metaDescription": "Interactive, component-driven user interfaces and web applications built with modern React 19, Next.js, and Tailwind CSS.",
+      "metaKeywords": "",
+      "section1": "We engineer pixel-perfect, highly responsive user experiences with modern React patterns, Server Components, and optimized rendering pipelines.",
+      "section2": "",
+      "section3": "",
+      "section4": "",
+      "section5": "",
+      "fullDescriptionText": "We engineer pixel-perfect, highly responsive user experiences with modern React patterns, Server Components, and optimized rendering pipelines.",
+      "faqs": [
+        {
+          "id": 1,
+          "question": "What modern frameworks and tech stacks are used for React JS Development?",
+          "answer": "We implement modern, production-grade frameworks, microservices architectures, and cloud services (AWS, Google Cloud) tailored specifically for React JS Development.",
+          "order": 1
+        },
+        {
+          "id": 2,
+          "question": "What is the estimated delivery timeframe for a React JS Development project?",
+          "answer": "Timelines generally span 4 to 12 weeks depending on feature complexity, with two-week agile sprint demos ensuring complete visibility.",
+          "order": 2
+        },
+        {
+          "id": 3,
+          "question": "Do you offer dedicated post-launch support and SLAs for React JS Development?",
+          "answer": "Yes, we provide 24/7 proactive monitoring, security updates, bug fixes, and SLA-guaranteed support packages.",
+          "order": 3
+        },
+        {
+          "id": 4,
+          "question": "Who owns the source code and IP for React JS Development?",
+          "answer": "You hold 100% intellectual property rights, repository ownership, design assets, and credentials upon project completion.",
+          "order": 4
+        },
+        {
+          "id": 5,
+          "question": "Can React JS Development be integrated with our existing CRM, ERP, or legacy systems?",
+          "answer": "Yes, we specialize in seamless enterprise API integrations, webhooks, and secure database synchronization with legacy workflows.",
+          "order": 5
+        }
+      ],
+      "faqCount": 5,
+      "benefits": [
+        "Blazing speed with Virtual DOM & concurrent rendering",
+        "Reusable atomic component libraries",
+        "Seamless integration with REST and GraphQL APIs",
+        "SEO-friendly server-side rendering with Next.js"
+      ],
+      "features": [
+        "Custom React design systems and component suites",
+        "Zustand / Redux Toolkit state architectures",
+        "Interactive data visualizations and analytics charts",
+        "Full mobile responsiveness and touch gestures"
+      ],
+      "order": 0,
+      "sequence": 0,
+      "isPublished": true,
+      "assignedCategory": "web"
+    },
+    {
+      "id": 34,
+      "slug": "laravel-development",
+      "title": "Laravel Development",
+      "name": "Laravel Development",
+      "subtitle": "Web",
+      "category": "Web",
+      "shortDescription": "Enterprise web solutions, CRM portals, and scalable backends built with modern Laravel 11, PHP 8, and MySQL.",
+      "fullDescription": "Aarnik Technology builds secure, maintainable web applications and API backends with Laravel's expressive syntax, Eloquent ORM, and queue workers.",
+      "icon": "Layers",
+      "featuredImage": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80",
+      "banner": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80",
+      "feature": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80",
+      "image1": "",
+      "image2": "",
+      "metaTitle": "Laravel Development",
+      "metaDescription": "Enterprise web solutions, CRM portals, and scalable backends built with modern Laravel 11, PHP 8, and MySQL.",
+      "metaKeywords": "",
+      "section1": "Aarnik Technology builds secure, maintainable web applications and API backends with Laravel's expressive syntax, Eloquent ORM, and queue workers.",
+      "section2": "",
+      "section3": "",
+      "section4": "",
+      "section5": "",
+      "fullDescriptionText": "Aarnik Technology builds secure, maintainable web applications and API backends with Laravel's expressive syntax, Eloquent ORM, and queue workers.",
+      "faqs": [
+        {
+          "id": 1,
+          "question": "What modern frameworks and tech stacks are used for Laravel Development?",
+          "answer": "We implement modern, production-grade frameworks, microservices architectures, and cloud services (AWS, Google Cloud) tailored specifically for Laravel Development.",
+          "order": 1
+        },
+        {
+          "id": 2,
+          "question": "What is the estimated delivery timeframe for a Laravel Development project?",
+          "answer": "Timelines generally span 4 to 12 weeks depending on feature complexity, with two-week agile sprint demos ensuring complete visibility.",
+          "order": 2
+        },
+        {
+          "id": 3,
+          "question": "Do you offer dedicated post-launch support and SLAs for Laravel Development?",
+          "answer": "Yes, we provide 24/7 proactive monitoring, security updates, bug fixes, and SLA-guaranteed support packages.",
+          "order": 3
+        },
+        {
+          "id": 4,
+          "question": "Who owns the source code and IP for Laravel Development?",
+          "answer": "You hold 100% intellectual property rights, repository ownership, design assets, and credentials upon project completion.",
+          "order": 4
+        },
+        {
+          "id": 5,
+          "question": "Can Laravel Development be integrated with our existing CRM, ERP, or legacy systems?",
+          "answer": "Yes, we specialize in seamless enterprise API integrations, webhooks, and secure database synchronization with legacy workflows.",
+          "order": 5
+        }
+      ],
+      "faqCount": 5,
+      "benefits": [
+        "Rapid time-to-market with Laravel ecosystem",
+        "Robust security against SQL injection, XSS, and CSRF",
+        "Effortless database migrations and schema management",
+        "Seamless integration with payment gateways and webhooks"
+      ],
+      "features": [
+        "Laravel Livewire and Inertia.js full-stack systems",
+        "RESTful API architectures with Laravel Sanctum",
+        "Asynchronous queue processing with Horizon",
+        "Multi-tenant SaaS architectures"
+      ],
+      "order": 0,
+      "sequence": 0,
+      "isPublished": true,
+      "assignedCategory": "web"
+    },
+    {
+      "id": 35,
+      "slug": "ios-app-development",
+      "title": "iOS App Development",
+      "name": "iOS App Development",
+      "subtitle": "Mobile",
+      "category": "Mobile",
+      "shortDescription": "Premium native iOS applications crafted for iPhone and iPad using Swift, SwiftUI, and Apple Human Interface Guidelines.",
+      "fullDescription": "Create extraordinary native Apple experiences with clean SwiftUI code, Combine reactive pipelines, CoreData persistence, and Apple Pay integrations.",
+      "icon": "Smartphone",
+      "featuredImage": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80",
+      "banner": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80",
+      "feature": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80",
+      "image1": "",
+      "image2": "",
+      "metaTitle": "iOS App Development",
+      "metaDescription": "Premium native iOS applications crafted for iPhone and iPad using Swift, SwiftUI, and Apple Human Interface Guidelines.",
+      "metaKeywords": "",
+      "section1": "Create extraordinary native Apple experiences with clean SwiftUI code, Combine reactive pipelines, CoreData persistence, and Apple Pay integrations.",
+      "section2": "",
+      "section3": "",
+      "section4": "",
+      "section5": "",
+      "fullDescriptionText": "Create extraordinary native Apple experiences with clean SwiftUI code, Combine reactive pipelines, CoreData persistence, and Apple Pay integrations.",
+      "faqs": [
+        {
+          "id": 1,
+          "question": "What modern frameworks and tech stacks are used for iOS App Development?",
+          "answer": "We implement modern, production-grade frameworks, microservices architectures, and cloud services (AWS, Google Cloud) tailored specifically for iOS App Development.",
+          "order": 1
+        },
+        {
+          "id": 2,
+          "question": "What is the estimated delivery timeframe for a iOS App Development project?",
+          "answer": "Timelines generally span 4 to 12 weeks depending on feature complexity, with two-week agile sprint demos ensuring complete visibility.",
+          "order": 2
+        },
+        {
+          "id": 3,
+          "question": "Do you offer dedicated post-launch support and SLAs for iOS App Development?",
+          "answer": "Yes, we provide 24/7 proactive monitoring, security updates, bug fixes, and SLA-guaranteed support packages.",
+          "order": 3
+        },
+        {
+          "id": 4,
+          "question": "Who owns the source code and IP for iOS App Development?",
+          "answer": "You hold 100% intellectual property rights, repository ownership, design assets, and credentials upon project completion.",
+          "order": 4
+        },
+        {
+          "id": 5,
+          "question": "Can iOS App Development be integrated with our existing CRM, ERP, or legacy systems?",
+          "answer": "Yes, we specialize in seamless enterprise API integrations, webhooks, and secure database synchronization with legacy workflows.",
+          "order": 5
+        }
+      ],
+      "faqCount": 5,
+      "benefits": [
+        "Uncompromising fluid performance and Apple HIG compliance",
+        "Strict biometric security via FaceID and TouchID",
+        "Seamless integration with iOS ecosystem (WidgetKit, Push)",
+        "Accelerated App Store review and approval"
+      ],
+      "features": [
+        "Swift 5.10 & SwiftUI declarative interface development",
+        "Combine reactive programming & Swift Concurrency",
+        "In-App Purchases with StoreKit 2",
+        "CoreData & CloudKit synchronized storage"
+      ],
+      "order": 0,
+      "sequence": 0,
+      "isPublished": true,
+      "assignedCategory": "mobile"
+    },
+    {
+      "id": 1,
+      "slug": "website-development",
+      "title": "Website Development",
+      "name": "Website Development",
+      "subtitle": "High-Performance, Responsive & Scalable Web Solutions",
+      "category": "High-Performance, Responsive & Scalable Web Solutions",
+      "shortDescription": "Custom responsive websites built with modern frameworks to deliver lightning-fast loading speeds, superior SEO performance, and engaging user journeys.",
+      "fullDescription": "At Aarnik Technology, we craft custom corporate websites, interactive landing pages, and enterprise web portals designed to captivate your audience and convert visitors into loyal clients. Leveraging Next.js, React, and Tailwind CSS, we deliver pixel-perfect responsiveness.",
+      "icon": "Globe",
+      "featuredImage": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+      "banner": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+      "feature": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+      "image1": "",
+      "image2": "",
+      "metaTitle": "Website Development",
+      "metaDescription": "Custom responsive websites built with modern frameworks to deliver lightning-fast loading speeds, superior SEO performance, and engaging user journeys.",
+      "metaKeywords": "",
+      "section1": "At Aarnik Technology, we craft custom corporate websites, interactive landing pages, and enterprise web portals designed to captivate your audience and convert visitors into loyal clients. Leveraging Next.js, React, and Tailwind CSS, we deliver pixel-perfect responsiveness.",
+      "section2": "",
+      "section3": "",
+      "section4": "",
+      "section5": "",
+      "fullDescriptionText": "At Aarnik Technology, we craft custom corporate websites, interactive landing pages, and enterprise web portals designed to captivate your audience and convert visitors into loyal clients. Leveraging Next.js, React, and Tailwind CSS, we deliver pixel-perfect responsiveness.",
+      "faqs": [
+        {
+          "id": 1,
+          "question": "What modern frameworks and tech stacks are used for Website Development?",
+          "answer": "We implement modern, production-grade frameworks, microservices architectures, and cloud services (AWS, Google Cloud) tailored specifically for Website Development.",
+          "order": 1
+        },
+        {
+          "id": 2,
+          "question": "What is the estimated delivery timeframe for a Website Development project?",
+          "answer": "Timelines generally span 4 to 12 weeks depending on feature complexity, with two-week agile sprint demos ensuring complete visibility.",
+          "order": 2
+        },
+        {
+          "id": 3,
+          "question": "Do you offer dedicated post-launch support and SLAs for Website Development?",
+          "answer": "Yes, we provide 24/7 proactive monitoring, security updates, bug fixes, and SLA-guaranteed support packages.",
+          "order": 3
+        },
+        {
+          "id": 4,
+          "question": "Who owns the source code and IP for Website Development?",
+          "answer": "You hold 100% intellectual property rights, repository ownership, design assets, and credentials upon project completion.",
+          "order": 4
+        },
+        {
+          "id": 5,
+          "question": "Can Website Development be integrated with our existing CRM, ERP, or legacy systems?",
+          "answer": "Yes, we specialize in seamless enterprise API integrations, webhooks, and secure database synchronization with legacy workflows.",
+          "order": 5
+        }
+      ],
+      "faqCount": 5,
+      "benefits": [],
+      "features": [],
+      "order": 1,
+      "sequence": 1,
+      "isPublished": true,
+      "assignedCategory": "web"
+    },
+    {
+      "id": 2,
+      "slug": "mobile-app-development",
+      "title": "Mobile App Development",
+      "name": "Mobile App Development",
+      "subtitle": "Native & Cross-Platform iOS and Android Applications",
+      "category": "Native & Cross-Platform iOS and Android Applications",
+      "shortDescription": "Intuitive, high-performance mobile apps built with Flutter, React Native, iOS (Swift), and Android (Kotlin) that users love.",
+      "fullDescription": "From early-stage MVPs to mission-critical enterprise mobile solutions, Aarnik Technology develops feature-rich iOS and Android applications.",
+      "icon": "Smartphone",
+      "featuredImage": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80",
+      "banner": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80",
+      "feature": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80",
+      "image1": "",
+      "image2": "",
+      "metaTitle": "Mobile App Development",
+      "metaDescription": "Intuitive, high-performance mobile apps built with Flutter, React Native, iOS (Swift), and Android (Kotlin) that users love.",
+      "metaKeywords": "",
+      "section1": "From early-stage MVPs to mission-critical enterprise mobile solutions, Aarnik Technology develops feature-rich iOS and Android applications.",
+      "section2": "",
+      "section3": "",
+      "section4": "",
+      "section5": "",
+      "fullDescriptionText": "From early-stage MVPs to mission-critical enterprise mobile solutions, Aarnik Technology develops feature-rich iOS and Android applications.",
+      "faqs": [
+        {
+          "id": 1,
+          "question": "What modern frameworks and tech stacks are used for Mobile App Development?",
+          "answer": "We implement modern, production-grade frameworks, microservices architectures, and cloud services (AWS, Google Cloud) tailored specifically for Mobile App Development.",
+          "order": 1
+        },
+        {
+          "id": 2,
+          "question": "What is the estimated delivery timeframe for a Mobile App Development project?",
+          "answer": "Timelines generally span 4 to 12 weeks depending on feature complexity, with two-week agile sprint demos ensuring complete visibility.",
+          "order": 2
+        },
+        {
+          "id": 3,
+          "question": "Do you offer dedicated post-launch support and SLAs for Mobile App Development?",
+          "answer": "Yes, we provide 24/7 proactive monitoring, security updates, bug fixes, and SLA-guaranteed support packages.",
+          "order": 3
+        },
+        {
+          "id": 4,
+          "question": "Who owns the source code and IP for Mobile App Development?",
+          "answer": "You hold 100% intellectual property rights, repository ownership, design assets, and credentials upon project completion.",
+          "order": 4
+        },
+        {
+          "id": 5,
+          "question": "Can Mobile App Development be integrated with our existing CRM, ERP, or legacy systems?",
+          "answer": "Yes, we specialize in seamless enterprise API integrations, webhooks, and secure database synchronization with legacy workflows.",
+          "order": 5
+        }
+      ],
+      "faqCount": 5,
+      "benefits": [],
+      "features": [],
+      "order": 2,
+      "sequence": 2,
+      "isPublished": true,
+      "assignedCategory": "mobile"
+    },
+    {
+      "id": 3,
+      "slug": "custom-software-development",
+      "title": "Custom Software Development",
+      "name": "Custom Software Development",
+      "subtitle": "Tailored Enterprise Systems Engineered for Your Exact Needs",
+      "category": "Tailored Enterprise Systems Engineered for Your Exact Needs",
+      "shortDescription": "Bespoke software systems, ERPs, CRMs, and automation workflows engineered to streamline operational bottlenecks and fuel company growth.",
+      "fullDescription": "Off-the-shelf software rarely fits intricate business workflows. Aarnik Technology engineers tailor-made software architectures from scratch.",
+      "icon": "Layers",
+      "featuredImage": "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=80",
+      "banner": "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=80",
+      "feature": "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=80",
+      "image1": "",
+      "image2": "",
+      "metaTitle": "Custom Software Development",
+      "metaDescription": "Bespoke software systems, ERPs, CRMs, and automation workflows engineered to streamline operational bottlenecks and fuel company growth.",
+      "metaKeywords": "",
+      "section1": "Off-the-shelf software rarely fits intricate business workflows. Aarnik Technology engineers tailor-made software architectures from scratch.",
+      "section2": "",
+      "section3": "",
+      "section4": "",
+      "section5": "",
+      "fullDescriptionText": "Off-the-shelf software rarely fits intricate business workflows. Aarnik Technology engineers tailor-made software architectures from scratch.",
+      "faqs": [
+        {
+          "id": 1,
+          "question": "What modern frameworks and tech stacks are used for Custom Software Development?",
+          "answer": "We implement modern, production-grade frameworks, microservices architectures, and cloud services (AWS, Google Cloud) tailored specifically for Custom Software Development.",
+          "order": 1
+        },
+        {
+          "id": 2,
+          "question": "What is the estimated delivery timeframe for a Custom Software Development project?",
+          "answer": "Timelines generally span 4 to 12 weeks depending on feature complexity, with two-week agile sprint demos ensuring complete visibility.",
+          "order": 2
+        },
+        {
+          "id": 3,
+          "question": "Do you offer dedicated post-launch support and SLAs for Custom Software Development?",
+          "answer": "Yes, we provide 24/7 proactive monitoring, security updates, bug fixes, and SLA-guaranteed support packages.",
+          "order": 3
+        },
+        {
+          "id": 4,
+          "question": "Who owns the source code and IP for Custom Software Development?",
+          "answer": "You hold 100% intellectual property rights, repository ownership, design assets, and credentials upon project completion.",
+          "order": 4
+        },
+        {
+          "id": 5,
+          "question": "Can Custom Software Development be integrated with our existing CRM, ERP, or legacy systems?",
+          "answer": "Yes, we specialize in seamless enterprise API integrations, webhooks, and secure database synchronization with legacy workflows.",
+          "order": 5
+        }
+      ],
+      "faqCount": 5,
+      "benefits": [],
+      "features": [],
+      "order": 3,
+      "sequence": 3,
+      "isPublished": true,
+      "assignedCategory": "web"
+    },
+    {
+      "id": 4,
+      "slug": "ui-ux-design",
+      "title": "UI/UX Design",
+      "name": "UI/UX Design",
+      "subtitle": "Human-Centered Product Design & Interactive Prototyping",
+      "category": "Human-Centered Product Design & Interactive Prototyping",
+      "shortDescription": "Research-backed user interfaces and delightful digital experiences that drive engagement, user retention, and conversion rates.",
+      "fullDescription": "Great software begins with empathetic user understanding. Our UI/UX design team combines deep qualitative user research, wireframing, and Figma prototyping.",
+      "icon": "Palette",
+      "featuredImage": "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=1200&q=80",
+      "banner": "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=1200&q=80",
+      "feature": "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=1200&q=80",
+      "image1": "",
+      "image2": "",
+      "metaTitle": "UI/UX Design",
+      "metaDescription": "Research-backed user interfaces and delightful digital experiences that drive engagement, user retention, and conversion rates.",
+      "metaKeywords": "",
+      "section1": "Great software begins with empathetic user understanding. Our UI/UX design team combines deep qualitative user research, wireframing, and Figma prototyping.",
+      "section2": "",
+      "section3": "",
+      "section4": "",
+      "section5": "",
+      "fullDescriptionText": "Great software begins with empathetic user understanding. Our UI/UX design team combines deep qualitative user research, wireframing, and Figma prototyping.",
+      "faqs": [
+        {
+          "id": 1,
+          "question": "What modern frameworks and tech stacks are used for UI/UX Design?",
+          "answer": "We implement modern, production-grade frameworks, microservices architectures, and cloud services (AWS, Google Cloud) tailored specifically for UI/UX Design.",
+          "order": 1
+        },
+        {
+          "id": 2,
+          "question": "What is the estimated delivery timeframe for a UI/UX Design project?",
+          "answer": "Timelines generally span 4 to 12 weeks depending on feature complexity, with two-week agile sprint demos ensuring complete visibility.",
+          "order": 2
+        },
+        {
+          "id": 3,
+          "question": "Do you offer dedicated post-launch support and SLAs for UI/UX Design?",
+          "answer": "Yes, we provide 24/7 proactive monitoring, security updates, bug fixes, and SLA-guaranteed support packages.",
+          "order": 3
+        },
+        {
+          "id": 4,
+          "question": "Who owns the source code and IP for UI/UX Design?",
+          "answer": "You hold 100% intellectual property rights, repository ownership, design assets, and credentials upon project completion.",
+          "order": 4
+        },
+        {
+          "id": 5,
+          "question": "Can UI/UX Design be integrated with our existing CRM, ERP, or legacy systems?",
+          "answer": "Yes, we specialize in seamless enterprise API integrations, webhooks, and secure database synchronization with legacy workflows.",
+          "order": 5
+        }
+      ],
+      "faqCount": 5,
+      "benefits": [],
+      "features": [],
+      "order": 4,
+      "sequence": 4,
+      "isPublished": true,
+      "assignedCategory": "web"
+    }
+  ],
+  "redirects": [
+    {
+      "entityId": 14,
+      "oldSlug": "flutter-a",
+      "newSlug": "flutter-ah"
+    },
+    {
+      "entityId": 14,
+      "oldSlug": "flutter-app-development",
+      "newSlug": "flutter-ah"
+    },
+    {
+      "entityId": 14,
+      "oldSlug": "flutter-app-development-1111",
+      "newSlug": "flutter-ah"
+    },
+    {
+      "entityId": 14,
+      "oldSlug": "flutter-app-development-ah",
+      "newSlug": "flutter-ah"
+    },
+    {
+      "entityId": 21,
+      "oldSlug": "ios-app-development",
+      "newSlug": "ios-app-afh"
+    },
+    {
+      "entityId": 24,
+      "oldSlug": "node-js-development",
+      "newSlug": "node-js-development-ahm"
+    },
+    {
+      "entityId": 20,
+      "oldSlug": "python-development",
+      "newSlug": "python-development-ahmedabad"
+    },
+    {
+      "entityId": 20,
+      "oldSlug": "python-development-ah",
+      "newSlug": "python-development-ahmedabad"
+    },
+    {
+      "entityId": 13,
+      "oldSlug": "react-js-development",
+      "newSlug": "react-js-ahm"
+    }
+  ]
+}
