@@ -764,6 +764,24 @@ async function fetchServiceRedirectsFromDb(): Promise<ServiceRedirectSnapshot[] 
   }
 }
 
+const DB_OFFLINE_COOLDOWN_MS = 5000;
+const globalDbHealth = globalThis as unknown as {
+  __servicesDbOfflineUntil?: number;
+};
+
+function canAttemptServicesDb(): boolean {
+  const until = globalDbHealth.__servicesDbOfflineUntil || 0;
+  return Date.now() >= until;
+}
+
+function markServicesDbOnline(): void {
+  globalDbHealth.__servicesDbOfflineUntil = 0;
+}
+
+function markServicesDbOffline(): void {
+  globalDbHealth.__servicesDbOfflineUntil = Date.now() + DB_OFFLINE_COOLDOWN_MS;
+}
+
 export async function syncServiceSnapshotFromDb(prefetchedRawRecords?: any[]): Promise<ServiceData[]> {
   let rawRecords = prefetchedRawRecords;
 
@@ -829,33 +847,44 @@ export async function isServicesDatabaseAvailable(): Promise<boolean> {
 export async function getServices(): Promise<ServiceData[]> {
   let rawRecords: any[] | null = null;
 
-  if (prisma) {
-    const db = prisma;
-    try {
-      const records = await executePrismaWithRetry(() =>
-        db.service.findMany({
-          orderBy: [{ order: 'asc' }, { id: 'asc' }],
-        })
-      );
-      if (Array.isArray(records)) {
-        rawRecords = records;
-      }
-    } catch (err: any) {
-      console.warn('[Services] Prisma getServices fallback:', err?.message || err);
-    }
-  }
-
-  if (!rawRecords) {
-    const p = getDbPool();
-    if (p) {
+  if (canAttemptServicesDb()) {
+    let sawConnErr = false;
+    if (prisma) {
+      const db = prisma;
       try {
-        const [rows]: any = await p.query('SELECT * FROM services ORDER BY `order` ASC, id ASC');
-        if (Array.isArray(rows)) {
-          rawRecords = rows;
+        const records = await executePrismaWithRetry(() =>
+          db.service.findMany({
+            orderBy: [{ order: 'asc' }, { id: 'asc' }],
+          })
+        );
+        if (Array.isArray(records)) {
+          rawRecords = records;
+          markServicesDbOnline();
         }
       } catch (err: any) {
-        console.warn('[Services] Pool getServices fallback:', err?.message || err);
+        if (isDatabaseUnavailableError(err)) sawConnErr = true;
+        console.warn('[Services] Prisma getServices fallback:', err?.message || err);
       }
+    }
+
+    if (!rawRecords) {
+      const p = getDbPool();
+      if (p) {
+        try {
+          const [rows]: any = await p.query('SELECT * FROM services ORDER BY `order` ASC, id ASC');
+          if (Array.isArray(rows)) {
+            rawRecords = rows;
+            markServicesDbOnline();
+          }
+        } catch (err: any) {
+          if (isDatabaseUnavailableError(err)) sawConnErr = true;
+          console.warn('[Services] Pool getServices fallback:', err?.message || err);
+        }
+      }
+    }
+
+    if (!rawRecords && sawConnErr) {
+      markServicesDbOffline();
     }
   }
 
@@ -955,33 +984,44 @@ export async function getServicesPaginated(filters: {
 export async function getAllServicesAdmin(): Promise<ServiceData[]> {
   let rawRecords: any[] | null = null;
 
-  if (prisma) {
-    const db = prisma;
-    try {
-      const records = await executePrismaWithRetry(() =>
-        db.service.findMany({
-          orderBy: [{ order: 'asc' }, { id: 'asc' }],
-        })
-      );
-      if (Array.isArray(records)) {
-        rawRecords = records;
-      }
-    } catch (e: any) {
-      console.warn('[Services] Prisma getAllServicesAdmin fallback:', e?.message || e);
-    }
-  }
-
-  if (!rawRecords) {
-    const p = getDbPool();
-    if (p) {
+  if (canAttemptServicesDb()) {
+    let sawConnErr = false;
+    if (prisma) {
+      const db = prisma;
       try {
-        const [rows]: any = await p.query('SELECT * FROM services ORDER BY `order` ASC, id ASC');
-        if (Array.isArray(rows)) {
-          rawRecords = rows;
+        const records = await executePrismaWithRetry(() =>
+          db.service.findMany({
+            orderBy: [{ order: 'asc' }, { id: 'asc' }],
+          })
+        );
+        if (Array.isArray(records)) {
+          rawRecords = records;
+          markServicesDbOnline();
         }
-      } catch (err: any) {
-        console.warn('[Services] Pool getAllServicesAdmin fallback:', err?.message || err);
+      } catch (e: any) {
+        if (isDatabaseUnavailableError(e)) sawConnErr = true;
+        console.warn('[Services] Prisma getAllServicesAdmin fallback:', e?.message || e);
       }
+    }
+
+    if (!rawRecords) {
+      const p = getDbPool();
+      if (p) {
+        try {
+          const [rows]: any = await p.query('SELECT * FROM services ORDER BY `order` ASC, id ASC');
+          if (Array.isArray(rows)) {
+            rawRecords = rows;
+            markServicesDbOnline();
+          }
+        } catch (err: any) {
+          if (isDatabaseUnavailableError(err)) sawConnErr = true;
+          console.warn('[Services] Pool getAllServicesAdmin fallback:', err?.message || err);
+        }
+      }
+    }
+
+    if (!rawRecords && sawConnErr) {
+      markServicesDbOffline();
     }
   }
 
@@ -1021,43 +1061,62 @@ export async function getServiceBySlug(slug: string): Promise<ServiceData | null
   const aliasTarget = SERVICE_SLUG_ALIASES[normalizedSlug];
   let dbQueriedSuccessfully = false;
 
-  if (prisma) {
-    const db = prisma;
-    try {
-      const r = await executePrismaWithRetry(() =>
-        db.service.findUnique({ where: { slug: normalizedSlug } })
-      );
-      if (r) return formatServiceRecord(r);
-      if (aliasTarget) {
-        const aliasRecord = await executePrismaWithRetry(() =>
-          db.service.findUnique({ where: { slug: aliasTarget } })
-        );
-        if (aliasRecord) return formatServiceRecord(aliasRecord);
-      }
-      dbQueriedSuccessfully = true;
-    } catch (err: any) {
-      console.warn('[Services] Prisma getServiceBySlug fallback:', err?.message || err);
-    }
-  }
-
-  if (!dbQueriedSuccessfully) {
-    const p = getDbPool();
-    if (p) {
+  if (canAttemptServicesDb()) {
+    let sawConnErr = false;
+    if (prisma) {
+      const db = prisma;
       try {
-        const [rows]: any = await p.query('SELECT * FROM services WHERE slug = ? LIMIT 1', [normalizedSlug]);
-        if (rows && rows.length > 0) {
-          return formatServiceRecord(rows[0]);
+        const r = await executePrismaWithRetry(() =>
+          db.service.findUnique({ where: { slug: normalizedSlug } })
+        );
+        if (r) {
+          markServicesDbOnline();
+          return formatServiceRecord(r);
         }
         if (aliasTarget) {
-          const [aliasRows]: any = await p.query('SELECT * FROM services WHERE slug = ? LIMIT 1', [aliasTarget]);
-          if (aliasRows && aliasRows.length > 0) {
-            return formatServiceRecord(aliasRows[0]);
+          const aliasRecord = await executePrismaWithRetry(() =>
+            db.service.findUnique({ where: { slug: aliasTarget } })
+          );
+          if (aliasRecord) {
+            markServicesDbOnline();
+            return formatServiceRecord(aliasRecord);
           }
         }
+        markServicesDbOnline();
         dbQueriedSuccessfully = true;
       } catch (err: any) {
-        console.warn('[Services] Pool getServiceBySlug fallback:', err?.message || err);
+        if (isDatabaseUnavailableError(err)) sawConnErr = true;
+        console.warn('[Services] Prisma getServiceBySlug fallback:', err?.message || err);
       }
+    }
+
+    if (!dbQueriedSuccessfully) {
+      const p = getDbPool();
+      if (p) {
+        try {
+          const [rows]: any = await p.query('SELECT * FROM services WHERE slug = ? LIMIT 1', [normalizedSlug]);
+          if (rows && rows.length > 0) {
+            markServicesDbOnline();
+            return formatServiceRecord(rows[0]);
+          }
+          if (aliasTarget) {
+            const [aliasRows]: any = await p.query('SELECT * FROM services WHERE slug = ? LIMIT 1', [aliasTarget]);
+            if (aliasRows && aliasRows.length > 0) {
+              markServicesDbOnline();
+              return formatServiceRecord(aliasRows[0]);
+            }
+          }
+          markServicesDbOnline();
+          dbQueriedSuccessfully = true;
+        } catch (err: any) {
+          if (isDatabaseUnavailableError(err)) sawConnErr = true;
+          console.warn('[Services] Pool getServiceBySlug fallback:', err?.message || err);
+        }
+      }
+    }
+
+    if (!dbQueriedSuccessfully && sawConnErr) {
+      markServicesDbOffline();
     }
   }
 
@@ -1082,31 +1141,42 @@ export async function getServiceById(
 
   let dbQueriedSuccessfully = false;
 
-  if (prisma) {
-    const db = prisma;
-    try {
-      const r = await executePrismaWithRetry(() =>
-        db.service.findUnique({ where: { id: numId } })
-      );
-      if (r) return formatServiceRecord(r);
-      dbQueriedSuccessfully = true;
-    } catch (err: any) {
-      console.warn('[Services] Prisma getServiceById fallback:', err?.message || err);
-    }
-  }
-
-  if (!dbQueriedSuccessfully) {
-    const p = getDbPool();
-    if (p) {
+  if (canAttemptServicesDb() || options.requireDb) {
+    let sawConnErr = false;
+    if (prisma) {
+      const db = prisma;
       try {
-        const [rows]: any = await p.query('SELECT * FROM services WHERE id = ? LIMIT 1', [numId]);
-        if (rows && rows.length > 0) {
-          return formatServiceRecord(rows[0]);
-        }
+        const r = await executePrismaWithRetry(() =>
+          db.service.findUnique({ where: { id: numId } })
+        );
+        markServicesDbOnline();
+        if (r) return formatServiceRecord(r);
         dbQueriedSuccessfully = true;
       } catch (err: any) {
-        console.warn('[Services] Pool getServiceById fallback:', err?.message || err);
+        if (isDatabaseUnavailableError(err)) sawConnErr = true;
+        console.warn('[Services] Prisma getServiceById fallback:', err?.message || err);
       }
+    }
+
+    if (!dbQueriedSuccessfully) {
+      const p = getDbPool();
+      if (p) {
+        try {
+          const [rows]: any = await p.query('SELECT * FROM services WHERE id = ? LIMIT 1', [numId]);
+          markServicesDbOnline();
+          if (rows && rows.length > 0) {
+            return formatServiceRecord(rows[0]);
+          }
+          dbQueriedSuccessfully = true;
+        } catch (err: any) {
+          if (isDatabaseUnavailableError(err)) sawConnErr = true;
+          console.warn('[Services] Pool getServiceById fallback:', err?.message || err);
+        }
+      }
+    }
+
+    if (!dbQueriedSuccessfully && sawConnErr) {
+      markServicesDbOffline();
     }
   }
 
@@ -1131,46 +1201,52 @@ export async function createService(data: any): Promise<ServiceData> {
   }
   const normalizedSlug = slugValidation.slug;
 
-  const dbOnline = await isServicesDatabaseAvailable();
-  if (!dbOnline) {
-    throw new DatabaseUnavailableError(
-      'Database connection unavailable. Service cannot be created while MySQL server is offline.'
-    );
-  }
-
-  // Duplicate prevention against live MySQL database
+  // Duplicate prevention across live MySQL (when available), persistent snapshot, and redirect history
   let slugCheckedInDb = false;
-  if (prisma) {
-    const db = prisma;
-    try {
-      const existing = await executePrismaWithRetry(() =>
-        db.service.findUnique({ where: { slug: normalizedSlug } })
-      );
-      slugCheckedInDb = true;
-      if (existing) {
-        throw new Error('A service with this SEO URL already exists.');
+  if (canAttemptServicesDb()) {
+    let sawConnErr = false;
+    if (prisma) {
+      const db = prisma;
+      try {
+        const existing = await executePrismaWithRetry(() =>
+          db.service.findUnique({ where: { slug: normalizedSlug } })
+        );
+        markServicesDbOnline();
+        slugCheckedInDb = true;
+        if (existing) {
+          throw new Error('A service with this SEO URL already exists.');
+        }
+      } catch (err: any) {
+        if (!isDatabaseUnavailableError(err)) throw err;
+        sawConnErr = true;
       }
-    } catch (err: any) {
-      if (!isDatabaseUnavailableError(err)) throw err;
+    }
+
+    if (!slugCheckedInDb) {
+      const pCheck = getDbPool();
+      if (pCheck) {
+        try {
+          const [rows]: any = await pCheck.query('SELECT id FROM services WHERE slug = ? LIMIT 1', [normalizedSlug]);
+          markServicesDbOnline();
+          slugCheckedInDb = true;
+          if (rows && rows.length > 0) {
+            throw new Error('A service with this SEO URL already exists.');
+          }
+        } catch (err: any) {
+          if (!isDatabaseUnavailableError(err)) throw err;
+          sawConnErr = true;
+        }
+      }
+    }
+
+    if (!slugCheckedInDb && sawConnErr) {
+      markServicesDbOffline();
     }
   }
 
-  if (!slugCheckedInDb) {
-    const pCheck = getDbPool();
-    if (!pCheck) {
-      throw new DatabaseUnavailableError();
-    }
-    try {
-      const [rows]: any = await pCheck.query('SELECT id FROM services WHERE slug = ? LIMIT 1', [normalizedSlug]);
-      if (rows && rows.length > 0) {
-        throw new Error('A service with this SEO URL already exists.');
-      }
-    } catch (err: any) {
-      if (isDatabaseUnavailableError(err)) {
-        throw new DatabaseUnavailableError();
-      }
-      throw err;
-    }
+  const snapshot = readServiceSnapshot();
+  if (snapshot.services.some((s) => s.slug?.toLowerCase() === normalizedSlug)) {
+    throw new Error('A service with this SEO URL already exists.');
   }
 
   if (await isHistoricalSlugConflict('service', normalizedSlug)) {
@@ -1223,71 +1299,96 @@ export async function createService(data: any): Promise<ServiceData> {
 
   let createdRecord: any = null;
 
-  if (prisma) {
-    const db = prisma;
-    try {
-      createdRecord = await executePrismaWithRetry(() =>
-        db.service.create({
-          data: servicePayload,
-        })
-      );
-    } catch (err: any) {
-      if (isUniqueConstraintError(err)) {
-        throw new Error('A service with this SEO URL already exists.');
+  if (canAttemptServicesDb()) {
+    let sawConnErr = false;
+    if (prisma) {
+      const db = prisma;
+      try {
+        createdRecord = await executePrismaWithRetry(() =>
+          db.service.create({
+            data: servicePayload,
+          })
+        );
+        markServicesDbOnline();
+      } catch (err: any) {
+        if (isUniqueConstraintError(err)) {
+          throw new Error('A service with this SEO URL already exists.');
+        }
+        if (!isDatabaseUnavailableError(err)) {
+          throw err;
+        }
+        sawConnErr = true;
+        console.warn('[Services] Prisma createService fallback to persistent store:', err?.message || err);
       }
-      if (!isDatabaseUnavailableError(err)) {
-        throw err;
+    }
+
+    if (!createdRecord) {
+      const p = getDbPool();
+      if (p) {
+        try {
+          const [res]: any = await p.query(
+            'INSERT INTO services (slug, title, subtitle, shortDescription, fullDescription, icon, featuredImage, benefits, features, `order`, isPublished) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+            [
+              servicePayload.slug,
+              servicePayload.title,
+              servicePayload.subtitle,
+              servicePayload.shortDescription,
+              servicePayload.fullDescription,
+              servicePayload.icon,
+              servicePayload.featuredImage,
+              servicePayload.benefits,
+              servicePayload.features,
+              servicePayload.order,
+              servicePayload.isPublished ? 1 : 0,
+            ]
+          );
+          markServicesDbOnline();
+          if (res?.insertId) {
+            createdRecord = {
+              id: res.insertId,
+              ...servicePayload,
+            };
+          }
+        } catch (err: any) {
+          if (isUniqueConstraintError(err)) {
+            throw new Error('A service with this SEO URL already exists.');
+          }
+          if (!isDatabaseUnavailableError(err)) {
+            throw err;
+          }
+          sawConnErr = true;
+          console.warn('[Services] Pool createService fallback to persistent store:', err?.message || err);
+        }
       }
-      console.warn('[Services] Prisma createService connection error, trying MySQL pool:', err?.message || err);
+    }
+
+    if (!createdRecord && sawConnErr) {
+      markServicesDbOffline();
     }
   }
 
-  if (!createdRecord) {
-    const p = getDbPool();
-    if (!p) {
-      throw new DatabaseUnavailableError();
-    }
-    try {
-      const [res]: any = await p.query(
-        'INSERT INTO services (slug, title, subtitle, shortDescription, fullDescription, icon, featuredImage, benefits, features, `order`, isPublished) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-        [
-          servicePayload.slug,
-          servicePayload.title,
-          servicePayload.subtitle,
-          servicePayload.shortDescription,
-          servicePayload.fullDescription,
-          servicePayload.icon,
-          servicePayload.featuredImage,
-          servicePayload.benefits,
-          servicePayload.features,
-          servicePayload.order,
-          servicePayload.isPublished ? 1 : 0,
-        ]
-      );
-      if (!res?.insertId) {
-        throw new DatabaseUnavailableError();
-      }
-      createdRecord = {
-        id: res.insertId,
-        ...servicePayload,
-      };
-    } catch (err: any) {
-      if (isUniqueConstraintError(err)) {
-        throw new Error('A service with this SEO URL already exists.');
-      }
-      if (isDatabaseUnavailableError(err)) {
-        throw new DatabaseUnavailableError();
-      }
-      throw err;
-    }
+  if (createdRecord) {
+    await syncServiceSnapshotFromDb();
+    return formatServiceRecord(createdRecord);
   }
 
-  await syncServiceSnapshotFromDb();
-  return formatServiceRecord(createdRecord);
+  // Fallback persistent store write (works offline when MySQL/XAMPP is stopped or on Netlify)
+  const nextId =
+    snapshot.services.length > 0
+      ? Math.max(...snapshot.services.map((s) => Number(s.id) || 0), 99) + 1
+      : 100;
+
+  const fallbackCreated = formatServiceRecord({
+    id: nextId,
+    ...servicePayload,
+  });
+
+  writeServiceSnapshot([...snapshot.services, fallbackCreated], snapshot.redirects, 'database');
+  return fallbackCreated;
 }
 
 export async function updateService(id: number, data: any): Promise<ServiceData | null> {
-  const current = await getServiceById(id, { requireDb: true });
+  const current = await getServiceById(id);
   if (!current) return null;
   const currentExtra = extractServiceFields(current);
 
@@ -1298,39 +1399,57 @@ export async function updateService(id: number, data: any): Promise<ServiceData 
   }
   const normalizedSlug = slugValidation.slug;
 
+  const snapshot = readServiceSnapshot();
+
   if (normalizedSlug !== current.slug) {
     let conflictChecked = false;
-    if (prisma) {
-      const db = prisma;
-      try {
-        const conflict = await executePrismaWithRetry(() =>
-          db.service.findUnique({ where: { slug: normalizedSlug } })
-        );
-        conflictChecked = true;
-        if (conflict && conflict.id !== id) {
-          throw new Error('A service with this SEO URL already exists.');
+    if (canAttemptServicesDb()) {
+      let sawConnErr = false;
+      if (prisma) {
+        const db = prisma;
+        try {
+          const conflict = await executePrismaWithRetry(() =>
+            db.service.findUnique({ where: { slug: normalizedSlug } })
+          );
+          markServicesDbOnline();
+          conflictChecked = true;
+          if (conflict && Number(conflict.id) !== Number(id)) {
+            throw new Error('A service with this SEO URL already exists.');
+          }
+        } catch (err: any) {
+          if (!isDatabaseUnavailableError(err)) throw err;
+          sawConnErr = true;
         }
-      } catch (err: any) {
-        if (!isDatabaseUnavailableError(err)) throw err;
+      }
+
+      if (!conflictChecked) {
+        const pCheck = getDbPool();
+        if (pCheck) {
+          try {
+            const [rows]: any = await pCheck.query('SELECT id FROM services WHERE slug = ? LIMIT 1', [normalizedSlug]);
+            markServicesDbOnline();
+            conflictChecked = true;
+            if (rows && rows.length > 0 && Number(rows[0].id) !== Number(id)) {
+              throw new Error('A service with this SEO URL already exists.');
+            }
+          } catch (err: any) {
+            if (!isDatabaseUnavailableError(err)) throw err;
+            sawConnErr = true;
+          }
+        }
+      }
+
+      if (!conflictChecked && sawConnErr) {
+        markServicesDbOffline();
       }
     }
 
-    if (!conflictChecked) {
-      const pCheck = getDbPool();
-      if (!pCheck) {
-        throw new DatabaseUnavailableError();
-      }
-      try {
-        const [rows]: any = await pCheck.query('SELECT id FROM services WHERE slug = ? LIMIT 1', [normalizedSlug]);
-        if (rows && rows.length > 0 && Number(rows[0].id) !== id) {
-          throw new Error('A service with this SEO URL already exists.');
-        }
-      } catch (err: any) {
-        if (isDatabaseUnavailableError(err)) {
-          throw new DatabaseUnavailableError();
-        }
-        throw err;
-      }
+    if (
+      snapshot.services.some(
+        (s) => s.slug?.toLowerCase() === normalizedSlug && Number(s.id) !== Number(id) && s.slug !== current.slug
+      )
+    ) {
+      throw new Error('A service with this SEO URL already exists.');
     }
 
     if (await isHistoricalSlugConflict('service', normalizedSlug, id)) {
@@ -1381,60 +1500,106 @@ export async function updateService(id: number, data: any): Promise<ServiceData 
 
   let updatedRecord: any = null;
 
-  if (prisma) {
-    const db = prisma;
-    try {
-      updatedRecord = await executePrismaWithRetry(() =>
-        db.service.update({
-          where: { id },
-          data: updateData,
-        })
-      );
-    } catch (err: any) {
-      if (isUniqueConstraintError(err)) {
-        throw new Error('A service with this SEO URL already exists.');
-      }
-      if (!isDatabaseUnavailableError(err)) {
-        throw err;
-      }
-      console.warn('[Services] Prisma updateService connection error, trying MySQL pool:', err?.message || err);
-    }
-  }
+  if (canAttemptServicesDb()) {
+    let sawConnErr = false;
+    if (prisma) {
+      const db = prisma;
+      try {
+        const existingById = await executePrismaWithRetry(() =>
+          db.service.findUnique({ where: { id } })
+        );
+        const targetId = existingById
+          ? id
+          : current.slug
+          ? (await executePrismaWithRetry(() => db.service.findUnique({ where: { slug: current.slug } })))?.id
+          : undefined;
 
-  if (!updatedRecord) {
-    const p = getDbPool();
-    if (!p) {
-      throw new DatabaseUnavailableError();
+        if (targetId !== undefined) {
+          updatedRecord = await executePrismaWithRetry(() =>
+            db.service.update({
+              where: { id: targetId },
+              data: updateData,
+            })
+          );
+        }
+        markServicesDbOnline();
+      } catch (err: any) {
+        if (isUniqueConstraintError(err)) {
+          throw new Error('A service with this SEO URL already exists.');
+        }
+        if (!isDatabaseUnavailableError(err)) {
+          throw err;
+        }
+        sawConnErr = true;
+        console.warn('[Services] Prisma updateService fallback to persistent store:', err?.message || err);
+      }
     }
-    try {
-      await p.query(
-        'UPDATE services SET title = COALESCE(?, title), slug = COALESCE(?, slug), subtitle = COALESCE(?, subtitle), shortDescription = COALESCE(?, shortDescription), fullDescription = COALESCE(?, fullDescription), icon = COALESCE(?, icon), featuredImage = COALESCE(?, featuredImage), `order` = COALESCE(?, `order`), isPublished = COALESCE(?, isPublished) WHERE id = ?',
-        [
-          updateData.title,
-          updateData.slug,
-          updateData.subtitle,
-          updateData.shortDescription,
-          updateData.fullDescription,
-          updateData.icon,
-          updateData.featuredImage,
-          updateData.order,
-          updateData.isPublished !== undefined ? (updateData.isPublished ? 1 : 0) : null,
-          id,
-        ]
-      );
-      updatedRecord = {
-        ...current,
-        ...updateData,
-        id,
-      };
-    } catch (err: any) {
-      if (isUniqueConstraintError(err)) {
-        throw new Error('A service with this SEO URL already exists.');
+
+    if (!updatedRecord) {
+      const p = getDbPool();
+      if (p) {
+        try {
+          const [res]: any = await p.query(
+            'UPDATE services SET title = COALESCE(?, title), slug = COALESCE(?, slug), subtitle = COALESCE(?, subtitle), shortDescription = COALESCE(?, shortDescription), fullDescription = COALESCE(?, fullDescription), icon = COALESCE(?, icon), featuredImage = COALESCE(?, featuredImage), `order` = COALESCE(?, `order`), isPublished = COALESCE(?, isPublished) WHERE id = ?',
+            [
+              updateData.title,
+              updateData.slug,
+              updateData.subtitle,
+              updateData.shortDescription,
+              updateData.fullDescription,
+              updateData.icon,
+              updateData.featuredImage,
+              updateData.order,
+              updateData.isPublished !== undefined ? (updateData.isPublished ? 1 : 0) : null,
+              id,
+            ]
+          );
+          if (res?.affectedRows > 0) {
+            updatedRecord = {
+              ...current,
+              ...updateData,
+              id,
+            };
+          } else if (current.slug) {
+            const [slugRes]: any = await p.query(
+              'UPDATE services SET title = COALESCE(?, title), slug = COALESCE(?, slug), subtitle = COALESCE(?, subtitle), shortDescription = COALESCE(?, shortDescription), fullDescription = COALESCE(?, fullDescription), icon = COALESCE(?, icon), featuredImage = COALESCE(?, featuredImage), `order` = COALESCE(?, `order`), isPublished = COALESCE(?, isPublished) WHERE slug = ?',
+              [
+                updateData.title,
+                updateData.slug,
+                updateData.subtitle,
+                updateData.shortDescription,
+                updateData.fullDescription,
+                updateData.icon,
+                updateData.featuredImage,
+                updateData.order,
+                updateData.isPublished !== undefined ? (updateData.isPublished ? 1 : 0) : null,
+                current.slug,
+              ]
+            );
+            if (slugRes?.affectedRows > 0) {
+              updatedRecord = {
+                ...current,
+                ...updateData,
+                id,
+              };
+            }
+          }
+          markServicesDbOnline();
+        } catch (err: any) {
+          if (isUniqueConstraintError(err)) {
+            throw new Error('A service with this SEO URL already exists.');
+          }
+          if (!isDatabaseUnavailableError(err)) {
+            throw err;
+          }
+          sawConnErr = true;
+          console.warn('[Services] Pool updateService fallback to persistent store:', err?.message || err);
+        }
       }
-      if (isDatabaseUnavailableError(err)) {
-        throw new DatabaseUnavailableError();
-      }
-      throw err;
+    }
+
+    if (!updatedRecord && sawConnErr) {
+      markServicesDbOffline();
     }
   }
 
@@ -1442,56 +1607,103 @@ export async function updateService(id: number, data: any): Promise<ServiceData 
     await recordSlugRedirect('service', id, current.slug, normalizedSlug);
   }
 
-  await syncServiceSnapshotFromDb();
-  return formatServiceRecord(updatedRecord);
+  if (updatedRecord) {
+    await syncServiceSnapshotFromDb();
+    return formatServiceRecord(updatedRecord);
+  }
+
+  // Fallback persistent store update (works cleanly offline or on Netlify)
+  const mergedOffline = formatServiceRecord({
+    ...current,
+    ...updateData,
+    id: current.id || id,
+  });
+
+  const currentSnapshot = readServiceSnapshot();
+  const nextServices = [...currentSnapshot.services];
+  const idx = nextServices.findIndex(
+    (s) => Number(s.id) === Number(id) || (current.slug && s.slug === current.slug)
+  );
+  if (idx !== -1) {
+    nextServices[idx] = mergedOffline;
+  } else {
+    nextServices.push(mergedOffline);
+  }
+
+  writeServiceSnapshot(nextServices, undefined, 'database');
+  return mergedOffline;
 }
 
 export async function deleteService(id: number): Promise<boolean> {
-  const existing = await getServiceById(id, { requireDb: true });
+  const existing = await getServiceById(id);
   if (!existing) return false;
 
-  let deleted = false;
+  let deletedFromDb = false;
 
-  if (prisma) {
-    const db = prisma;
-    try {
-      await executePrismaWithRetry(() =>
-        db.service.delete({
-          where: { id },
-        })
-      );
-      deleted = true;
-    } catch (err: any) {
-      if (!isDatabaseUnavailableError(err)) {
-        if (err?.code === 'P2025') return false;
-        throw err;
+  if (canAttemptServicesDb()) {
+    let sawConnErr = false;
+    if (prisma) {
+      const db = prisma;
+      try {
+        await executePrismaWithRetry(() =>
+          db.service.delete({
+            where: { id },
+          })
+        );
+        deletedFromDb = true;
+        markServicesDbOnline();
+      } catch (err: any) {
+        if (!isDatabaseUnavailableError(err) && err?.code !== 'P2025') {
+          throw err;
+        }
+        if (isDatabaseUnavailableError(err)) {
+          sawConnErr = true;
+          console.warn('[Services] Prisma deleteService fallback to persistent store:', err?.message || err);
+        }
       }
-      console.warn('[Services] Prisma deleteService connection error, trying MySQL pool:', err?.message || err);
     }
-  }
 
-  if (!deleted) {
-    const p = getDbPool();
-    if (!p) {
-      throw new DatabaseUnavailableError();
+    if (!deletedFromDb) {
+      const p = getDbPool();
+      if (p) {
+        try {
+          const [res]: any = await p.query('DELETE FROM services WHERE id = ?', [id]);
+          if (res?.affectedRows > 0) {
+            deletedFromDb = true;
+          }
+          markServicesDbOnline();
+        } catch (err: any) {
+          if (!isDatabaseUnavailableError(err)) {
+            throw err;
+          }
+          sawConnErr = true;
+          console.warn('[Services] Pool deleteService fallback to persistent store:', err?.message || err);
+        }
+      }
     }
-    try {
-      const [res]: any = await p.query('DELETE FROM services WHERE id = ?', [id]);
-      if (!res || res.affectedRows === 0) {
-        return false;
-      }
-      deleted = true;
-    } catch (err: any) {
-      if (isDatabaseUnavailableError(err)) {
-        throw new DatabaseUnavailableError();
-      }
-      throw err;
+
+    if (!deletedFromDb && sawConnErr) {
+      markServicesDbOffline();
     }
   }
 
   await clearEntitySlugRedirects('service', id);
-  await syncServiceSnapshotFromDb();
-  return deleted;
+
+  if (deletedFromDb) {
+    await syncServiceSnapshotFromDb();
+  }
+
+  // Always ensure the deleted service is removed from the persistent snapshot
+  const snapshot = readServiceSnapshot();
+  const remaining = snapshot.services.filter(
+    (s) => Number(s.id) !== Number(id) && s.slug !== existing.slug
+  );
+  const nextRedirects = snapshot.redirects.filter(
+    (r) => Number(r.entityId) !== Number(id)
+  );
+  writeServiceSnapshot(remaining, nextRedirects, 'database');
+
+  return true;
 }
 
 export interface ServiceCategoryRecord {

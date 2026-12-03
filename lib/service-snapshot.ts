@@ -1,9 +1,11 @@
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import type { ServiceData, ServiceFAQItem } from './types';
 import referenceServices from './reference-services.json';
 
-const SNAPSHOT_FILE = path.join(process.cwd(), 'data', 'services-snapshot.json');
+const PRIMARY_SNAPSHOT_FILE = path.join(process.cwd(), 'data', 'services-snapshot.json');
+const TMP_SNAPSHOT_FILE = path.join(os.tmpdir(), 'aarnik-services-snapshot.json');
 
 export interface ServiceRedirectSnapshot {
   entityId: number;
@@ -256,6 +258,7 @@ function getInitialSeedSnapshot(): ServiceSnapshotStore {
 
 const globalSnapshotState = globalThis as unknown as {
   __serviceSnapshotCache?: {
+    filePath: string;
     mtimeMs: number;
     size: number;
     store: ServiceSnapshotStore;
@@ -263,64 +266,103 @@ const globalSnapshotState = globalThis as unknown as {
   __serviceSnapshotPayloadSignature?: string;
 };
 
-function ensureSnapshotDir() {
-  const dir = path.dirname(SNAPSHOT_FILE);
+function writeToTargetAtomic(targetFile: string, payload: string): boolean {
+  const dir = path.dirname(targetFile);
   if (!fs.existsSync(dir)) {
     fs.mkdirSync(dir, { recursive: true });
   }
-}
-
-function writeSnapshotFileAtomic(store: ServiceSnapshotStore): void {
-  ensureSnapshotDir();
-  const payload = JSON.stringify(store, null, 2);
-  const tmpFile = `${SNAPSHOT_FILE}.${process.pid}.${Date.now()}.${Math.random().toString(36).slice(2, 8)}.tmp`;
+  const tmpFile = `${targetFile}.${process.pid}.${Date.now()}.${Math.random().toString(36).slice(2, 8)}.tmp`;
 
   try {
     fs.writeFileSync(tmpFile, payload, 'utf-8');
     try {
-      fs.renameSync(tmpFile, SNAPSHOT_FILE);
-    } catch (renameErr: any) {
-      // Handle Windows file lock contention gracefully
-      fs.writeFileSync(SNAPSHOT_FILE, payload, 'utf-8');
+      fs.renameSync(tmpFile, targetFile);
+    } catch {
+      fs.writeFileSync(targetFile, payload, 'utf-8');
       if (fs.existsSync(tmpFile)) {
         fs.unlinkSync(tmpFile);
       }
-      if (renameErr && renameErr.code !== 'EPERM' && renameErr.code !== 'EBUSY') {
-        console.warn('[ServiceSnapshot] Rename fallback used:', renameErr.code || renameErr.message);
-      }
     }
-
+    return true;
+  } catch {
     try {
-      const stat = fs.statSync(SNAPSHOT_FILE);
+      if (fs.existsSync(tmpFile)) fs.unlinkSync(tmpFile);
+    } catch {}
+    return false;
+  }
+}
+
+function writeSnapshotFileAtomic(store: ServiceSnapshotStore): void {
+  const payload = JSON.stringify(store, null, 2);
+  let savedFile = PRIMARY_SNAPSHOT_FILE;
+
+  // Always update in-process cache first so serverless/read-only runtimes never lose edits
+  globalSnapshotState.__serviceSnapshotPayloadSignature = JSON.stringify({
+    source: store.source,
+    services: store.services,
+    redirects: store.redirects,
+  });
+
+  let written = writeToTargetAtomic(PRIMARY_SNAPSHOT_FILE, payload);
+  if (!written) {
+    savedFile = TMP_SNAPSHOT_FILE;
+    written = writeToTargetAtomic(TMP_SNAPSHOT_FILE, payload);
+  }
+
+  if (written) {
+    try {
+      const stat = fs.statSync(savedFile);
       globalSnapshotState.__serviceSnapshotCache = {
+        filePath: savedFile,
         mtimeMs: stat.mtimeMs,
         size: stat.size,
         store,
       };
-      globalSnapshotState.__serviceSnapshotPayloadSignature = JSON.stringify({
-        source: store.source,
-        services: store.services,
-        redirects: store.redirects,
-      });
+      return;
     } catch {}
-  } catch (err) {
-    try {
-      if (fs.existsSync(tmpFile)) fs.unlinkSync(tmpFile);
-    } catch {}
-    console.warn('[ServiceSnapshot] Failed writing persistent snapshot:', err);
   }
+
+  globalSnapshotState.__serviceSnapshotCache = {
+    filePath: 'memory',
+    mtimeMs: Date.now(),
+    size: payload.length,
+    store,
+  };
+}
+
+function pickReadableSnapshotFile(): { filePath: string; stat: fs.Stats } | null {
+  const candidates = [PRIMARY_SNAPSHOT_FILE, TMP_SNAPSHOT_FILE];
+  let best: { filePath: string; stat: fs.Stats } | null = null;
+
+  for (const candidate of candidates) {
+    try {
+      if (fs.existsSync(candidate)) {
+        const stat = fs.statSync(candidate);
+        if (!best || stat.mtimeMs > best.stat.mtimeMs) {
+          best = { filePath: candidate, stat };
+        }
+      }
+    } catch {}
+  }
+  return best;
 }
 
 export function readServiceSnapshot(): ServiceSnapshotStore {
-  try {
-    if (fs.existsSync(SNAPSHOT_FILE)) {
-      const stat = fs.statSync(SNAPSHOT_FILE);
+  const target = pickReadableSnapshotFile();
+
+  if (target) {
+    try {
       const cached = globalSnapshotState.__serviceSnapshotCache;
-      if (cached && cached.mtimeMs === stat.mtimeMs && cached.size === stat.size) {
+      if (
+        cached &&
+        cached.filePath === target.filePath &&
+        cached.mtimeMs === target.stat.mtimeMs &&
+        cached.size === target.stat.size
+      ) {
         return cached.store;
       }
 
-      const raw = fs.readFileSync(SNAPSHOT_FILE, 'utf-8');
+      const raw = fs.readFileSync(target.filePath, 'utf-8');
       const parsed = JSON.parse(raw);
 
       if (parsed && Array.isArray(parsed.services)) {
@@ -332,8 +374,9 @@ export function readServiceSnapshot(): ServiceSnapshotStore {
           redirects: normalizeSnapshotRedirects(parsed.redirects || []),
         };
         globalSnapshotState.__serviceSnapshotCache = {
-          mtimeMs: stat.mtimeMs,
-          size: stat.size,
+          filePath: target.filePath,
+          mtimeMs: target.stat.mtimeMs,
+          size: target.stat.size,
           store,
         };
         globalSnapshotState.__serviceSnapshotPayloadSignature = JSON.stringify({
@@ -343,16 +386,17 @@ export function readServiceSnapshot(): ServiceSnapshotStore {
         });
         return store;
       }
+    } catch (err) {
+      console.warn('[ServiceSnapshot] Could not read persistent snapshot from disk:', err);
     }
-  } catch (err) {
-    console.warn('[ServiceSnapshot] Could not read persistent snapshot from disk:', err);
   }
 
-  // Only bootstrap from reference services when no database snapshot exists yet on disk
-  const seedStore = getInitialSeedSnapshot();
-  if (!fs.existsSync(SNAPSHOT_FILE)) {
-    writeSnapshotFileAtomic(seedStore);
+  if (globalSnapshotState.__serviceSnapshotCache?.store) {
+    return globalSnapshotState.__serviceSnapshotCache.store;
   }
+
+  const seedStore = getInitialSeedSnapshot();
+  writeSnapshotFileAtomic(seedStore);
   return seedStore;
 }
 
@@ -361,7 +405,7 @@ export function writeServiceSnapshot(
   redirects?: ServiceRedirectSnapshot[],
   source: 'database' | 'seed' = 'database'
 ): ServiceSnapshotStore {
-  const existing = fs.existsSync(SNAPSHOT_FILE) ? readServiceSnapshot() : null;
+  const existing = pickReadableSnapshotFile() ? readServiceSnapshot() : globalSnapshotState.__serviceSnapshotCache?.store || null;
   const normalizedServices = normalizeSnapshotServices(services);
   const normalizedRedirects = normalizeSnapshotRedirects(
     redirects !== undefined ? redirects : existing?.redirects || []
@@ -422,4 +466,12 @@ export function upsertSnapshotRedirect(
   }
 
   writeServiceSnapshot(store.services, nextRedirects, store.source);
+}
+
+export function removeSnapshotRedirectsForEntity(entityId: number): void {
+  const store = readServiceSnapshot();
+  const nextRedirects = store.redirects.filter((r) => Number(r.entityId) !== Number(entityId));
+  if (nextRedirects.length !== store.redirects.length) {
+    writeServiceSnapshot(store.services, nextRedirects, store.source);
+  }
 }

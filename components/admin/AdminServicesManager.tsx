@@ -24,12 +24,10 @@ import type { ServiceData, ServiceFAQItem } from '@/lib/types';
 
 interface AdminServicesManagerProps {
   initialServices: ServiceData[];
-  dbAvailable?: boolean;
 }
 
 export default function AdminServicesManager({
   initialServices,
-  dbAvailable = true,
 }: AdminServicesManagerProps) {
   const [services, setServices] = useState<ServiceData[]>(initialServices || []);
   const [actionError, setActionError] = useState<string | null>(null);
@@ -424,16 +422,6 @@ export default function AdminServicesManager({
           </Link>
         </div>
       </div>
-
-      {!dbAvailable && (
-        <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs sm:text-sm flex items-start space-x-2.5 shadow-sm">
-          <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 text-amber-600" />
-          <div>
-            <span className="font-bold">Database connection unavailable (Read-Only Fallback Mode):</span>{' '}
-            MySQL server is currently stopped or unreachable. Displaying the last-known-good service catalogue; adding, editing, or deleting services requires MySQL to be running.
-          </div>
-        </div>
-      )}
 
       {actionError && (
         <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm flex items-center justify-between shadow-sm">

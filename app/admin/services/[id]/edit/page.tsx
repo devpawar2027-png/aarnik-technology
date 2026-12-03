@@ -1,7 +1,7 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
 import AdminEditServiceClient from '@/components/admin/AdminEditServiceClient';
-import { getServiceById, getServiceCategoriesAdmin, isServicesDatabaseAvailable } from '@/lib/db';
+import { getServiceById, getServiceCategoriesAdmin } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -22,10 +22,9 @@ export default async function AdminEditServicePage({ params }: EditServicePagePr
     notFound();
   }
 
-  const [service, categories, dbAvailable] = await Promise.all([
+  const [service, categories] = await Promise.all([
     getServiceById(numId),
     getServiceCategoriesAdmin(),
-    isServicesDatabaseAvailable(),
   ]);
 
   if (!service) {
@@ -36,7 +35,6 @@ export default async function AdminEditServicePage({ params }: EditServicePagePr
     <AdminEditServiceClient
       initialService={service}
       initialCategories={categories}
-      dbAvailable={dbAvailable}
     />
   );
 }

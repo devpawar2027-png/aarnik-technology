@@ -1,6 +1,10 @@
 import { getDbPool } from './db';
 import { normalizeSlug } from './seo-slug';
-import { findSnapshotRedirect, upsertSnapshotRedirect } from './service-snapshot';
+import {
+  findSnapshotRedirect,
+  upsertSnapshotRedirect,
+  removeSnapshotRedirectsForEntity,
+} from './service-snapshot';
 
 export type RedirectEntityType =
   | 'service'
@@ -151,6 +155,10 @@ export async function clearEntitySlugRedirects(
     if (k.startsWith(`${entityType}:`) && Number(v.entityId) === Number(entityId)) {
       mem.delete(k);
     }
+  }
+
+  if (entityType === 'service') {
+    removeSnapshotRedirectsForEntity(entityId);
   }
 
   const pool = getDbPool();

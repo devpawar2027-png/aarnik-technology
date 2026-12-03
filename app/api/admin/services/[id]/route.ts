@@ -47,7 +47,7 @@ export async function PUT(request: Request, { params }: RouteProps) {
 
   try {
     const body = await request.json();
-    const existing = await getServiceById(numId, { requireDb: true });
+    const existing = await getServiceById(numId);
     if (!existing) {
       return NextResponse.json({ error: 'Service not found' }, { status: 404 });
     }
@@ -113,7 +113,7 @@ export async function DELETE(request: Request, { params }: RouteProps) {
   const numId = Number(id);
 
   try {
-    const existing = await getServiceById(numId, { requireDb: true });
+    const existing = await getServiceById(numId);
     if (!existing) {
       return NextResponse.json({ error: 'Service not found or could not be deleted' }, { status: 404 });
     }
