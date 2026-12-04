@@ -57,11 +57,20 @@ export default function AdminCeoManager({ initialData }: AdminCeoManagerProps) {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    if (file.size > 5 * 1024 * 1024) {
-      alert('File size exceeds 5MB limit. Please upload an optimized image.');
+    const ext = (file.name.split('.').pop() || '').toLowerCase();
+    if (!['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'ico', 'avif'].includes(ext) || (file.type && !file.type.startsWith('image/'))) {
+      setErrorMessage('Only image files (png, jpg, jpeg, webp, gif, svg, ico, avif) are allowed.');
+      e.target.value = '';
       return;
     }
 
+    if (file.size > 5 * 1024 * 1024) {
+      setErrorMessage('Image size must be 5 MB or less.');
+      e.target.value = '';
+      return;
+    }
+
+    setErrorMessage(null);
     const reader = new FileReader();
     reader.onload = (event) => {
       if (event.target?.result) {

@@ -23,6 +23,7 @@ import {
   Briefcase,
 } from 'lucide-react';
 import type { TeamPageData, TeamMemberItem } from '@/lib/company-pages-types';
+import { ALLOWED_IMAGE_ACCEPT, validateClientImageFile } from '@/lib/resolve-image';
 
 interface AdminTeamManagerProps {
   initialData: TeamPageData;
@@ -47,11 +48,14 @@ export default function AdminTeamManager({ initialData }: AdminTeamManagerProps)
     const file = e.target.files?.[0];
     if (!file) return;
 
-    if (file.size > 5 * 1024 * 1024) {
-      alert('File exceeds 5MB limit.');
+    const check = validateClientImageFile(file);
+    if (!check.valid) {
+      setErrorMessage(check.error || 'Only image files up to 5 MB are allowed.');
+      e.target.value = '';
       return;
     }
 
+    setErrorMessage(null);
     const reader = new FileReader();
     reader.onload = (event) => {
       if (event.target?.result) {
@@ -453,7 +457,7 @@ export default function AdminTeamManager({ initialData }: AdminTeamManagerProps)
               />
               <input
                 type="file"
-                accept="image/*"
+                accept={ALLOWED_IMAGE_ACCEPT}
                 onChange={(e) => handleFileUpload(e, (url) => setEditingMember({ ...editingMember, avatarUrl: url }))}
                 className="text-xs text-slate-500"
               />

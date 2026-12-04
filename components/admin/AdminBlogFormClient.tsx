@@ -12,6 +12,7 @@ import {
   ArrowLeft,
 } from 'lucide-react';
 import { AdminBlogPost, AdminBlogCategory } from '@/lib/management-service';
+import AdminImageField from './AdminImageField';
 
 interface AdminBlogFormClientProps {
   initialPost?: AdminBlogPost | null;
@@ -339,14 +340,13 @@ export default function AdminBlogFormClient({
               />
             </div>
 
-            <div>
-              <label className="block font-semibold text-slate-700 mb-1">Featured Image URL</label>
-              <input
-                type="url"
+            <div className="md:col-span-2">
+              <AdminImageField
+                label="Featured Image"
                 value={featuredImage}
-                onChange={(e) => setFeaturedImage(e.target.value)}
-                placeholder="https://images.unsplash.com/..."
-                className="w-full border border-slate-300 rounded px-3 py-1.5 focus:outline-none focus:border-blue-500"
+                onChange={setFeaturedImage}
+                folderPath="/uploads/blog"
+                placeholder="https://... or /media/..."
               />
             </div>
 

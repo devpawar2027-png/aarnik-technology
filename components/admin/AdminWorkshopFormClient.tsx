@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Loader2, Save, AlertCircle } from 'lucide-react';
 import { AdminWorkshopItem } from '@/lib/management-service-phase2';
+import AdminImageField from './AdminImageField';
 
 interface AdminWorkshopFormClientProps {
   initialWorkshop?: AdminWorkshopItem | null;
@@ -193,18 +194,14 @@ export default function AdminWorkshopFormClient({
           </div>
 
           {/* Featured Image */}
-          <div>
-            <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">
-              Featured Banner Image URL
-            </label>
-            <input
-              type="text"
-              value={featuredImage}
-              onChange={(e) => setFeaturedImage(e.target.value)}
-              placeholder="https://... or /uploads/workshop/banner.jpg"
-              className="w-full text-xs sm:text-sm border border-gray-300 rounded px-3 py-2 bg-white text-gray-900 focus:outline-none focus:border-[#0088cc] focus:ring-1 focus:ring-[#0088cc]"
-            />
-          </div>
+          <AdminImageField
+            label="Featured Banner Image"
+            value={featuredImage}
+            onChange={setFeaturedImage}
+            folderPath="/uploads/workshop"
+            placeholder="https://... or /media/..."
+            previewClassName="h-28 w-auto max-w-xs object-cover rounded border border-gray-200"
+          />
 
           {/* Sequence and Status */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

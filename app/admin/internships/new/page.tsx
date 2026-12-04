@@ -10,6 +10,8 @@ import {
   CheckCircle2
 } from 'lucide-react';
 import RichTextEditor from '@/components/admin/RichTextEditor';
+import MediaPickerModal from '@/components/admin/MediaPickerModal';
+import { ALLOWED_IMAGE_ACCEPT } from '@/lib/resolve-image';
 
 export default function AdminAddInternshipPage() {
   const router = useRouter();
@@ -17,6 +19,7 @@ export default function AdminAddInternshipPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+  const [mediaPickerField, setMediaPickerField] = useState<'banner' | 'thumbnail' | 'image' | 'youtubeImage' | null>(null);
 
   // Toggle for Meta Details (collapsed by default, click opens it)
   const [metaDetailsOpen, setMetaDetailsOpen] = useState(false);
@@ -79,13 +82,18 @@ export default function AdminAddInternshipPage() {
       .catch((e) => console.error(e));
   }, []);
 
-  // Handle native file selection with automatic client-side optimization
+  // Handle native file selection with automatic client-side optimization (strict image-only <= 5 MB for images)
   const handleFileChange = (field: string, e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    // For non-images (PDF, doc), read directly
-    if (!file.type.startsWith('image/')) {
+    if (field === 'brochure') {
+      if (file.size > 5 * 1024 * 1024) {
+        setError('Brochure file size must be 5 MB or less.');
+        e.target.value = '';
+        return;
+      }
+      setError(null);
       const reader = new FileReader();
       reader.onload = (event) => {
         setForm((prev) => ({
@@ -97,6 +105,20 @@ export default function AdminAddInternshipPage() {
       return;
     }
 
+    const ext = (file.name.split('.').pop() || '').toLowerCase();
+    if (!['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'ico', 'avif'].includes(ext) || (file.type && !file.type.startsWith('image/'))) {
+      setError('Only image files (png, jpg, jpeg, webp, gif, svg, ico, avif) are allowed.');
+      e.target.value = '';
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      setError('Image size must be 5 MB or less.');
+      e.target.value = '';
+      return;
+    }
+
+    setError(null);
     // For images, optimize size using canvas to prevent giant payloads and MySQL disconnects
     const img = new Image();
     const reader = new FileReader();
@@ -415,10 +437,17 @@ export default function AdminAddInternshipPage() {
                   <label className="block text-xs font-bold text-slate-700 mb-1">Banner</label>
                   <input
                     type="file"
-                    accept="image/*"
+                    accept={ALLOWED_IMAGE_ACCEPT}
                     onChange={(e) => handleFileChange('banner', e)}
                     className="w-full text-xs border border-slate-300 rounded p-1 bg-white cursor-pointer"
                   />
+                  <button
+                    type="button"
+                    onClick={() => setMediaPickerField('banner')}
+                    className="mt-1 text-[11px] font-semibold text-[#007bff] hover:underline cursor-pointer"
+                  >
+                    Select from Uploads
+                  </button>
                   <div className="text-[11px] text-red-600 font-bold mt-1">
                     Size : 1920 * 650
                   </div>
@@ -428,10 +457,17 @@ export default function AdminAddInternshipPage() {
                   <label className="block text-xs font-bold text-slate-700 mb-1">Thumbnail</label>
                   <input
                     type="file"
-                    accept="image/*"
+                    accept={ALLOWED_IMAGE_ACCEPT}
                     onChange={(e) => handleFileChange('thumbnail', e)}
                     className="w-full text-xs border border-slate-300 rounded p-1 bg-white cursor-pointer"
                   />
+                  <button
+                    type="button"
+                    onClick={() => setMediaPickerField('thumbnail')}
+                    className="mt-1 text-[11px] font-semibold text-[#007bff] hover:underline cursor-pointer"
+                  >
+                    Select from Uploads
+                  </button>
                   <div className="text-[11px] text-red-600 font-bold mt-1">
                     Size : 500 * 500
                   </div>
@@ -444,10 +480,17 @@ export default function AdminAddInternshipPage() {
                   <label className="block text-xs font-bold text-slate-700 mb-1">Image</label>
                   <input
                     type="file"
-                    accept="image/*"
+                    accept={ALLOWED_IMAGE_ACCEPT}
                     onChange={(e) => handleFileChange('image', e)}
                     className="w-full text-xs border border-slate-300 rounded p-1 bg-white cursor-pointer"
                   />
+                  <button
+                    type="button"
+                    onClick={() => setMediaPickerField('image')}
+                    className="mt-1 text-[11px] font-semibold text-[#007bff] hover:underline cursor-pointer"
+                  >
+                    Select from Uploads
+                  </button>
                   <div className="text-[11px] text-red-600 font-bold mt-1">
                     Size : 500 * 500
                   </div>
@@ -572,6 +615,20 @@ export default function AdminAddInternshipPage() {
           </Link>
         </div>
       </form>
+
+      <MediaPickerModal
+        isOpen={Boolean(mediaPickerField)}
+        initialPath="/uploads/internship"
+        onClose={() => setMediaPickerField(null)}
+        onSelect={(url) => {
+          if (!mediaPickerField) return;
+          setForm((prev) => ({
+            ...prev,
+            [mediaPickerField]: url,
+            ...(mediaPickerField === 'thumbnail' ? { image: url } : {}),
+          }));
+        }}
+      />
     </div>
   );
 }

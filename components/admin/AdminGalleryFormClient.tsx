@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Loader2, Save, Image as ImageIcon, AlertCircle } from 'lucide-react';
 import { AdminGalleryItem, AdminGalleryCategory } from '@/lib/management-service-phase2';
+import AdminImageField from './AdminImageField';
 
 interface AdminGalleryFormClientProps {
   initialItem?: AdminGalleryItem | null;
@@ -135,25 +136,18 @@ export default function AdminGalleryFormClient({
             />
           </div>
 
-          {/* Image File URL & Live Preview */}
-          <div>
-            <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">
-              Image File URL / Path <span className="text-red-500">*</span>
-            </label>
-            <div className="space-y-2">
-              <input
-                type="text"
-                value={fileUrl}
-                onChange={(e) => setFileUrl(e.target.value)}
-                placeholder="https://... or /uploads/gallery/my-photo.jpg"
-                className="w-full text-xs sm:text-sm border border-gray-300 rounded px-3 py-2 bg-white text-gray-900 focus:outline-none focus:border-[#0088cc] focus:ring-1 focus:ring-[#0088cc]"
-                required
-              />
-              <p className="text-[11px] text-gray-500">
-                Enter an image URL or choose a file from your uploads repository.
-              </p>
-
-              {/* Quick sample pickers */}
+          {/* Image File Upload / URL & Live Preview */}
+          <div className="space-y-2">
+            <AdminImageField
+              label="Gallery Photo"
+              required
+              value={fileUrl}
+              onChange={setFileUrl}
+              folderPath="/uploads/gallery"
+              placeholder="https://... or /media/..."
+              previewClassName="h-32 w-auto max-w-xs object-cover rounded border border-gray-300 bg-gray-50"
+            />
+            <div className="space-y-1">
               <div className="flex flex-wrap gap-2 text-xs">
                 <span className="text-gray-500 text-[11px]">Quick Samples:</span>
                 <button

@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Loader2, Save, AlertCircle, Star } from 'lucide-react';
 import { AdminTestimonialItem } from '@/lib/management-service-phase2';
+import AdminImageField from './AdminImageField';
 
 interface AdminTestimonialFormClientProps {
   initialTestimonial?: AdminTestimonialItem | null;
@@ -189,32 +190,24 @@ export default function AdminTestimonialFormClient({
             </div>
           </div>
 
-          {/* Avatar URL & Logo URL */}
+          {/* Avatar & Company Logo */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">
-                Client Photo / Avatar URL
-              </label>
-              <input
-                type="text"
-                value={avatarUrl}
-                onChange={(e) => setAvatarUrl(e.target.value)}
-                placeholder="https://... or /uploads/testimonial/avatar.jpg"
-                className="w-full text-xs sm:text-sm border border-gray-300 rounded px-3 py-2 bg-white text-gray-900 focus:outline-none focus:border-[#0088cc] focus:ring-1 focus:ring-[#0088cc]"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">
-                Company Logo URL (Optional)
-              </label>
-              <input
-                type="text"
-                value={companyLogoUrl}
-                onChange={(e) => setCompanyLogoUrl(e.target.value)}
-                placeholder="https://... or /uploads/client/logo.png"
-                className="w-full text-xs sm:text-sm border border-gray-300 rounded px-3 py-2 bg-white text-gray-900 focus:outline-none focus:border-[#0088cc] focus:ring-1 focus:ring-[#0088cc]"
-              />
-            </div>
+            <AdminImageField
+              label="Client Photo / Avatar"
+              value={avatarUrl}
+              onChange={setAvatarUrl}
+              folderPath="/uploads/testimonial"
+              placeholder="https://... or /media/..."
+              previewClassName="h-16 w-16 object-cover rounded-full border border-gray-200"
+            />
+            <AdminImageField
+              label="Company Logo (Optional)"
+              value={companyLogoUrl}
+              onChange={setCompanyLogoUrl}
+              folderPath="/uploads/client"
+              placeholder="https://... or /media/..."
+              previewClassName="h-12 w-28 object-contain rounded border border-gray-200 bg-white p-1"
+            />
           </div>
 
           {/* Sequence and Status */}

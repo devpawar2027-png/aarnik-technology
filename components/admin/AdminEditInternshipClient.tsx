@@ -15,6 +15,7 @@ import {
   Save,
 } from 'lucide-react';
 import RichTextEditor from '@/components/admin/RichTextEditor';
+import MediaPickerModal from '@/components/admin/MediaPickerModal';
 import { InternshipData, InternshipCategoryData } from '@/lib/types';
 
 interface AdminEditInternshipClientProps {
@@ -31,6 +32,7 @@ export default function AdminEditInternshipClient({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+  const [mediaPickerField, setMediaPickerField] = useState<'banner' | 'thumbnail' | null>(null);
 
   // Toggle for Meta Details (collapsed by default, click opens it)
   const [metaDetailsOpen, setMetaDetailsOpen] = useState(false);
@@ -88,13 +90,18 @@ export default function AdminEditInternshipClient({
     return text.trim().split(/\s+/).length;
   };
 
-  // Handle native file selection with automatic client-side optimization
+  // Handle native file selection with automatic client-side optimization (strict image-only <= 5 MB for images)
   const handleFileChange = (field: string, e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    // For non-images (PDF, doc), read directly
-    if (!file.type.startsWith('image/')) {
+    if (field === 'brochure') {
+      if (file.size > 5 * 1024 * 1024) {
+        setError('Brochure file size must be 5 MB or less.');
+        e.target.value = '';
+        return;
+      }
+      setError(null);
       const reader = new FileReader();
       reader.onload = (event) => {
         setForm((prev) => ({
@@ -106,6 +113,20 @@ export default function AdminEditInternshipClient({
       return;
     }
 
+    const ext = (file.name.split('.').pop() || '').toLowerCase();
+    if (!['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'ico', 'avif'].includes(ext) || (file.type && !file.type.startsWith('image/'))) {
+      setError('Only image files (png, jpg, jpeg, webp, gif, svg, ico, avif) are allowed.');
+      e.target.value = '';
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      setError('Image size must be 5 MB or less.');
+      e.target.value = '';
+      return;
+    }
+
+    setError(null);
     // For images, optimize size using canvas
     const img = new Image();
     const reader = new FileReader();
@@ -515,13 +536,20 @@ export default function AdminEditInternshipClient({
               <label className="block text-xs font-bold text-slate-700 mb-1">
                 Banner (Dimension : 1920 X 800)
               </label>
-              <div className="flex items-center space-x-3">
+              <div className="flex items-center space-x-3 flex-wrap gap-y-2">
                 <input
                   type="file"
                   accept="image/*"
                   onChange={(e) => handleFileChange('banner', e)}
                   className="text-xs text-slate-500 file:mr-3 file:py-1 file:px-2.5 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200 cursor-pointer"
                 />
+                <button
+                  type="button"
+                  onClick={() => setMediaPickerField('banner')}
+                  className="text-xs font-semibold text-[#007bff] hover:underline cursor-pointer"
+                >
+                  Select from Uploads
+                </button>
                 {form.banner && (
                   <div className="flex items-center space-x-2">
                     <img src={form.banner} alt="Banner Preview" className="h-8 w-16 object-cover rounded border" />
@@ -543,13 +571,20 @@ export default function AdminEditInternshipClient({
               <label className="block text-xs font-bold text-slate-700 mb-1">
                 Thumbnail (Dimension : 800 X 400)
               </label>
-              <div className="flex items-center space-x-3">
+              <div className="flex items-center space-x-3 flex-wrap gap-y-2">
                 <input
                   type="file"
                   accept="image/*"
                   onChange={(e) => handleFileChange('thumbnail', e)}
                   className="text-xs text-slate-500 file:mr-3 file:py-1 file:px-2.5 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-slate-100 file:text-slate-700 hover:file:bg-slate-200 cursor-pointer"
                 />
+                <button
+                  type="button"
+                  onClick={() => setMediaPickerField('thumbnail')}
+                  className="text-xs font-semibold text-[#007bff] hover:underline cursor-pointer"
+                >
+                  Select from Uploads
+                </button>
                 {form.thumbnail && (
                   <div className="flex items-center space-x-2">
                     <img src={form.thumbnail} alt="Thumbnail Preview" className="h-8 w-12 object-cover rounded border" />
@@ -749,6 +784,21 @@ export default function AdminEditInternshipClient({
           </Link>
         </div>
       </form>
+
+      <MediaPickerModal
+        isOpen={Boolean(mediaPickerField)}
+        initialPath="/uploads/internship"
+        onClose={() => setMediaPickerField(null)}
+        onSelect={(url) => {
+          if (mediaPickerField) {
+            setForm((prev) => ({
+              ...prev,
+              [mediaPickerField]: url,
+              ...(mediaPickerField === 'thumbnail' ? { image: url } : {}),
+            }));
+          }
+        }}
+      />
     </div>
   );
 }

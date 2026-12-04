@@ -15,6 +15,7 @@ import {
   ArrowLeft
 } from 'lucide-react';
 import RichTextEditor from '@/components/admin/RichTextEditor';
+import MediaPickerModal from '@/components/admin/MediaPickerModal';
 import { ServiceData, ServiceCategoryData } from '@/lib/types';
 
 interface AdminEditServiceClientProps {
@@ -47,6 +48,7 @@ export default function AdminEditServiceClient({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+  const [mediaPickerField, setMediaPickerField] = useState<'banner' | 'feature' | 'image1' | 'image2' | null>(null);
 
   // Toggle for Meta Details (collapsed by default, click opens it)
   const [metaDetailsOpen, setMetaDetailsOpen] = useState(false);
@@ -90,16 +92,25 @@ export default function AdminEditServiceClient({
     return text.trim().split(/\s+/).length;
   };
 
-  // Handle native file selection with automatic client-side optimization
+  // Handle native file selection with automatic client-side optimization (strict image-only <= 5 MB)
   const handleFileChange = (field: 'banner' | 'feature' | 'image1' | 'image2', e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    if (!file.type.startsWith('image/')) {
-      alert('Please select an image file (PNG, JPG, WebP).');
+    const ext = (file.name.split('.').pop() || '').toLowerCase();
+    if (!['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'ico', 'avif'].includes(ext) || (file.type && !file.type.startsWith('image/'))) {
+      setError('Only image files (png, jpg, jpeg, webp, gif, svg, ico, avif) are allowed.');
+      e.target.value = '';
       return;
     }
 
+    if (file.size > 5 * 1024 * 1024) {
+      setError('Image size must be 5 MB or less.');
+      e.target.value = '';
+      return;
+    }
+
+    setError(null);
     const img = new Image();
     const reader = new FileReader();
     reader.onload = (event) => {
@@ -401,6 +412,13 @@ export default function AdminEditServiceClient({
                     onChange={(e) => handleFileChange('banner', e)}
                     className="w-full text-xs border border-slate-300 rounded p-1 bg-white cursor-pointer"
                   />
+                  <button
+                    type="button"
+                    onClick={() => setMediaPickerField('banner')}
+                    className="mt-1 text-[11px] font-semibold text-[#007bff] hover:underline cursor-pointer"
+                  >
+                    Select from Uploads
+                  </button>
                   <div className="text-[11px] text-red-600 font-bold mt-1">
                     Size : 1600 * 300
                   </div>
@@ -427,6 +445,13 @@ export default function AdminEditServiceClient({
                     onChange={(e) => handleFileChange('feature', e)}
                     className="w-full text-xs border border-slate-300 rounded p-1 bg-white cursor-pointer"
                   />
+                  <button
+                    type="button"
+                    onClick={() => setMediaPickerField('feature')}
+                    className="mt-1 text-[11px] font-semibold text-[#007bff] hover:underline cursor-pointer"
+                  >
+                    Select from Uploads
+                  </button>
                   <div className="text-[11px] text-red-600 font-bold mt-1">
                     Size : 1200 * 630
                   </div>
@@ -456,6 +481,13 @@ export default function AdminEditServiceClient({
                     onChange={(e) => handleFileChange('image1', e)}
                     className="w-full text-xs border border-slate-300 rounded p-1 bg-white cursor-pointer"
                   />
+                  <button
+                    type="button"
+                    onClick={() => setMediaPickerField('image1')}
+                    className="mt-1 text-[11px] font-semibold text-[#007bff] hover:underline cursor-pointer"
+                  >
+                    Select from Uploads
+                  </button>
                   <div className="text-[11px] text-red-600 font-bold mt-1">
                     Size : 780 * 140
                   </div>
@@ -482,6 +514,13 @@ export default function AdminEditServiceClient({
                     onChange={(e) => handleFileChange('image2', e)}
                     className="w-full text-xs border border-slate-300 rounded p-1 bg-white cursor-pointer"
                   />
+                  <button
+                    type="button"
+                    onClick={() => setMediaPickerField('image2')}
+                    className="mt-1 text-[11px] font-semibold text-[#007bff] hover:underline cursor-pointer"
+                  >
+                    Select from Uploads
+                  </button>
                   <div className="text-[11px] text-red-600 font-bold mt-1">
                     Size : 1170 * 155
                   </div>
@@ -624,6 +663,17 @@ export default function AdminEditServiceClient({
         <span>Copyright 2026 Aarnik Technology. All rights reserved.</span>
         <span>IP 49.36.67.77</span>
       </div>
+
+      <MediaPickerModal
+        isOpen={Boolean(mediaPickerField)}
+        initialPath="/uploads/services"
+        onClose={() => setMediaPickerField(null)}
+        onSelect={(url) => {
+          if (mediaPickerField) {
+            setForm((prev) => ({ ...prev, [mediaPickerField]: url }));
+          }
+        }}
+      />
     </div>
   );
 }

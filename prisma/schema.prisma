@@ -346,3 +346,46 @@ model SlugRedirect {
   @@map("slug_redirects")
 }
 
+model UploadFolder {
+  id        String         @id
+  name      String         @db.VarChar(191)
+  slug      String         @db.VarChar(191)
+  path      String         @unique @db.VarChar(500)
+  parentId  String?
+  parent    UploadFolder?  @relation("UploadFolderHierarchy", fields: [parentId], references: [id], onDelete: Cascade)
+  children  UploadFolder[] @relation("UploadFolderHierarchy")
+  files     UploadFile[]
+  isSystem  Boolean        @default(false)
+  createdBy String?        @db.VarChar(191)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  @@unique([parentId, slug])
+  @@index([parentId])
+  @@map("upload_folders")
+}
+
+model UploadFile {
+  id               String       @id
+  folderId         String
+  folder           UploadFolder @relation(fields: [folderId], references: [id], onDelete: Cascade)
+  displayName      String       @db.VarChar(255)
+  originalFilename String       @db.VarChar(255)
+  storageKey       String       @unique @db.VarChar(500)
+  storageDriver    String       @default("local") @db.VarChar(32)
+  publicUrl        String       @db.VarChar(500)
+  mimeType         String       @db.VarChar(191)
+  extension        String       @db.VarChar(32)
+  size             Int          @default(0)
+  visibility       String       @default("public") @db.VarChar(32)
+  checksum         String?      @db.VarChar(128)
+  uploadedBy       String?      @db.VarChar(191)
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  @@unique([folderId, displayName])
+  @@index([folderId])
+  @@index([mimeType])
+  @@map("upload_files")
+}
+

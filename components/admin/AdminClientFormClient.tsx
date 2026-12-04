@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Loader2, Save, AlertCircle } from 'lucide-react';
 import { AdminClientItem } from '@/lib/management-service-phase2';
+import AdminImageField from './AdminImageField';
 
 interface AdminClientFormClientProps {
   initialClient?: AdminClientItem | null;
@@ -133,36 +134,16 @@ export default function AdminClientFormClient({
             </div>
           </div>
 
-          {/* Logo URL with Live Preview */}
-          <div>
-            <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">
-              Client Logo Image URL <span className="text-red-500">*</span>
-            </label>
-            <input
-              type="text"
-              value={imageUrl}
-              onChange={(e) => setImageUrl(e.target.value)}
-              placeholder="https://... or /uploads/client/logo.png"
-              className="w-full text-xs sm:text-sm border border-gray-300 rounded px-3 py-2 bg-white text-gray-900 focus:outline-none focus:border-[#0088cc] focus:ring-1 focus:ring-[#0088cc]"
-              required
-            />
-            {imageUrl && (
-              <div className="mt-3 p-3 bg-gray-50 border border-gray-200 rounded inline-block">
-                <span className="block text-[11px] font-medium text-gray-500 mb-1">Logo Preview:</span>
-                <div className="w-28 h-12 rounded border border-gray-300 p-1 bg-white flex items-center justify-center">
-                  <img
-                    src={imageUrl}
-                    alt="Client Logo"
-                    className="max-w-full max-h-full object-contain"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src =
-                        'https://placehold.co/120x60?text=Invalid+Logo';
-                    }}
-                  />
-                </div>
-              </div>
-            )}
-          </div>
+          {/* Logo Upload / URL with Live Preview */}
+          <AdminImageField
+            label="Client Logo Image"
+            required
+            value={imageUrl}
+            onChange={setImageUrl}
+            folderPath="/uploads/client"
+            placeholder="https://... or /media/..."
+            previewClassName="h-14 w-28 object-contain rounded border border-gray-300 p-1 bg-white"
+          />
 
           {/* Website URL */}
           <div>

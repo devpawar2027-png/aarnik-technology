@@ -25,6 +25,7 @@ import {
   Plus,
   Trash2
 } from 'lucide-react';
+import { validateClientImageFile } from '@/lib/resolve-image';
 import type { AboutPageCompleteData } from '@/lib/about-types';
 
 interface AdminAboutFormClientProps {
@@ -154,7 +155,7 @@ export default function AdminAboutFormClient({ initialSection }: AdminAboutFormC
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  // File Upload Helper (converts to base64 for backend saving)
+  // File Upload Helper (converts to base64 for backend saving; strictly image-only <= 5 MB)
   const handleFileUpload = (
     e: React.ChangeEvent<HTMLInputElement>,
     setter: (val: string) => void
@@ -162,11 +163,14 @@ export default function AdminAboutFormClient({ initialSection }: AdminAboutFormC
     const file = e.target.files?.[0];
     if (!file) return;
 
-    if (file.size > 5 * 1024 * 1024) {
-      alert('File size exceeds 5MB limit. Please upload an optimized file.');
+    const check = validateClientImageFile(file);
+    if (!check.valid) {
+      setErrorMessage(check.error || 'Only image files up to 5 MB are allowed.');
+      e.target.value = '';
       return;
     }
 
+    setErrorMessage(null);
     const reader = new FileReader();
     reader.onload = (event) => {
       if (event.target?.result) {

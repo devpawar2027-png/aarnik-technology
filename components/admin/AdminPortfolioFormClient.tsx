@@ -12,6 +12,7 @@ import {
   ArrowLeft,
 } from 'lucide-react';
 import { AdminPortfolioProject, AdminPortfolioCategory } from '@/lib/management-service';
+import AdminImageField from './AdminImageField';
 
 interface AdminPortfolioFormClientProps {
   initialProject?: AdminPortfolioProject | null;
@@ -350,14 +351,13 @@ export default function AdminPortfolioFormClient({
               />
             </div>
 
-            <div>
-              <label className="block font-semibold text-slate-700 mb-1">Thumbnail Image URL</label>
-              <input
-                type="url"
+            <div className="md:col-span-2">
+              <AdminImageField
+                label="Thumbnail Image"
                 value={thumbnail}
-                onChange={(e) => setThumbnail(e.target.value)}
-                placeholder="https://images.unsplash.com/..."
-                className="w-full border border-slate-300 rounded px-3 py-1.5 focus:outline-none focus:border-blue-500"
+                onChange={setThumbnail}
+                folderPath="/uploads/portfolio"
+                placeholder="https://... or /media/..."
               />
             </div>
 

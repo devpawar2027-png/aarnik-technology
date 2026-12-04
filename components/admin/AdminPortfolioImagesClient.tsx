@@ -13,6 +13,7 @@ import {
   Images,
 } from 'lucide-react';
 import { AdminPortfolioProject, PortfolioImageItem } from '@/lib/management-service';
+import AdminImageField from './AdminImageField';
 
 interface AdminPortfolioImagesClientProps {
   project: AdminPortfolioProject;
@@ -153,16 +154,13 @@ export default function AdminPortfolioImagesClient({
         </h2>
         <form onSubmit={handleAddImage} className="grid grid-cols-1 sm:grid-cols-12 gap-3 text-xs">
           <div className="sm:col-span-6">
-            <label className="block font-semibold text-slate-700 mb-1">
-              Image URL <span className="text-red-500">*</span>
-            </label>
-            <input
-              type="url"
+            <AdminImageField
+              label="Image"
               required
-              placeholder="https://images.unsplash.com/... or relative URL"
               value={newImageUrl}
-              onChange={(e) => setNewImageUrl(e.target.value)}
-              className="w-full border border-slate-300 rounded px-3 py-1.5 focus:outline-none focus:border-blue-500"
+              onChange={setNewImageUrl}
+              folderPath="/uploads/portfolio"
+              placeholder="https://... or /media/..."
             />
           </div>
 

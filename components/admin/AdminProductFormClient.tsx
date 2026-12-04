@@ -14,6 +14,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { AdminProduct } from '@/lib/management-service';
+import AdminImageField from './AdminImageField';
 
 interface AdminProductFormClientProps {
   initialProduct?: AdminProduct | null;
@@ -351,13 +352,12 @@ export default function AdminProductFormClient({
           {/* Image & Demo URL */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block font-semibold text-slate-700 mb-1">Feature Image URL</label>
-              <input
-                type="text"
+              <AdminImageField
+                label="Feature Image"
                 value={image}
-                onChange={(e) => setImage(e.target.value)}
-                placeholder="https://images.unsplash.com/..."
-                className="w-full border border-slate-300 rounded px-3 py-2 text-xs focus:outline-none focus:border-[#007bff]"
+                onChange={setImage}
+                folderPath="/uploads/products"
+                placeholder="https://... or /media/..."
               />
             </div>
 

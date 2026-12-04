@@ -1,10 +1,26 @@
-import fs from 'fs';
-import path from 'path';
+import { uploadBufferFile } from './uploads-service';
+
+const SUBFOLDER_MAP: Record<string, string> = {
+  internships: '/uploads/internship',
+  internship: '/uploads/internship',
+  services: '/uploads/services',
+  service: '/uploads/services',
+  blog: '/uploads/blog',
+  portfolio: '/uploads/portfolio',
+  products: '/uploads/products',
+  slider: '/uploads/slider',
+  gallery: '/uploads/gallery',
+  about: '/uploads/about',
+  client: '/uploads/client',
+  testimonial: '/uploads/testimonial',
+  workshop: '/uploads/workshop',
+  technology: '/uploads/technology',
+};
 
 /**
- * Saves a base64 Data URL to public/uploads/[subfolder]/
- * Returns the public web path, e.g. "/uploads/services/service-1730700000.jpg"
- * If it's already a URL or relative path (e.g. starts with http or /), returns as-is.
+ * Saves a base64 Data URL into persistent storage (Railway Volume / S3 / dedicated storage)
+ * and registers its metadata in the Uploads Directory database catalog.
+ * If the input is already a URL or relative path, returns as-is.
  */
 export async function saveBase64File(
   dataUrl?: string | null,
@@ -15,9 +31,7 @@ export async function saveBase64File(
 
   const trimmed = dataUrl.trim();
 
-  // If already a URL or relative path, return as is
   if (!trimmed.startsWith('data:')) {
-    // If it's too long to be a normal URL (e.g. malformed base64 without prefix), return empty
     if (trimmed.length > 500 && !trimmed.startsWith('http://') && !trimmed.startsWith('https://')) {
       return '';
     }
@@ -25,7 +39,7 @@ export async function saveBase64File(
   }
 
   try {
-    const matches = trimmed.match(/^data:([A-Za-z0-9\-+\/]+);base64,(.+)$/);
+    const matches = trimmed.match(/^data:([A-Za-z0-9\-+\/.]+);base64,(.+)$/);
     if (!matches || matches.length !== 3) {
       return '';
     }
@@ -34,7 +48,6 @@ export async function saveBase64File(
     const base64Data = matches[2];
     const buffer = Buffer.from(base64Data, 'base64');
 
-    // Determine safe file extension
     let ext = 'bin';
     if (mimeType.includes('jpeg') || mimeType.includes('jpg')) ext = 'jpg';
     else if (mimeType.includes('png')) ext = 'png';
@@ -45,19 +58,29 @@ export async function saveBase64File(
     else if (mimeType.includes('msword') || mimeType.includes('doc')) ext = 'doc';
     else if (mimeType.includes('wordprocessingml') || mimeType.includes('docx')) ext = 'docx';
 
-    const cleanFolder = subfolder.replace(/[^a-zA-Z0-9_\-]/g, '') || 'uploads';
-    const uploadsDir = path.join(process.cwd(), 'public', 'uploads', cleanFolder);
-    await fs.promises.mkdir(uploadsDir, { recursive: true });
-
+    const cleanFolder = subfolder.replace(/[^a-zA-Z0-9_\-]/g, '').toLowerCase() || 'internship';
+    const folderPath = SUBFOLDER_MAP[cleanFolder] || `/uploads/${cleanFolder}`;
     const filename = `${prefix}-${Date.now()}-${Math.random().toString(36).substring(2, 8)}.${ext}`;
-    const filePath = path.join(uploadsDir, filename);
 
-    await fs.promises.writeFile(filePath, buffer);
+    const isBrochure = cleanFolder === 'brochure' || prefix.toLowerCase().includes('brochure');
+    if (!isBrochure && buffer.length > 5 * 1024 * 1024) {
+      throw new Error('Image size must be 5 MB or less.');
+    }
 
-    return `/uploads/${cleanFolder}/${filename}`;
+    const uploaded = await uploadBufferFile({
+      buffer,
+      originalFilename: filename,
+      mimeType,
+      folderPath,
+      visibility: 'public',
+      uploadedBy: 'admin-form',
+      autoRenameDuplicate: true,
+      imageOnly: !isBrochure,
+    });
+
+    return uploaded.publicUrl;
   } catch (err) {
-    console.error('Error saving base64 file to disk:', err);
+    console.error('Error saving base64 file to persistent storage:', err);
     return '';
   }
 }
-

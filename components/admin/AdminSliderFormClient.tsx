@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Loader2, Save, AlertCircle } from 'lucide-react';
 import { AdminSliderItem } from '@/lib/management-service-phase2';
+import AdminImageField from './AdminImageField';
 
 interface AdminSliderFormClientProps {
   initialSlider?: AdminSliderItem | null;
@@ -158,38 +159,17 @@ export default function AdminSliderFormClient({
             />
           </div>
 
-          {/* Image URL & Preview */}
-          <div>
-            <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">
-              Desktop Banner Image URL <span className="text-red-500">*</span>
-            </label>
-            <input
-              type="text"
-              value={imageUrl}
-              onChange={(e) => setImageUrl(e.target.value)}
-              placeholder="https://images.unsplash.com/... or /uploads/slider/slide-1.jpg"
-              className="w-full text-xs sm:text-sm border border-gray-300 rounded px-3 py-2 bg-white text-gray-900 focus:outline-none focus:border-[#0088cc] focus:ring-1 focus:ring-[#0088cc]"
-              required
-            />
-            <p className="text-[11px] text-gray-500 mt-1">Recommended aspect ratio: 16:9 or 1920x1080px.</p>
-
-            {imageUrl && (
-              <div className="mt-3 p-3 bg-gray-50 border border-gray-200 rounded">
-                <span className="block text-[11px] font-medium text-gray-500 mb-1.5">Banner Preview:</span>
-                <div className="relative w-full max-w-md h-36 rounded border border-gray-300 overflow-hidden bg-black/10">
-                  <img
-                    src={imageUrl}
-                    alt="Slider Preview"
-                    className="w-full h-full object-cover"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src =
-                        'https://placehold.co/1200x500?text=Invalid+Image+URL';
-                    }}
-                  />
-                </div>
-              </div>
-            )}
-          </div>
+          {/* Image Upload / URL & Preview */}
+          <AdminImageField
+            label="Desktop Banner Image"
+            required
+            value={imageUrl}
+            onChange={setImageUrl}
+            folderPath="/uploads/slider"
+            placeholder="https://... or /media/..."
+            helperText="Recommended aspect ratio: 16:9 or 1920x1080px. Images only, max 5 MB."
+            previewClassName="w-full max-w-md h-36 object-cover rounded border border-gray-300 bg-black/10"
+          />
 
           {/* Primary Action Button */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import type { MetaBannerItem } from '@/lib/management-types';
+import AdminImageField from './AdminImageField';
 import {
   Plus,
   Pencil,
@@ -310,16 +311,13 @@ export default function AdminMetaBannerManager({ initialRecords }: Props) {
                 />
               </div>
 
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Banner Image URL</label>
-                <input
-                  type="text"
-                  value={formData.bannerImage}
-                  onChange={(e) => setFormData({ ...formData, bannerImage: e.target.value })}
-                  placeholder="/images/services-banner.jpg"
-                  className="w-full px-3 py-1.5 border border-slate-300 rounded text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                />
-              </div>
+              <AdminImageField
+                label="Banner Image"
+                value={formData.bannerImage}
+                onChange={(url) => setFormData({ ...formData, bannerImage: url })}
+                folderPath="/uploads/banner-meta"
+                placeholder="/images/services-banner.jpg"
+              />
 
               <div className="flex justify-end space-x-2 pt-2">
                 <button

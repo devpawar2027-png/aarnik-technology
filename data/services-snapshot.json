@@ -1,11 +1,11 @@
 {
   "version": 1,
   "source": "database",
-  "updatedAt": "2026-12-03T07:36:09.387Z",
+  "updatedAt": "2026-12-03T14:51:07.100Z",
   "services": [
     {
       "id": 14,
-      "slug": "flutter-ahm",
+      "slug": "flutter-ah",
       "title": "Flutter App Development",
       "name": "Flutter App Development",
       "subtitle": "Mobile",
@@ -1226,27 +1226,22 @@
     {
       "entityId": 14,
       "oldSlug": "flutter-a",
-      "newSlug": "flutter-ahm"
-    },
-    {
-      "entityId": 14,
-      "oldSlug": "flutter-ah",
-      "newSlug": "flutter-ahm"
+      "newSlug": "flutter-ah"
     },
     {
       "entityId": 14,
       "oldSlug": "flutter-app-development",
-      "newSlug": "flutter-ahm"
+      "newSlug": "flutter-ah"
     },
     {
       "entityId": 14,
       "oldSlug": "flutter-app-development-1111",
-      "newSlug": "flutter-ahm"
+      "newSlug": "flutter-ah"
     },
     {
       "entityId": 14,
       "oldSlug": "flutter-app-development-ah",
-      "newSlug": "flutter-ahm"
+      "newSlug": "flutter-ah"
     },
     {
       "entityId": 21,

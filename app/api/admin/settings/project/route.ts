@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getProjectSettings, updateProjectSettings, ProjectSettingsData } from '@/lib/management-service-phase3';
 import { saveBase64File } from '@/lib/file-upload';
-import fs from 'fs';
+import { uploadBufferFile } from '@/lib/uploads-service';
 import path from 'path';
 import { revalidatePath } from 'next/cache';
 
@@ -38,7 +38,7 @@ function sanitizeGoogleMapsEmbed(input?: string): string {
   return trimmed;
 }
 
-// Helper: Save uploaded multipart File to disk
+// Helper: Validate strictly & save uploaded multipart File to persistent storage
 async function saveUploadedFile(file: File, prefix: string, allowedExtensions: string[], maxSizeBytes: number): Promise<string> {
   if (!file || file.size === 0) return '';
 
@@ -47,38 +47,26 @@ async function saveUploadedFile(file: File, prefix: string, allowedExtensions: s
     throw new Error(`File "${file.name}" exceeds the maximum allowed size of ${maxMb}MB.`);
   }
 
-  const origName = file.name || '';
+  const origName = file.name || `${prefix}.${allowedExtensions[0]}`;
   const ext = (path.extname(origName).toLowerCase().replace('.', '') || '').trim();
-  const mimeType = (file.type || '').toLowerCase();
-
-  // Validate extension
-  const isAllowedExt = allowedExtensions.includes(ext);
-  const isAllowedMime =
-    (ext === 'ico' && (mimeType.includes('icon') || mimeType.includes('vnd.microsoft.icon') || mimeType.includes('x-icon'))) ||
-    (ext === 'pdf' && (mimeType.includes('pdf') || mimeType === 'application/octet-stream')) ||
-    (ext === 'png' && mimeType.includes('png')) ||
-    (ext === 'jpg' && (mimeType.includes('jpeg') || mimeType.includes('jpg'))) ||
-    (ext === 'jpeg' && (mimeType.includes('jpeg') || mimeType.includes('jpg'))) ||
-    (ext === 'webp' && mimeType.includes('webp')) ||
-    (ext === 'gif' && mimeType.includes('gif')) ||
-    (ext === 'svg' && (mimeType.includes('svg') || mimeType.includes('xml')));
-
-  if (!isAllowedExt && !isAllowedMime) {
+  if (!ext || !allowedExtensions.includes(ext)) {
     throw new Error(`Invalid file type for "${file.name}". Allowed types: ${allowedExtensions.join(', ')}.`);
   }
 
-  const safeExt = allowedExtensions.includes(ext) ? ext : allowedExtensions[0];
-  const uploadsDir = path.join(process.cwd(), 'public', 'uploads', 'settings');
-  await fs.promises.mkdir(uploadsDir, { recursive: true });
+  const buffer = Buffer.from(await file.arrayBuffer());
+  const isPdfOnly = allowedExtensions.includes('pdf') && !allowedExtensions.includes('png');
+  const uploaded = await uploadBufferFile({
+    buffer,
+    originalFilename: `${prefix}-${Date.now()}.${ext}`,
+    mimeType: file.type,
+    folderPath: '/uploads/settings',
+    visibility: 'public',
+    uploadedBy: 'admin-settings',
+    autoRenameDuplicate: true,
+    imageOnly: !isPdfOnly,
+  });
 
-  const randomStr = Math.random().toString(36).substring(2, 8);
-  const filename = `${prefix}-${Date.now()}-${randomStr}.${safeExt}`;
-  const filePath = path.join(uploadsDir, filename);
-
-  const arrayBuffer = await file.arrayBuffer();
-  await fs.promises.writeFile(filePath, Buffer.from(arrayBuffer));
-
-  return `/uploads/settings/${filename}`;
+  return uploaded.publicUrl;
 }
 
 export async function GET() {

@@ -69,6 +69,23 @@ export default function AdminProjectSettingsClient({ initialSettings }: Props) {
 
   const handleFileChange = (field: 'favicon' | 'headerLogo' | 'footerLogo' | 'loader' | 'brochureDownload', e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files && e.target.files.length > 0 ? e.target.files[0] : null;
+    if (file) {
+      if (file.size > 5 * 1024 * 1024) {
+        setMessage({ text: 'File size must be 5 MB or less.', type: 'error' });
+        e.target.value = '';
+        return;
+      }
+      if (field !== 'brochureDownload') {
+        const ext = (file.name.split('.').pop() || '').toLowerCase();
+        const isValidImg = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'ico', 'avif'].includes(ext);
+        if (!isValidImg || (file.type && !file.type.startsWith('image/') && ext !== 'ico')) {
+          setMessage({ text: 'Only image files (png, jpg, jpeg, webp, gif, svg, ico, avif) are allowed.', type: 'error' });
+          e.target.value = '';
+          return;
+        }
+      }
+      setMessage(null);
+    }
     setSelectedFiles((prev) => ({ ...prev, [field]: file }));
   };
 

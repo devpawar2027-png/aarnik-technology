@@ -1,19 +1,20 @@
 import React from 'react';
-import { getFileManagerContent } from '@/lib/management-service-phase2';
+import { listDirectory } from '@/lib/uploads-service';
 import AdminFileManagerClient from '@/components/admin/AdminFileManagerClient';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export const metadata = {
   title: 'Uploads Directory - Aarnik Admin',
 };
 
 export default async function AdminUploadDirectoryPage() {
-  const content = await getFileManagerContent('/uploads');
+  const content = await listDirectory({ path: '/uploads' });
 
   return (
     <AdminFileManagerClient
-      initialFolders={content.folders}
-      initialFiles={content.files}
-      initialBreadcrumb={content.breadcrumb}
+      initialData={content}
     />
   );
 }

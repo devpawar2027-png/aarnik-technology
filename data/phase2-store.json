@@ -1039,154 +1039,154 @@
     {
       "id": "f-about",
       "name": "about",
-      "path": "/uploads/about",
+      "path": "",
       "type": "folder",
       "modifiedAt": "12 Oct, 2026"
     },
     {
       "id": "f-banner-meta",
       "name": "banner-meta",
-      "path": "/uploads/banner-meta",
+      "path": "",
       "type": "folder",
       "modifiedAt": "21 Oct, 2026"
     },
     {
       "id": "f-blog",
       "name": "blog",
-      "path": "/uploads/blog",
+      "path": "",
       "type": "folder",
       "modifiedAt": "22 May, 2026"
     },
     {
       "id": "f-career",
       "name": "career",
-      "path": "/uploads/career",
+      "path": "",
       "type": "folder",
       "modifiedAt": "19 Nov, 2026"
     },
     {
       "id": "f-client",
       "name": "client",
-      "path": "/uploads/client",
+      "path": "",
       "type": "folder",
       "modifiedAt": "10 Oct, 2026"
     },
     {
       "id": "f-college",
       "name": "college",
-      "path": "/uploads/college",
+      "path": "",
       "type": "folder",
       "modifiedAt": "29 Apr, 2026"
     },
     {
       "id": "f-counters",
       "name": "counters",
-      "path": "/uploads/counters",
+      "path": "",
       "type": "folder",
       "modifiedAt": "20 Sep, 2024"
     },
     {
       "id": "f-country",
       "name": "country",
-      "path": "/uploads/country",
+      "path": "",
       "type": "folder",
       "modifiedAt": "29 Apr, 2026"
     },
     {
       "id": "f-free-quote",
       "name": "free-quote",
-      "path": "/uploads/free-quote",
+      "path": "",
       "type": "folder",
       "modifiedAt": "19 Oct, 2026"
     },
     {
       "id": "f-gallery",
       "name": "gallery",
-      "path": "/uploads/gallery",
+      "path": "",
       "type": "folder",
       "modifiedAt": "12 Oct, 2026"
     },
     {
       "id": "f-gallery-category",
       "name": "gallery-category",
-      "path": "/uploads/gallery-category",
+      "path": "-category",
       "type": "folder",
       "modifiedAt": "25 Apr, 2026"
     },
     {
       "id": "f-hiring-position",
       "name": "hiring-position",
-      "path": "/uploads/hiring-position",
+      "path": "",
       "type": "folder",
       "modifiedAt": "04 Aug, 2026"
     },
     {
       "id": "f-internship",
       "name": "internship",
-      "path": "/uploads/internship",
+      "path": "",
       "type": "folder",
       "modifiedAt": "25 Nov, 2026"
     },
     {
       "id": "f-portfolio",
       "name": "portfolio",
-      "path": "/uploads/portfolio",
+      "path": "",
       "type": "folder",
       "modifiedAt": "25 Nov, 2026"
     },
     {
       "id": "f-products",
       "name": "products",
-      "path": "/uploads/products",
+      "path": "",
       "type": "folder",
       "modifiedAt": "25 Nov, 2026"
     },
     {
       "id": "f-services",
       "name": "services",
-      "path": "/uploads/services",
+      "path": "",
       "type": "folder",
       "modifiedAt": "25 Nov, 2026"
     },
     {
       "id": "f-slider",
       "name": "slider",
-      "path": "/uploads/slider",
+      "path": "",
       "type": "folder",
       "modifiedAt": "03 Oct, 2026"
     },
     {
       "id": "f-testimonial",
       "name": "testimonial",
-      "path": "/uploads/testimonial",
+      "path": "",
       "type": "folder",
       "modifiedAt": "12 Oct, 2026"
     },
     {
       "id": "f-technology",
       "name": "technology",
-      "path": "/uploads/technology",
+      "path": "",
       "type": "folder",
       "modifiedAt": "18 Oct, 2026"
     },
     {
       "id": "f-university",
       "name": "university",
-      "path": "/uploads/university",
+      "path": "",
       "type": "folder",
       "modifiedAt": "10 Oct, 2026"
     },
     {
       "id": "f-workshop",
       "name": "workshop",
-      "path": "/uploads/workshop",
+      "path": "",
       "type": "folder",
       "modifiedAt": "15 Oct, 2026"
     },
     {
       "id": "f-qr-codes",
       "name": "qr-codes",
-      "path": "/uploads/qr-codes",
+      "path": "",
       "type": "folder",
       "modifiedAt": "25 Nov, 2026"
     }
@@ -1195,7 +1195,7 @@
     {
       "id": "file-1",
       "name": "aarnik-corporate-logo.png",
-      "path": "/uploads/client/aarnik-corporate-logo.png",
+      "path": "/aarnik-corporate-logo.png",
       "type": "file",
       "mimeType": "image/png",
       "size": 142300,
@@ -1207,7 +1207,7 @@
     {
       "id": "file-2",
       "name": "hero-banner-main.jpg",
-      "path": "/uploads/slider/hero-banner-main.jpg",
+      "path": "/hero-banner-main.jpg",
       "type": "file",
       "mimeType": "image/jpeg",
       "size": 852000,
@@ -1219,7 +1219,7 @@
     {
       "id": "file-3",
       "name": "workplace-floor-1.jpg",
-      "path": "/uploads/gallery/workplace-floor-1.jpg",
+      "path": "/workplace-floor-1.jpg",
       "type": "file",
       "mimeType": "image/jpeg",
       "size": 620400,

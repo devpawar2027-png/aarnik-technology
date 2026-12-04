@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Loader2, Save, AlertCircle } from 'lucide-react';
 import { AdminUniversityItem } from '@/lib/management-service-phase2';
+import AdminImageField from './AdminImageField';
 
 interface AdminUniversityFormClientProps {
   initialUniversity?: AdminUniversityItem | null;
@@ -158,19 +159,15 @@ export default function AdminUniversityFormClient({
             </div>
           </div>
 
-          {/* Logo URL */}
-          <div>
-            <label className="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5">
-              University Emblem / Logo URL
-            </label>
-            <input
-              type="text"
-              value={logoUrl}
-              onChange={(e) => setLogoUrl(e.target.value)}
-              placeholder="https://... or /uploads/university/gls-logo.png"
-              className="w-full text-xs sm:text-sm border border-gray-300 rounded px-3 py-2 bg-white text-gray-900 focus:outline-none focus:border-[#0088cc] focus:ring-1 focus:ring-[#0088cc]"
-            />
-          </div>
+          {/* Logo Upload / URL */}
+          <AdminImageField
+            label="University Emblem / Logo"
+            value={logoUrl}
+            onChange={setLogoUrl}
+            folderPath="/uploads/college"
+            placeholder="https://... or /media/..."
+            previewClassName="h-16 w-28 object-contain rounded border border-gray-200 bg-white p-1"
+          />
 
           {/* Description */}
           <div>

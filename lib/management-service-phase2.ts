@@ -270,11 +270,7 @@ const INITIAL_FILE_MANAGER_FOLDERS: AdminFileManagerItem[] = [
   { id: 'f-qr-codes', name: 'qr-codes', path: '/uploads/qr-codes', type: 'folder', modifiedAt: '25 Nov, 2026' },
 ];
 
-const INITIAL_FILE_MANAGER_FILES: AdminFileManagerItem[] = [
-  { id: 'file-1', name: 'aarnik-corporate-logo.png', path: '/uploads/client/aarnik-corporate-logo.png', type: 'file', mimeType: 'image/png', size: 142300, formattedSize: '139 KB', extension: 'png', url: 'https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?auto=format&fit=crop&w=400&q=80', modifiedAt: '10 Oct, 2026' },
-  { id: 'file-2', name: 'hero-banner-main.jpg', path: '/uploads/slider/hero-banner-main.jpg', type: 'file', mimeType: 'image/jpeg', size: 852000, formattedSize: '832 KB', extension: 'jpg', url: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80', modifiedAt: '03 Oct, 2026' },
-  { id: 'file-3', name: 'workplace-floor-1.jpg', path: '/uploads/gallery/workplace-floor-1.jpg', type: 'file', mimeType: 'image/jpeg', size: 620400, formattedSize: '605 KB', extension: 'jpg', url: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80', modifiedAt: '12 Oct, 2026' },
-];
+const INITIAL_FILE_MANAGER_FILES: AdminFileManagerItem[] = [];
 
 const STORE_PHASE2_FILE = path.join(process.cwd(), 'data', 'phase2-store.json');
 
@@ -713,52 +709,46 @@ export async function getFileManagerContent(currentPath: string = '/uploads'): P
   files: AdminFileManagerItem[];
   breadcrumb: Array<{ name: string; path: string }>;
 }> {
-  const safePath = currentPath.startsWith('/uploads') ? currentPath : '/uploads';
+  const { listDirectory } = await import('./uploads-service');
+  const res = await listDirectory({ path: currentPath });
 
-  // Filter folders and files based on safePath
-  const currentDepth = safePath.split('/').filter(Boolean).length;
-  
-  const folders = fileManagerFolders.filter((f) => {
-    if (safePath === '/uploads') {
-      return f.path.startsWith('/uploads/') && f.path.split('/').filter(Boolean).length === 2;
-    }
-    return f.path.startsWith(safePath + '/') && f.path.split('/').filter(Boolean).length === currentDepth + 1;
-  });
+  const fmtDate = (iso: string) =>
+    new Date(iso).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 
-  const files = fileManagerFiles.filter((f) => {
-    if (safePath === '/uploads') {
-      return f.path.split('/').slice(0, 2).join('/') === '/uploads' && f.path.split('/').length === 3;
-    }
-    const folderOfFile = f.path.substring(0, f.path.lastIndexOf('/'));
-    return folderOfFile === safePath;
-  });
+  const folders: AdminFileManagerItem[] = res.folders.map((f) => ({
+    id: f.id,
+    name: f.name,
+    path: f.path,
+    type: 'folder',
+    modifiedAt: fmtDate(f.updatedAt),
+  }));
 
-  // Build breadcrumb
-  const parts = safePath.split('/').filter(Boolean);
-  const breadcrumb: Array<{ name: string; path: string }> = [{ name: 'Root', path: '/uploads' }];
-  let accum = '';
-  for (let i = 1; i < parts.length; i++) {
-    accum += '/' + parts[i];
-    breadcrumb.push({ name: parts[i], path: '/uploads' + accum });
-  }
+  const files: AdminFileManagerItem[] = res.files.map((f) => ({
+    id: f.id,
+    name: f.displayName,
+    path: f.publicUrl,
+    type: 'file',
+    mimeType: f.mimeType,
+    size: f.size,
+    formattedSize: f.formattedSize,
+    extension: f.extension,
+    url: f.publicUrl,
+    modifiedAt: fmtDate(f.updatedAt),
+  }));
 
-  return { folders, files, breadcrumb };
+  return { folders, files, breadcrumb: res.breadcrumb };
 }
 
 export async function createFileManagerFolder(name: string, parentPath: string = '/uploads'): Promise<AdminFileManagerItem> {
-  const cleanName = name.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '-');
-  const targetPath = `${parentPath}/${cleanName}`.replace(/\/+/g, '/');
-  
-  const newFolder: AdminFileManagerItem = {
-    id: `f-${Date.now()}`,
-    name: cleanName,
-    path: targetPath,
+  const { createFolder } = await import('./uploads-service');
+  const created = await createFolder({ name, parentPath });
+  return {
+    id: created.id,
+    name: created.name,
+    path: created.path,
     type: 'folder',
-    modifiedAt: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+    modifiedAt: new Date(created.updatedAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
   };
-
-  fileManagerFolders.push(newFolder);
-  return newFolder;
 }
 
 export async function uploadFileManagerFile(fileData: {
@@ -768,39 +758,15 @@ export async function uploadFileManagerFile(fileData: {
   mimeType?: string;
   url?: string;
 }): Promise<AdminFileManagerItem> {
-  const ext = fileData.name.split('.').pop() || 'dat';
-  const newFile: AdminFileManagerItem = {
-    id: `file-${Date.now()}`,
-    name: fileData.name,
-    path: `${fileData.folderPath}/${fileData.name}`.replace(/\/+/g, '/'),
-    type: 'file',
-    mimeType: fileData.mimeType || 'image/jpeg',
-    size: fileData.size || 250000,
-    formattedSize: `${Math.round((fileData.size || 250000) / 1024)} KB`,
-    extension: ext,
-    url: fileData.url || 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80',
-    modifiedAt: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
-  };
-
-  fileManagerFiles.push(newFile);
-  return newFile;
+  throw new Error('Use multipart binary file upload (/api/admin/uploads/upload) to store real persistent assets.');
 }
 
 export async function deleteFileManagerItem(id: string): Promise<{ success: boolean; error?: string }> {
-  // Check if folder has active sub-items
-  const folder = fileManagerFolders.find((f) => f.id === id);
-  if (folder) {
-    const hasFiles = fileManagerFiles.some((f) => f.path.startsWith(folder.path));
-    if (hasFiles) {
-      return { success: false, error: `Folder "${folder.name}" contains files. Please delete or move files first.` };
-    }
-    fileManagerFolders = fileManagerFolders.filter((f) => f.id !== id);
-    return { success: true };
+  const { deleteFolder, deleteFile } = await import('./uploads-service');
+  if (id.startsWith('fld_')) {
+    return deleteFolder({ folderId: id });
   }
-
-  // If file
-  fileManagerFiles = fileManagerFiles.filter((f) => f.id !== id);
-  return { success: true };
+  return deleteFile({ fileId: id });
 }
 
 // ==========================================

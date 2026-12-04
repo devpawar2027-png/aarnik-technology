@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Loader2, Save, AlertCircle, Sparkles, ChevronDown, ChevronUp } from 'lucide-react';
 import { AdminTechnologyItem } from '@/lib/management-service-phase2';
+import AdminImageField from './AdminImageField';
 
 interface AdminTechnologyFormClientProps {
   initialTechnology?: AdminTechnologyItem | null;
@@ -140,6 +141,16 @@ export default function AdminTechnologyFormClient({
               />
             </div>
           </div>
+
+          {/* Technology Logo / Icon */}
+          <AdminImageField
+            label="Technology Logo / Icon"
+            value={logoUrl}
+            onChange={setLogoUrl}
+            folderPath="/uploads/technology"
+            placeholder="https://... or /media/..."
+            previewClassName="h-14 w-14 object-contain rounded border border-gray-200 bg-gray-50 p-1"
+          />
 
           {/* Description */}
           <div>
